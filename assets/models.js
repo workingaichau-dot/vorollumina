@@ -16,11 +16,12 @@
 (function (global) {
   'use strict';
 
-  var VERSION = '0.1.0';
+  var VERSION = '0.2.1';
   var TARGET_HEIGHT = 2.6;
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function val(v, fallback) { return Number.isFinite(v) ? v : fallback; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
 
   function curve(THREE, fn) {
     var c = new THREE.Curve();
@@ -146,47 +147,81 @@
     return group;
   }
 
-  /* Irregular cells: deliberately non-periodic rows, with a gently bent
-     centreline so C2 reads as a turned organic shell rather than a second
-     diamond cat. */
-  function irregularLattice(THREE, profile, material, opts) {
-    opts = opts || {};
-    var group = new THREE.Group();
-    var columns = opts.columns || 15;
-    var rows = opts.rows || 18;
-    var radius = opts.lineRadius || 0.019;
-    var points = [];
-    for (var j = 0; j <= rows; j += 1) {
-      var row = [];
-      var t = j / rows;
-      var y = profile.y0 + (profile.y1 - profile.y0) * t;
-      var offset = (j % 2 ? 0.21 : -0.11) + Math.sin(j * 1.73) * 0.05;
-      for (var i = 0; i < columns; i += 1) {
-        var jitter = Math.sin((i + 1) * 14.19 + j * 4.71) * 0.14;
-        var a = (i + offset + jitter) / columns * Math.PI * 2;
-        row.push({ y: y, a: a });
+  // Each patch occupies a periodic Voronoi cell on the unwrapped shell.
+  // The rounded inner contour is a through-hole with its own bevel and wall.
+  function cellularShell(THREE, profile, material) {
+    var perimeter = 2.55, height = profile.y1 - profile.y0;
+    var seeds = [], positions = [], indices = [];
+    var random = 18497;
+    function jitter() { random = (Math.imul(random, 1664525) + 1013904223) >>> 0; return random / 4294967296; }
+    var cols = 15, rows = 16;
+    for (var row = 0; row < rows; row++) {
+      for (var col = 0; col < cols; col++) {
+        seeds.push([(col + 0.32 + 0.38 * (row % 2) + (jitter() - 0.5) * 0.80) / cols * perimeter,
+                    (row + 0.5 + (jitter() - 0.5) * 0.76) / rows * height]);
       }
-      points.push(row);
     }
-    function edge(a, b) {
-      group.add(tube(THREE, function (t) {
-        var y = a.y + (b.y - a.y) * t;
-        var angle = a.a + (b.a - a.a) * t;
-        return bodyPoint(profile, y, angle);
-      }, radius, material, 7, 4));
-    }
-    for (var r = 0; r <= rows; r += 1) {
-      for (var c = 0; c < columns; c += 1) {
-        edge(points[r][c], points[r][(c + 1) % columns]);
-        if (r < rows) {
-          edge(points[r][c], points[r + 1][c]);
-          if ((c + r) % 2 === 0) edge(points[r][c], points[r + 1][(c + 1) % columns]);
+    function clip(poly, dx, dy, boundary) {
+      var result = [];
+      for (var i = 0; i < poly.length; i++) {
+        var a = poly[i], b = poly[(i + 1) % poly.length];
+        var da = a[0]*dx + a[1]*dy - boundary, db = b[0]*dx + b[1]*dy - boundary;
+        if (da <= 0) result.push(a);
+        if ((da <= 0) !== (db <= 0)) {
+          var t = da / (da-db);
+          result.push([lerp(a[0],b[0],t),lerp(a[1],b[1],t)]);
         }
       }
+      return result;
     }
-    addHorizontalRing(THREE, group, profile, profile.y0, profile.radius(profile.y0), material, radius * 2.2);
-    addHorizontalRing(THREE, group, profile, profile.y1, profile.radius(profile.y1), material, radius * 1.8);
-    return group;
+    function mid(a,b) { return [(a[0]+b[0])/2, (a[1]+b[1])/2]; }
+    function mix(a,b,t) { return [lerp(a[0],b[0],t),lerp(a[1],b[1],t)]; }
+    function vertex(uv, inset) {
+      var y = profile.y0 + uv[1], a = 2*Math.PI*uv[0]/perimeter;
+      var r = Math.max(0.001, profile.radius(y) - inset), c = profile.center(y);
+      // The little muzzle grows out of the same perforated shell as the head.
+      var muzzle = 0.095 * Math.exp(-Math.pow((y-2.03) / 0.095, 2)) * Math.pow(Math.max(0,-Math.cos(a)),7);
+      r += muzzle;
+      positions.push(c[0] + r*Math.cos(a), y, c[1] + r*Math.sin(a));
+    }
+    seeds.forEach(function(s) {
+      var poly = [[s[0]-.55,0],[s[0]+.55,0],[s[0]+.55,height],[s[0]-.55,height]];
+      seeds.forEach(function(q) {
+        if (q === s) return;
+        var dx = q[0]-s[0];
+        dx -= Math.round(dx/perimeter)*perimeter;
+        var dy = q[1]-s[1];
+        if (Math.abs(dx)>.58 || Math.abs(dy)>.58) return;
+        poly = clip(poly,dx,dy,s[0]*dx+s[1]*dy+(dx*dx+dy*dy)/2);
+      });
+      if (poly.length<3) return;
+      var center=[0,0];
+      poly.forEach(function(v) {center[0]+=v[0]/poly.length;center[1]+=v[1]/poly.length;});
+      var start=positions.length/3, samples=6;
+      poly.forEach(function(v,i) {
+        var prev=mid(poly[(i+poly.length-1)%poly.length],v), next=mid(v,poly[(i+1)%poly.length]);
+        for (var j=0;j<samples;j++) {
+          var t=j/samples;
+          var outer=t<.5 ? mix(prev,v,t*2) : mix(v,next,(t-.5)*2);
+          var curve=mix(mix(prev,v,t),mix(v,next,t),t);
+          vertex(outer,0.003);
+          vertex(mix(center,curve,.87),0);
+          vertex(mix(center,curve,.80),.008);
+          vertex(mix(center,curve,.79),.024);
+          vertex(mix(center,curve,.84),.032);
+          vertex(outer,.032);
+        }
+      });
+      var count=poly.length*samples;
+      for (var k=0;k<count;k++) {
+        var m=start+k*6, n=start+((k+1)%count)*6;
+        for (var l=0;l<5;l++) indices.push(m+l,m+l+1,n+l, n+l,m+l+1,n+l+1);
+      }
+    });
+    var g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    g.setIndex(indices); g.computeVertexNormals();
+    return mesh(THREE,g,material);
   }
 
   function roundedPlinth(THREE, width, depth, height, corner, material) {
@@ -209,7 +244,7 @@
     var g = new THREE.Group();
     var foot = mesh(THREE, new THREE.CylinderGeometry(radius * 1.02, radius * 1.06, 0.12, 40), dark ? mats.woodDark : mats.wood);
     foot.position.y = 0.06;
-    var cap = mesh(THREE, new THREE.CylinderGeometry(radius, radius * 0.95, 0.075, 40), mats.gold);
+    var cap = mesh(THREE, new THREE.CylinderGeometry(radius, radius * 0.95, 0.075, 40), dark ? mats.wood : mats.gold);
     cap.position.y = 0.145;
     g.add(foot, cap);
     return g;
@@ -295,14 +330,31 @@
     return g;
   }
 
-  function catEars(THREE, mats) {
+  function roundedEar(THREE, material, side, opts) {
+    opts = opts || {};
+    var profile = [
+      new THREE.Vector2(0.025, 0.00),
+      new THREE.Vector2(0.105, 0.045),
+      new THREE.Vector2(0.155, 0.13),
+      new THREE.Vector2(0.135, 0.235),
+      new THREE.Vector2(0.090, 0.335),
+      new THREE.Vector2(0.042, 0.415),
+      new THREE.Vector2(0.008, 0.455)
+    ];
+    var m = mesh(THREE, new THREE.LatheGeometry(profile, 16), material);
+    var s = opts.scale || 1;
+    m.position.set((opts.x || 0) + side * 0.19 * s, opts.y || 2.02, opts.z || 0);
+    m.rotation.z = side * -0.19;
+    m.rotation.y = opts.yaw || 0;
+    m.scale.set(s, s, s * 0.78);
+    return m;
+  }
+
+  function catEars(THREE, mats, opts) {
+    opts = opts || {};
     var g = new THREE.Group();
     [-1, 1].forEach(function (side) {
-      var ear = mesh(THREE, new THREE.ConeGeometry(0.18, 0.43, 4), mats.shell);
-      ear.position.set(side * 0.22, 2.25, -0.015);
-      ear.rotation.y = Math.PI * 0.25;
-      ear.scale.z = 0.72;
-      g.add(ear);
+      g.add(roundedEar(THREE, mats.shell, side, opts));
     });
     return g;
   }
@@ -311,21 +363,19 @@
     var pts;
     if (organic) {
       pts = [
-        new THREE.Vector3(0.34, 0.34, 0.24),
-        new THREE.Vector3(0.58, 0.55, 0.36),
-        new THREE.Vector3(0.66, 0.94, 0.40),
-        new THREE.Vector3(0.43, 1.28, 0.38),
-        new THREE.Vector3(0.62, 1.62, 0.28),
-        new THREE.Vector3(0.86, 1.72, 0.15),
-        new THREE.Vector3(0.93, 1.50, 0.03),
+        new THREE.Vector3(0.27, 0.23, -0.20),
+        new THREE.Vector3(0.42, 0.29, -0.28),
+        new THREE.Vector3(0.46, 0.42, -0.34),
+        new THREE.Vector3(0.35, 0.58, -0.37),
+        new THREE.Vector3(0.18, 0.70, -0.34),
       ];
     } else {
       pts = [
-        new THREE.Vector3(0.37, 0.30, 0.22),
-        new THREE.Vector3(0.65, 0.44, 0.34),
-        new THREE.Vector3(0.77, 0.78, 0.37),
-        new THREE.Vector3(0.72, 1.13, 0.33),
-        new THREE.Vector3(0.58, 1.40, 0.25),
+        new THREE.Vector3(0.30, 0.24, -0.18),
+        new THREE.Vector3(0.44, 0.30, -0.27),
+        new THREE.Vector3(0.47, 0.43, -0.34),
+        new THREE.Vector3(0.38, 0.58, -0.37),
+        new THREE.Vector3(0.23, 0.69, -0.34),
       ];
     }
     var c = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.55);
@@ -335,25 +385,25 @@
 
   function buildC1(THREE, mats, lights) {
     var g = new THREE.Group();
-    var r = maxRadius(
-      maxRadius(spline([[0.17, 0.39], [0.44, 0.52], [0.83, 0.54], [1.15, 0.43], [1.42, 0.28], [1.58, 0.20]]), ball(1.86, 0.43)),
-      ball(1.93, 0.36)
-    );
-    var profile = makeProfile(0.17, 2.18, r);
-    g.add(diamondLattice(THREE, profile, mats.cat, { count: 28, turn: 2.22, lineRadius: 0.016, tubular: 38 }));
+    var radius = spline([[0.17,0.39],[0.53,0.49],[0.78,0.48],[1.12,0.35],[1.46,0.215],[1.59,0.185],
+                         [1.69,0.20],[1.81,0.29],[1.97,0.345],[2.10,0.32],[2.17,0.27]]);
+    var profile = makeProfile(0.17, 2.17, radius);
+    g.add(diamondLattice(THREE, profile, mats.cat, { count: 37, turn: 2.38, lineRadius: 0.013, tubular: 64 }));
+    var dome = mesh(THREE,new THREE.SphereGeometry(1,32,12,0,Math.PI*2,0,Math.PI/2),mats.shell);
+    dome.scale.set(.27,.12,.27); dome.position.y=2.17; g.add(dome);
     g.add(roundBase(THREE, mats, 0.56, true));
-    g.add(catEars(THREE, mats));
-    var nose = mesh(THREE, new THREE.SphereGeometry(0.065, 14, 10), mats.nose);
-    nose.scale.set(1.15, 0.8, 0.65);
+    g.add(catEars(THREE, mats, { x: 0, y: 2.055, z: -0.01, scale: 1.13 }));
+    var nose = mesh(THREE, new THREE.SphereGeometry(0.065, 14, 10), mats.shell);
+    nose.scale.set(1.45, 0.92, 0.95);
     // The supplied product photographs read from the +Z-facing side in the
     // studio camera, so keep the recognisable face on +Z for the default 360
     // viewer start angle.
-    nose.position.set(0, 1.78, 0.38);
+    nose.position.set(0, 1.91, 0.356);
     g.add(nose);
     [-1, 1].forEach(function (side) {
-      var foot = mesh(THREE, new THREE.SphereGeometry(0.145, 16, 10), mats.cat);
-      foot.scale.set(0.82, 0.65, 1.05);
-      foot.position.set(side * 0.18, 0.27, 0.36);
+      var foot = mesh(THREE, new THREE.SphereGeometry(0.145, 16, 10), mats.shell);
+      foot.scale.set(1.01, 0.93, 1.10);
+      foot.position.set(side * 0.18, 0.285, 0.398);
       g.add(foot);
     });
     g.add(catTail(THREE, mats, false));
@@ -370,24 +420,17 @@
 
   function buildC2(THREE, mats, lights) {
     var g = new THREE.Group();
-    var r = maxRadius(
-      spline([[0.18, 0.38], [0.48, 0.48], [0.82, 0.51], [1.12, 0.39], [1.42, 0.25], [1.64, 0.18], [1.78, 0.12]]),
-      ball(1.93, 0.36)
-    );
+    var r = spline([[.18,.38],[.5,.50],[.78,.51],[1.15,.395],[1.48,.255],
+                    [1.63,.17],[1.74,.198],[1.88,.32],[2.035,.366],[2.16,.31],[2.25,.20],[2.30,.10],[2.32,.004]]);
     var center = function (y) {
-      var t = clamp((y - 0.18) / 1.82, 0, 1);
-      return [0.16 * Math.sin(t * Math.PI * 1.55), 0.08 * Math.cos(t * Math.PI * 1.15)];
+      var t = clamp((y - 0.18) / 2.0, 0, 1);
+      return [-0.09 + 0.37 * Math.sin(t * Math.PI * 0.70) - 0.10 * t * t * t, -0.06 - 0.035 * Math.sin(t * Math.PI * 1.15)];
     };
-    var profile = makeProfile(0.18, 2.18, r, center);
-    g.add(irregularLattice(THREE, profile, mats.c2, { columns: 16, rows: 19, lineRadius: 0.018 }));
+    var profile = makeProfile(0.18, 2.32, r, center);
+    g.add(cellularShell(THREE, profile, mats.c2));
     g.add(roundBase(THREE, mats, 0.54, true));
-    var earL = mesh(THREE, new THREE.ConeGeometry(0.17, 0.38, 5), mats.c2);
-    earL.position.set(-0.20, 2.26, 0.02);
-    earL.rotation.y = 0.22;
-    var earR = earL.clone();
-    earR.position.x = 0.24;
-    earR.rotation.y = -0.22;
-    g.add(earL, earR);
+    var headCenter = center(2.03);
+    g.add(catEars(THREE, { shell: mats.c2 }, { x: headCenter[0], y: 2.12, z: headCenter[1], scale: 0.77, yaw: 0.12 }));
     g.add(catTail(THREE, mats, true));
     var light = new THREE.PointLight(0xffc16d, 0.92, 3.4, 2);
     light.position.set(-0.04, 1.02, 0.02);
