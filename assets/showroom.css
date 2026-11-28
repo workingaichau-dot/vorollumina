@@ -16,6 +16,7 @@ img,video{display:block;max-width:100%;height:auto}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 a{color:inherit}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+section,footer,#團體,#到場{scroll-margin-top:var(--top)}
 ul{padding:0;list-style:none}
 :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:3px}
 .skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--ivory);color:var(--night);padding:8px 14px;border-radius:4px}
@@ -67,7 +68,7 @@ h2 span,h1 span{display:block;font-size:.42em;letter-spacing:.2em;margin-top:.5e
 .gl-swap #gl{opacity:0;transition-duration:.18s}
 .poster{position:absolute;left:var(--cx);top:var(--cy);height:56%;width:auto;max-width:86%;object-fit:contain;transform:translate(-50%,-48%);transition:opacity .45s;pointer-events:none}
 .gl-ready .poster{opacity:0}
-.static-note{position:absolute;left:50%;top:calc(var(--cy) + 31%);transform:translateX(-50%);width:min(86%,26em);text-align:center;font-size:13px;color:var(--fg70)}
+.static-note{position:absolute;left:var(--gut);right:var(--gut);top:calc(var(--top) + 14px);font-size:12.5px;line-height:1.5;color:var(--fg70)}
 .no-gl #gl,.no-js #gl{display:none}
 .no-gl .tools,.no-js .tools{display:none}
 .model-note{position:absolute;left:var(--gut);top:calc(var(--top) + 70px);font-size:11px;line-height:1.5;color:var(--fg45);letter-spacing:.04em;max-width:13em;opacity:calc(1 - var(--p)*3)}
@@ -177,12 +178,12 @@ h2 span,h1 span{display:block;font-size:.42em;letter-spacing:.2em;margin-top:.5e
 .pager span{min-width:2.2em;text-align:center}
 /* 兩張相疊住：後面嗰張露出一條邊，撳一下換上嚟 */
 .layers{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:4/5.25}
-.layer{position:absolute;left:0;bottom:0;width:88%;border-radius:6px;overflow:hidden;cursor:pointer;background:var(--deep);transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .45s,box-shadow .45s;transform-origin:0 100%;box-shadow:0 18px 40px rgba(30,43,65,.22)}
+.layer{position:absolute;left:0;bottom:0;width:80%;border-radius:6px;overflow:hidden;cursor:pointer;background:var(--deep);transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .45s,box-shadow .45s;transform-origin:0 100%;box-shadow:0 18px 40px rgba(30,43,65,.22)}
 .layer img{width:100%}
 .layer figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;font-size:12px;letter-spacing:.04em;color:var(--ivory);background:linear-gradient(rgba(24,35,58,0),rgba(24,35,58,.78))}
 .layer figcaption b{display:block;font-weight:500;font-size:13px;letter-spacing:.14em}
 .layers[data-front="actual"] .layer[data-kind="actual"],.layers[data-front="editorial"] .layer[data-kind="editorial"]{z-index:2;cursor:default}
-.layers[data-front="actual"] .layer[data-kind="editorial"],.layers[data-front="editorial"] .layer[data-kind="actual"]{z-index:1;transform:translate(13.600%,-5%) scale(.94);filter:brightness(.82) saturate(.9);box-shadow:none}
+.layers[data-front="actual"] .layer[data-kind="editorial"],.layers[data-front="editorial"] .layer[data-kind="actual"]{z-index:1;transform:translate(25%,-5%) scale(.94);filter:brightness(.82) saturate(.9);box-shadow:none}
 
 /* ---------- 片 ---------- */
 .film{background:var(--night);color:var(--ivory);padding:72px 0}
@@ -250,6 +251,7 @@ footer .fine{margin-top:34px;font-family:var(--latin);font-size:14px;letter-spac
   .pick button:nth-child(5){transform:translateY(-4px) rotate(8deg)}
   .cap{left:var(--gut);right:auto;bottom:auto;top:50%;transform:translateY(-50%);max-width:19em}
   .cap p:last-child{font-size:16px}
+  .static-note{left:50%;right:auto;top:calc(var(--cy) + 31%);transform:translateX(-50%);width:26em;text-align:center;font-size:13px}
   .model-note{left:auto;top:auto;right:var(--gut);bottom:14px;max-width:60%;text-align:right;font-size:11.5px}
   .series{padding:120px 0 72px}
   .rail{justify-content:center;overflow:visible;padding:0 var(--gut) 30px;scroll-snap-type:none}
@@ -274,6 +276,7 @@ footer .fine{margin-top:34px;font-family:var(--latin);font-size:14px;letter-spac
 .info .usp{grid-column:1/-1;grid-row:3;font-size:12.5px;letter-spacing:.12em;color:var(--fg70);margin-top:6px}}
 
 /* 減少動作（或者網址加 ?still=1）：所有過場即時完成 */
+html.still{scroll-behavior:auto}
 .still *,.still *::before,.still *::after{transition:none !important;animation:none !important}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

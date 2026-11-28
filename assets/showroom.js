@@ -368,7 +368,8 @@
       for (var i = 0; i < 16; i++) {
         var m = new T.SpriteMaterial({ map: dot, color: new T.Color().setHSL(0.075 + r() * 0.03, 0.85, 0.55 + r() * 0.12), transparent: true, opacity: 0.2 + r() * 0.32, blending: T.AdditiveBlending, depthWrite: false, fog: false });
         var sp = new T.Sprite(m), sc = 0.3 + r() * 0.5;
-        sp.position.set((r() - 0.5) * 19, 0.9 + r() * 4.6, -6.5 - r() * 2.2);
+        /* 鏡頭係俯視，遠處嘅光要擺低啲先入到畫面，啱啱喺檯邊對上 */
+        sp.position.set((r() - 0.5) * 19, -1.3 + r() * 3.7, -6.5 - r() * 2.2);
         sp.scale.set(sc, sc, 1); room.bokeh.add(sp);
       }
       scene.add(room.bokeh);
