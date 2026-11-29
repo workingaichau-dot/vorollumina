@@ -100,6 +100,7 @@ a { color: inherit; }
 .eyebrow { margin: 0 0 10px; color: var(--brass); font: 11px Baskerville, Georgia, serif; letter-spacing: .18em; text-transform: uppercase; }
 .page-intro h1 { margin: 0 0 13px; font: 400 clamp(38px, 5vw, 66px)/1.12 "Songti TC", "Noto Serif HK", "PMingLiU", serif; letter-spacing: .055em; }
 .page-intro p { max-width: 630px; margin: 0; color: var(--muted); font-size: 15px; }
+.market-event { max-width: 700px !important; margin-top: 17px !important; padding-top: 13px; border-top: 1px solid var(--line); color: var(--navy) !important; font-size: 12px !important; letter-spacing: .02em; }
 .shop-layout { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(320px, .72fr); align-items: start; gap: clamp(34px, 6vw, 78px); }
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
 .section-head h2 { margin: 0; font: 400 31px/1.2 "Songti TC", "Noto Serif HK", "PMingLiU", serif; letter-spacing: .04em; }
@@ -117,8 +118,8 @@ a { color: inherit; }
     padding: 18px 0;
     border-bottom: 1px solid var(--line);
 }
-.product-thumb { width: 82px; height: 96px; overflow: hidden; border: 1px solid var(--line); background: var(--deep); }
-.product-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.product-thumb { width: 82px; height: 96px; overflow: hidden; background: transparent; }
+.product-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .cart-info, .market-info { min-width: 0; }
 .product-meta { display: flex; justify-content: space-between; gap: 14px; margin-bottom: 5px; color: var(--brass); font: 11px Baskerville, Georgia, serif; letter-spacing: .08em; }
 .product-meta span:last-child { color: var(--muted); letter-spacing: 0; }
@@ -219,6 +220,7 @@ a { color: inherit; }
 .receipt-total strong { font: 23px Baskerville, Georgia, serif; }
 .receipt-message { margin: 17px 0; padding: 11px 13px; border-left: 2px solid var(--brass); background: rgba(207, 169, 110, .1); color: var(--muted); font-size: 11px; }
 .receipt-message strong { display: block; margin-bottom: 3px; color: var(--navy); font-size: 12px; }
+.receipt-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .market-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .72fr); align-items: start; gap: clamp(34px, 6vw, 78px); }
 .market-row { grid-template-columns: 82px minmax(0, 1fr) auto auto; }
@@ -230,8 +232,9 @@ a { color: inherit; }
 @media (prefers-color-scheme: dark) {
     :root { color-scheme: dark; --navy: #eef0ef; --deep: #0e1626; --ivory: #172033; --paper: #202b40; --brass: #e0bd7d; --gold: #d4b476; --line: #4d576a; --muted: #b8c0cc; --red: #ff9e91; --shadow: rgba(0, 0, 0, .28); }
     .shop-header { border-color: var(--line); }
-    .brand em, .shop-nav, .product-meta span:last-child, .section-head p, .page-intro p, .checkout-panel > p, .field input::placeholder, .field textarea::placeholder, .shop-feedback, .price-note, .receipt-ref, .receipt td small, .market-tools, .market-note { color: var(--muted); }
-    .product-thumb, .shop-stepper button, .shop-stepper input { background: var(--deep); }
+    .brand-logo, .receipt-logo { content: url("brand/logo-h-night.svg"); }
+    .brand em, .shop-nav, .product-meta span:last-child, .section-head p, .page-intro p, .market-event, .checkout-panel > p, .field input::placeholder, .field textarea::placeholder, .shop-feedback, .price-note, .receipt-ref, .receipt td small, .market-tools, .market-note { color: var(--muted); }
+    .shop-stepper button, .shop-stepper input { background: var(--deep); }
     .shop-stepper input { border-color: var(--line); }
     .primary-button, .secondary-button:hover { background: var(--brass); border-color: var(--brass); color: var(--deep); }
     .secondary-button { border-color: var(--navy); color: var(--navy); }
@@ -263,6 +266,7 @@ a { color: inherit; }
     .field-grid { grid-template-columns: 1fr; gap: 14px; }
     .field.full { grid-column: auto; }
     .receipt-content { padding: 18px; }
+    .receipt-actions { display: grid; grid-template-columns: 1fr; }
     .receipt-heading { display: block; }
     .receipt-ref { margin-top: 13px; text-align: left; }
     .receipt table { font-size: 11px; }

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#18233a">
   <title>Market order · Vorollumina 流光</title>
-  <link rel="stylesheet" href="assets/shop-order.css?v=a86a8a43c4">
-  <script defer src="assets/shop-cart.js?v=6c141bb7b1"></script>
+  <link rel="stylesheet" href="assets/shop-order.css?v=928bd02add">
+  <script defer src="assets/shop-cart.js?v=adb888d0bd"></script>
 </head>
 <body data-shop-page="market" data-api-base="https://vorollumina-order-desk.workingaichau.chatgpt.site">
   <header class="shop-header">
@@ -25,7 +25,6 @@
       </select>
       <a class="basket-link" href="basket.html" data-lang-link>
         <span data-i18n="basket">購物籃</span>
-        <span class="basket-count" data-cart-count>0</span>
       </a>
     </nav>
   </header>
@@ -35,6 +34,7 @@
       <p class="eyebrow">VOROLLUMINA / MARKET DESK</p>
       <h1 data-i18n="marketTitle">「尋香・拾味」聖誕市集</h1>
       <p data-i18n="marketIntro">逐款揀選，再一次送出取貨或運送要求。數量可在此頁快速調整。</p>
+      <p class="market-event" data-i18n="marketEvent">5/12 12:00 至 20:00 · 6/12 13:00 至 20:00 · 康山浸信會，香港北角和富道 104 號</p>
     </header>
 
     <div class="market-layout">
@@ -57,19 +57,19 @@
       <aside class="checkout-panel">
         <h2 data-i18n="contactTitle">留下聯絡方法</h2>
         <p data-i18n="contactIntro">只用於處理這次要求。存貨、取貨及運送會另行確認。</p>
-        <form id="market-checkout" data-shop-checkout novalidate>
+        <form id="market-checkout" data-shop-checkout autocomplete="off" novalidate>
           <div class="field-grid">
             <div class="field">
               <label for="market-contact-name" data-i18n="name">聯絡人姓名</label>
-              <input id="market-contact-name" name="contactName" autocomplete="name" required data-i18n-placeholder="namePlaceholder" placeholder="例如：陳小姐">
+              <input id="market-contact-name" name="contactName" autocomplete="off" required data-i18n-placeholder="namePlaceholder" placeholder="例如：陳小姐">
             </div>
             <div class="field">
               <label for="market-email" data-i18n="email">電郵</label>
-              <input id="market-email" name="email" type="email" autocomplete="email" data-i18n-placeholder="emailPlaceholder" placeholder="you@example.com">
+              <input id="market-email" name="email" type="email" autocomplete="off" data-i18n-placeholder="emailPlaceholder" placeholder="you@example.com">
             </div>
             <div class="field">
               <label for="market-phone" data-i18n="phone">電話</label>
-              <input id="market-phone" name="phone" type="tel" autocomplete="tel" required data-i18n-placeholder="phonePlaceholder" placeholder="+852 6123 4567">
+              <input id="market-phone" name="phone" type="tel" autocomplete="off" required data-i18n-placeholder="phonePlaceholder" placeholder="+852 6123 4567">
             </div>
             <div class="field">
               <label for="market-pickup" data-i18n="pickup">安排偏好</label>
@@ -81,7 +81,7 @@
             </div>
             <div class="field full">
               <label for="market-notes" data-i18n="notes">備註</label>
-              <textarea id="market-notes" name="notes" data-i18n-placeholder="notesPlaceholder" placeholder="取貨日期、送給誰或其他需要我們知道的事"></textarea>
+              <textarea id="market-notes" name="notes" autocomplete="off" data-i18n-placeholder="notesPlaceholder" placeholder="取貨日期、送給誰或其他需要我們知道的事"></textarea>
             </div>
           </div>
           <div class="summary-strip">
