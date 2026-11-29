@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>流光 · 紙托打樣 | Cradle proof</title><style>*{box-sizing:border-box}body{max-width:800px;margin:5vh auto;padding:20px;background:#fbf2df;color:#293953;font:16px/1.5 system-ui}h1{font:normal 36px Georgia,serif}.fields{display:flex;flex-wrap:wrap;gap:12px}label{font-size:14px}input{width:75px;display:block;padding:7px}button{padding:10px 20px;color:white;background:#293953;border:0}svg{display:block;width:100%;max-height:55vh;background:white;margin:20px auto}#err{color:#8c3123}</style>
+<h1>紙托打樣 · Cradle proof</h1><p>紙托試樣 / 試作用台紙 / 받침 시제품</p>
+<p>量度六角盒內能平放的長方形範圍。輸入已預留鬆位的成品尺寸；圓孔要承托底座凸緣。沒有凸緣就輸入 0，用完整托面。<br>Measure the usable inner rectangle across its four corners, allowing clearance. The lamp’s rim must overlap the hole. Use zero for a solid deck.</p>
+<p lang="ja">箱に収まる長方形の寸法を入力してください。縁で支えられない台座は穴径を 0 にします。</p><p lang="ko">상자 안에 들어가는 직사각형의 치수를 입력하세요. 받침 가장자리가 걸리지 않으면 구멍 지름을 0으로 설정하세요.</p>
+<div class="fields"><label>闊 / Width (mm)<input id="w" type="number" min="20" max="250" value="80"></label><label>深 / Depth (mm)<input id="d" type="number" min="20" max="250" value="75"></label><label>高 / Height (mm)<input id="h" type="number" min="5" max="50" value="15"></label><label>孔徑 / Ø (mm)<input id="c" type="number" min="0" max="238" value="0"></label></div>
+<p id="err" role="status"></p><div id="drawing"></div><button id="save">下載原寸 SVG · Download SVG</button><p>示例尺寸 / Example only · 紅線裁切 / Cut · 藍虛線壓摺 / Score · 列印 100%</p>
+<script>
+const input=key=>document.getElementById(key).valueAsNumber;
+function draw(){
+ const w=input('w'),d=input('d'),h=input('h'),c=input('c'),m=4,f=8;
+ const valid=[...document.querySelectorAll('input')].every(i=>i.value!==''&&i.checkValidity())&&c<=Math.min(w,d)-12;
+ document.getElementById('save').disabled=!valid;document.getElementById('err').textContent=valid?'':'至少保留 6 mm 紙邊 · Leave at least 6 mm around the opening.';
+ if(!valid){drawing.replaceChildren();return}
+ const x=m+h,y=m+h+f,W=w+2*x,H=d+2*y;
+ const edges=[[x,y-h-f],[x+w,y-h-f],[x+w,y],[x+w+h,y],[x+w+h,y+d],[x+w,y+d],[x+w,y+d+h+f],[x,y+d+h+f],[x,y+d],[x-h,y+d],[x-h,y],[x,y]];
+ const cut=edges.map(a=>a.join(',')).join(' ');
+ drawing.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'mm" height="'+H+'mm" viewBox="0 0 '+W+' '+H+'"><title>Vorollumina cradle proof in millimetres</title><g fill="none" stroke="#b03d37" stroke-width=".22"><polygon points="'+cut+'"/>'+(c?'<circle cx="'+(x+w/2)+'" cy="'+(y+d/2)+'" r="'+(c/2)+'"/>':'')+'</g><g fill="none" stroke="#38669a" stroke-width=".2" stroke-dasharray="2 1"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+d+'"/><path d="M '+x+' '+(y-h)+' h '+w+' M '+x+' '+(y+d+h)+' h '+w+'"/></g></svg>';
+}
+document.querySelectorAll('input').forEach(i=>i.oninput=draw);draw();
+document.getElementById('save').onclick=()=>{const url=URL.createObjectURL(new Blob([drawing.firstElementChild.outerHTML],{type:'image/svg+xml'}));const a=document.createElement('a');a.download='Vorollumina-cradle-mm.svg';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+</script></html>

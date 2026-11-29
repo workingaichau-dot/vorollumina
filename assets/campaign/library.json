@@ -1,0 +1,466 @@
+{
+  "groups": [
+    {
+      "id": "paper",
+      "title": {
+        "zh": "禮物紙品",
+        "en": "Gift stationery",
+        "ja": "ギフトの紙もの",
+        "ko": "선물용 종이 소품"
+      },
+      "items": [
+        {
+          "href": "assets/campaign/paper-suite.webp",
+          "title": {
+            "zh": "綁繩與紙品陳列",
+            "en": "Cord and paper study",
+            "ja": "綿ひもと紙もの",
+            "ko": "면 끈과 종이 소품"
+          },
+          "meta": "1536 × 1024 · WEBP",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/paper/hangtag.pdf",
+          "title": {
+            "zh": "綁繩吊牌",
+            "en": "Cord hangtag",
+            "ja": "ひも付きタグ",
+            "ko": "끈 태그"
+          },
+          "meta": "45 × 85 mm · PDF",
+          "kind": "pdf"
+        },
+        {
+          "href": "assets/campaign/paper/blessing-zh-en.pdf",
+          "title": {
+            "zh": "祝福卡・中英",
+            "en": "Blessing card · ZH / EN",
+            "ja": "メッセージカード・中英",
+            "ko": "축복 카드 · 중·영"
+          },
+          "meta": "85 × 54 mm · PDF",
+          "kind": "pdf"
+        },
+        {
+          "href": "assets/campaign/paper/blessing-ja-ko.pdf",
+          "title": {
+            "zh": "祝福卡・日韓",
+            "en": "Blessing card · JA / KO",
+            "ja": "メッセージカード・日韓",
+            "ko": "축복 카드 · 일·한"
+          },
+          "meta": "85 × 54 mm · PDF",
+          "kind": "pdf"
+        },
+        {
+          "href": "assets/campaign/paper/folded-note.pdf",
+          "title": {
+            "zh": "四語摺卡",
+            "en": "Folded note · four languages",
+            "ja": "四言語の二つ折りカード",
+            "ko": "4개 언어 접이식 카드"
+          },
+          "meta": "148 × 105 mm · PDF",
+          "kind": "pdf"
+        },
+        {
+          "href": "assets/campaign/paper/cradle.html",
+          "title": {
+            "zh": "可調尺寸紙托刀模",
+            "en": "Adjustable cradle template",
+            "ja": "寸法を変えられる中敷き型紙",
+            "ko": "크기 조정 받침 도안"
+          },
+          "meta": "HTML → SVG · mm",
+          "kind": "text"
+        },
+        {
+          "href": "assets/campaign/paper/assembly.txt",
+          "title": {
+            "zh": "綁繩、裁切及摺疊說明",
+            "en": "Tying, trimming and folding",
+            "ja": "結び方・裁断・折り方",
+            "ko": "매듭·재단·접기 안내"
+          },
+          "meta": "ZH · EN · JA · KO",
+          "kind": "text"
+        },
+        {
+          "href": "assets/campaign/paper/stationery.zip",
+          "title": {
+            "zh": "紙品全套及可編輯原稿",
+            "en": "All stationery and editable artwork",
+            "ja": "紙もの一式と編集用データ",
+            "ko": "종이 소품 전체와 편집 파일"
+          },
+          "meta": "PDF · HTML · TXT · ZIP",
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "id": "listing",
+      "title": {
+        "zh": "產品上架圖",
+        "en": "Product listings",
+        "ja": "商品掲載画像",
+        "ko": "상품 등록 이미지"
+      },
+      "items": [
+        {
+          "href": "assets/campaign/stills/listing/marketplace/A1-marketplace-white.jpg",
+          "title": {
+            "zh": "報喜 · 白底",
+            "en": "Herald · White",
+            "ja": "知らせ · 白背景",
+            "ko": "기쁜 소식 · 흰 배경"
+          },
+          "meta": "1200 × 1200 · JPEG",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/listing/A1-listing.webp",
+          "title": {
+            "zh": "報喜 · 圖文版",
+            "en": "Herald · Editorial",
+            "ja": "知らせ · 商品紹介",
+            "ko": "기쁜 소식 · 제품 소개"
+          },
+          "meta": "1200 × 1200 · WEBP",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/listing/marketplace/A2-marketplace-white.jpg",
+          "title": {
+            "zh": "同行 · 白底",
+            "en": "Companions · White",
+            "ja": "ふたり · 白背景",
+            "ko": "동행자들 · 흰 배경"
+          },
+          "meta": "1200 × 1200 · JPEG",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/listing/A2-listing.webp",
+          "title": {
+            "zh": "同行 · 圖文版",
+            "en": "Companions · Editorial",
+            "ja": "ふたり · 商品紹介",
+            "ko": "동행자들 · 제품 소개"
+          },
+          "meta": "1200 × 1200 · WEBP",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/listing/marketplace/C1-marketplace-white.jpg",
+          "title": {
+            "zh": "靜坐 · 白底",
+            "en": "Stillness · White",
+            "ja": "静けさ · 白背景",
+            "ko": "고요 · 흰 배경"
+          },
+          "meta": "1200 × 1200 · JPEG",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/listing/C1-listing.webp",
+          "title": {
+            "zh": "靜坐 · 圖文版",
+            "en": "Stillness · Editorial",
+            "ja": "静けさ · 商品紹介",
+            "ko": "고요 · 제품 소개"
+          },
+          "meta": "1200 × 1200 · WEBP",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/listing/marketplace/C2-marketplace-white.jpg",
+          "title": {
+            "zh": "回眸 · 白底",
+            "en": "Glance · White",
+            "ja": "振り返り · 白背景",
+            "ko": "눈길 · 흰 배경"
+          },
+          "meta": "1200 × 1200 · JPEG",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/listing/C2-listing.webp",
+          "title": {
+            "zh": "回眸 · 圖文版",
+            "en": "Glance · Editorial",
+            "ja": "振り返り · 商品紹介",
+            "ko": "눈길 · 제품 소개"
+          },
+          "meta": "1200 × 1200 · WEBP",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/listing/marketplace/S1-marketplace-white.jpg",
+          "title": {
+            "zh": "初雪 · 白底",
+            "en": "First Snow · White",
+            "ja": "初雪 · 白背景",
+            "ko": "첫눈 · 흰 배경"
+          },
+          "meta": "1200 × 1200 · JPEG",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/listing/S1-listing.webp",
+          "title": {
+            "zh": "初雪 · 圖文版",
+            "en": "First Snow · Editorial",
+            "ja": "初雪 · 商品紹介",
+            "ko": "첫눈 · 제품 소개"
+          },
+          "meta": "1200 × 1200 · WEBP",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/editions/ja-artwork.zip",
+          "title": {
+            "zh": "日文版圖輯（15 張）",
+            "en": "Japanese artwork (15 images)",
+            "ja": "日本語版の画像一式（15点）",
+            "ko": "일본어 이미지 15장"
+          },
+          "meta": "JPG · ZIP",
+          "kind": "archive"
+        },
+        {
+          "href": "assets/campaign/editions/ko-artwork.zip",
+          "title": {
+            "zh": "韓文版圖輯（15 張）",
+            "en": "Korean artwork (15 images)",
+            "ja": "韓国語版の画像一式（15点）",
+            "ko": "한국어 이미지 15장"
+          },
+          "meta": "JPG · ZIP",
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "id": "instagram",
+      "title": {
+        "zh": "Instagram",
+        "en": "Instagram",
+        "ja": "Instagram",
+        "ko": "Instagram"
+      },
+      "items": [
+        {
+          "href": "assets/campaign/stills/instagram/IG-01-five-forms.jpg",
+          "title": {
+            "zh": "五款燈雕",
+            "en": "Five forms",
+            "ja": "五つの灯り",
+            "ko": "다섯 가지 빛"
+          },
+          "meta": "1080 × 1350 · JPEG",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/instagram/IG-02-companions.jpg",
+          "title": {
+            "zh": "同行",
+            "en": "Companions",
+            "ja": "ふたり",
+            "ko": "동행자들"
+          },
+          "meta": "1080 × 1350 · JPEG",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/instagram/IG-03-cat-studies.jpg",
+          "title": {
+            "zh": "兩款貓燈",
+            "en": "Two cat studies",
+            "ja": "二匹の猫",
+            "ko": "고양이 두 마리"
+          },
+          "meta": "1080 × 1350 · JPEG",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/instagram/IG-04-first-snow.jpg",
+          "title": {
+            "zh": "初雪",
+            "en": "First Snow",
+            "ja": "初雪",
+            "ko": "첫눈"
+          },
+          "meta": "1080 × 1350 · JPEG",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "facebook",
+      "title": {
+        "zh": "Facebook",
+        "en": "Facebook",
+        "ja": "Facebook",
+        "ko": "Facebook"
+      },
+      "items": [
+        {
+          "href": "assets/campaign/stills/facebook/FB-01-five-forms.jpg",
+          "title": {
+            "zh": "五款燈雕",
+            "en": "Five forms",
+            "ja": "五つの灯り",
+            "ko": "다섯 가지 빛"
+          },
+          "meta": "1600 × 900 · JPEG",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/facebook/FB-02-angel-pair.jpg",
+          "title": {
+            "zh": "同行",
+            "en": "Companions",
+            "ja": "ふたり",
+            "ko": "동행자들"
+          },
+          "meta": "1600 × 900 · JPEG",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/facebook/FB-03-cat-studies.jpg",
+          "title": {
+            "zh": "兩款貓燈",
+            "en": "Two cat studies",
+            "ja": "二匹の猫",
+            "ko": "고양이 두 마리"
+          },
+          "meta": "1600 × 900 · JPEG",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "rednote",
+      "title": {
+        "zh": "小紅書 · REDnote",
+        "en": "小紅書 · REDnote",
+        "ja": "小紅書 · REDnote",
+        "ko": "小紅書 · REDnote"
+      },
+      "items": [
+        {
+          "href": "assets/campaign/stills/xiaohongshu/XHS-01-herald.jpg",
+          "title": {
+            "zh": "報喜",
+            "en": "Herald",
+            "ja": "知らせ",
+            "ko": "기쁜 소식"
+          },
+          "meta": "900 × 1200 · JPEG",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/xiaohongshu/XHS-02-cat-studies.jpg",
+          "title": {
+            "zh": "兩款貓燈",
+            "en": "Two cat studies",
+            "ja": "二匹の猫",
+            "ko": "고양이 두 마리"
+          },
+          "meta": "900 × 1200 · JPEG",
+          "kind": "image"
+        },
+        {
+          "href": "assets/campaign/stills/xiaohongshu/XHS-03-first-snow.jpg",
+          "title": {
+            "zh": "初雪",
+            "en": "First Snow",
+            "ja": "初雪",
+            "ko": "첫눈"
+          },
+          "meta": "900 × 1200 · JPEG",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "copy",
+      "title": {
+        "zh": "上架及發帖文案",
+        "en": "Listing and social copy",
+        "ja": "商品説明と投稿文",
+        "ko": "상품 설명과 게시글"
+      },
+      "items": [
+        {
+          "href": "assets/campaign/copy/captions-and-listings.csv",
+          "title": {
+            "zh": "全部平台文案",
+            "en": "All captions and listings",
+            "ja": "掲載文と投稿文一覧",
+            "ko": "전체 문구 모음"
+          },
+          "meta": "CSV · UTF-8",
+          "kind": "text"
+        },
+        {
+          "href": "assets/campaign/copy/zh-Hant.txt",
+          "title": {
+            "zh": "繁體中文",
+            "en": "繁體中文",
+            "ja": "繁體中文",
+            "ko": "繁體中文"
+          },
+          "meta": "TXT · UTF-8",
+          "kind": "text"
+        },
+        {
+          "href": "assets/campaign/copy/en.txt",
+          "title": {
+            "zh": "English",
+            "en": "English",
+            "ja": "English",
+            "ko": "English"
+          },
+          "meta": "TXT · UTF-8",
+          "kind": "text"
+        },
+        {
+          "href": "assets/campaign/copy/ja.txt",
+          "title": {
+            "zh": "日本語",
+            "en": "日本語",
+            "ja": "日本語",
+            "ko": "日本語"
+          },
+          "meta": "TXT · UTF-8",
+          "kind": "text"
+        },
+        {
+          "href": "assets/campaign/copy/ko.txt",
+          "title": {
+            "zh": "한국어",
+            "en": "한국어",
+            "ja": "한국어",
+            "ko": "한국어"
+          },
+          "meta": "TXT · UTF-8",
+          "kind": "text"
+        },
+        {
+          "href": "assets/campaign/copy/zh-Hans.txt",
+          "title": {
+            "zh": "简体中文 · 小红书 / 抖音",
+            "en": "简体中文 · 小红书 / 抖音",
+            "ja": "简体中文 · 小红书 / 抖音",
+            "ko": "简体中文 · 小红书 / 抖音"
+          },
+          "meta": "TXT · UTF-8",
+          "kind": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  Vorollumina 流光 · Campaign library
+  檔案目錄由 assets/campaign/library.json 讀入（Codex 維護），本頁只負責排版。
+  語言：?lang=zh|en|ja|ko，另有 ?lang=bi 中英對照。回主頁：index.html?lang=…#packaging
+-->
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e6">
+<title>Campaign library · Vorollumina 流光</title>
+<meta name="description" content="Vorollumina 流光 campaign library: print files for the paper suite, product listing images, social images and copy in four languages.">
+<link rel="icon" href="assets/brand/symbol-night.svg" type="image/svg+xml">
+<link rel="preload" href="assets/type/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/campaign-library.css?v=180ddbf7a1">
+</head>
+<body>
+<a class="skip" href="#library" id="skip">Skip to the files</a>
+
+<header class="top">
+  <a class="mark" id="brand" href="index.html?lang=en#packaging"><img src="assets/brand/logo-h-ivory.svg" width="682" height="96" alt="Vorollumina 流光"></a>
+  <nav class="lang" id="lang" aria-label="Language · 語言">
+    <a href="?lang=zh" data-lang="zh" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+    <a href="?lang=en" data-lang="en" lang="en" hreflang="en">English</a>
+    <a href="?lang=ja" data-lang="ja" lang="ja" hreflang="ja">日本語</a>
+    <a href="?lang=ko" data-lang="ko" lang="ko" hreflang="ko">한국어</a>
+    <a href="?lang=bi" data-lang="bi" lang="zh-Hant">中英對照</a>
+  </nav>
+</header>
+
+<main>
+  <section class="lead" aria-labelledby="title">
+    <div class="lead-copy">
+      <p class="over">Vorollumina 流光</p>
+      <h1 id="title">Campaign library</h1>
+      <p class="sum" id="summary">Everything prepared for Vorollumina is filed here. View each piece on this page, or download the file itself.</p>
+      <p class="lead-links"><a class="go" id="browse" href="#library">Browse the files ↓</a><a class="quiet" id="back-top" href="index.html?lang=en#packaging">Back to the gallery: packaging</a></p>
+    </div>
+    <figure class="lead-art">
+      <img id="art" src="assets/campaign/paper-suite.webp" width="1536" height="1024" fetchpriority="high" alt="Styling study of the paper suite: cord hangtag, blessing card, folded note and kraft cradle.">
+      <figcaption id="art-cap">Styling study of the paper suite: cord hangtag, blessing card, folded note and kraft cradle.</figcaption>
+    </figure>
+  </section>
+
+  <nav class="index" id="index" aria-label="Contents" hidden></nav>
+
+  <div id="library" aria-live="polite">
+    <p class="state" id="state">Loading the file list…</p>
+    <noscript><p class="state">The file list needs JavaScript. The manifest itself is at <a href="assets/campaign/library.json">assets/campaign/library.json</a>.</p></noscript>
+  </div>
+
+  <section class="return">
+    <a class="go" id="back" href="index.html?lang=en#packaging">Back to the gallery: packaging</a>
+  </section>
+</main>
+
+<footer class="foot"><span>Vorollumina <span lang="zh-Hant">流光</span></span></footer>
+
+<script src="assets/campaign-library.js?v=28968df2cc" defer></script>
+</body>
+</html>
