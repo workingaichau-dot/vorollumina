@@ -579,12 +579,12 @@
     var picture = D.createElement('picture');
     var portrait = D.createElement('source');
     portrait.media = '(max-width: 760px)';
-    portrait.srcset = 'assets/renders/hero-mobile.webp';
+    portrait.srcset = 'assets/renders/hero-mobile.webp?v=4ba888319d';
     picture.appendChild(portrait);
     picture.appendChild(im);
     $('#hero-art').appendChild(picture);
     im.fetchPriority = 'high';
-    im.src = 'assets/renders/hero-atelier.webp';
+    im.src = 'assets/renders/hero-atelier.webp?v=4a54fe2934';
   }
 
   /* ---------------- 開始 ---------------- */

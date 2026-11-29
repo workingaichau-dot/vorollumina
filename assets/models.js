@@ -16,7 +16,7 @@
 (function (global) {
   'use strict';
 
-  var VERSION = '0.2.2';
+  var VERSION = '0.2.4';
   var TARGET_HEIGHT = 2.6;
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -141,15 +141,32 @@
     var y0 = profile.y0;
     var y1 = profile.y1;
     var lineRadius = opts.lineRadius || 0.023;
-    for (var i = 0; i < count; i += 1) {
-      (function (i) {
-        var angle = i / count * Math.PI * 2;
-        group.add(tube(THREE, function (t) {
-          var y = y0 + (y1 - y0) * t;
-          return bodyPoint(profile, y, angle);
-        }, lineRadius, material, opts.tubular || 44, 5));
-      }(i));
+    // Each fluted strip has a rounded face. Its angular width follows the
+    // sphere, so the open slot stays proportional even near its poles.
+    var positions = [], indices = [];
+    var rows = opts.tubular || 36, sides = 10, step = Math.PI * 2 / count;
+    for (var rib = 0; rib < count; rib++) {
+      var base = positions.length / 3;
+      for (var row = 0; row <= rows; row++) {
+        var y = y0 + (y1 - y0) * row / rows;
+        var radius = Math.max(.012, profile.radius(y));
+        for (var side = 0; side < sides; side++) {
+          var phase = Math.PI * 2 * side / sides;
+          var angle = rib * step + .385 * step * Math.cos(phase);
+          var r = radius + Math.sin(phase) * Math.min(lineRadius, radius * .2);
+          positions.push(r * Math.cos(angle), y, r * Math.sin(angle));
+          if (row < rows) {
+            var a = base + row * sides + side, b = base + row * sides + (side + 1) % sides;
+            indices.push(a, b, a + sides, b, b + sides, a + sides);
+          }
+        }
+      }
     }
+    var geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+    group.add(mesh(THREE, geometry, material));
     addHorizontalRing(THREE, group, profile, y0, profile.radius(y0), material, lineRadius * 2.1);
     addHorizontalRing(THREE, group, profile, y1, profile.radius(y1), material, lineRadius * 1.7);
     group.name = 'Shell_OpenVerticalRibs';
@@ -325,14 +342,14 @@
     return { y0: y0, y1: y1, radius: radius, center: center || function () { return [0, 0]; } };
   }
 
-  function angelUnit(THREE, mats, lights, scale) {
+  function angelUnit(THREE, mats, lights, scale, lattice) {
     var g = new THREE.Group();
     var bodyRadius = maxRadius(
       spline([[0.15, 0.42], [0.52, 0.47], [0.92, 0.43], [1.28, 0.34], [1.53, 0.24], [1.66, 0.12], [1.72, 0.06]]),
       ball(1.91, 0.31)
     );
     var profile = makeProfile(0.15, 2.16, bodyRadius);
-    var shell = diamondLattice(THREE, profile, mats.shell, { count: 22, turn: 2.18, lineRadius: 0.012, tubular: 38 });
+    var shell = diamondLattice(THREE, profile, mats.shell, lattice || { count: 22, turn: 2.18, lineRadius: 0.012, tubular: 38 });
     g.add(shell);
     var base = mesh(THREE, new THREE.CylinderGeometry(0.48, 0.51, 0.14, 44), mats.gold);
     base.position.y = 0.08;
@@ -359,7 +376,7 @@
   }
 
   function buildA1(THREE, mats, lights) {
-    var g = angelUnit(THREE, mats, lights, 1);
+    var g = angelUnit(THREE, mats, lights, 1, { count: 36, turn: 2.18, lineRadius: 0.0092, tubular: 48 });
     g.name = 'Voro_A1_SingleAngel';
     return g;
   }

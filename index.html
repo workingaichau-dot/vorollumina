@@ -1,11 +1,6 @@
 <!doctype html>
-<!--
-  Vorollumina 流光　首頁（12 月市集版）
-  次序：封面 → 一段小字 → 五款目錄配一幅大圖 → 立體分層 → 實物 → 訂購與市集（整行排版，沒有卡牆）。
-  data-hero="render"：封面用 assets/renders/hero.webp（載入失敗自動退回去背造型圖企台）；"cutout"：只用去背造型圖企台。
-  網址：?lang=en|zh　?sku=A1|A2|C1|C2|S1　（測試用：?hero=render|cutout　?still=1）
--->
-<html lang="en" data-lang="en" data-hero="render" class="no-js">
+
+<html lang="en" data-lang="en" data-sku="A1" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,279 +11,50 @@
 <link rel="alternate" hreflang="zh-Hant-HK" href="?lang=zh">
 <link rel="icon" href="assets/brand/symbol-night.svg" type="image/svg+xml">
 <script>(function(){var d=document.documentElement,l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('voro-lang')}catch(e){}if(l!=='en'&&l!=='zh'){l='en'}d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant-HK':'en';d.className=d.className.replace('no-js','js')})();</script>
-<link rel="stylesheet" href="assets/maison.css?v=e7395df39f">
+<link rel="stylesheet" href="assets/gallery.css?v=c5bb64efcf">
+<link rel="stylesheet" href="assets/atelier-orbit.css?v=77a21ef47f">
+<link rel="stylesheet" href="assets/fable-gallery.css?v=f0ac69f317">
 <link rel="preload" href="assets/type/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/atelier.css?v=e0a0276a46">
+
 </head>
 <body>
-<a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到內容</span></a>
-
-<header class="bar" id="bar">
-  <a class="bar-logo" href="#top" data-en-label="Vorollumina — back to top" data-zh-label="Vorollumina 流光　回到頁頂" aria-label="Vorollumina — back to top"><img src="assets/brand/logo-h-night.svg" width="682" height="96" alt="Vorollumina 流光"></a>
-  <nav class="bar-nav" data-en-label="Chapters" data-zh-label="章節" aria-label="Chapters">
-    <a href="#five" data-nav="five"><span class="en">The five</span><span class="zh">五款</span></a>
-    <a href="#layers" data-nav="layers"><span class="en">In 3D</span><span class="zh">立體</span></a>
-    <a href="#proof" data-nav="proof"><span class="en">Actual photo</span><span class="zh">實物</span></a>
-    <a href="#order" data-nav="order"><span class="en">Order</span><span class="zh">訂購</span></a>
-    <a href="#visit" data-nav="visit"><span class="en">Market</span><span class="zh">市集</span></a>
-  </nav>
-  <div class="lang" role="group" aria-label="Language 語言">
-    <a href="?lang=en" data-set-lang="en" hreflang="en" lang="en">EN</a>
-    <a href="?lang=zh" data-set-lang="zh" hreflang="zh-Hant-HK" lang="zh-Hant-HK">中文</a>
-  </div>
-</header>
-
-<div class="flow" id="flow" aria-hidden="true"></div>
-
-<main id="main">
-
-  <!-- ================= 01 封面：一盞燈一幅畫面 ================= -->
-  <section class="first" id="top" data-chapter="top" aria-labelledby="h-first">
-    <div class="first-stage" id="stage">
-      <div class="plate" id="plate-hero">
-        <div class="hero-art" id="hero-art">
-          <div class="set">
-            <div class="niche"></div>
-            <div class="aura"></div>
-            <div class="table"></div>
-            <div class="pool"></div>
-            <div class="lampbox">
-              <img class="mirror" src="assets/cutouts/A1.webp" width="1086" height="1448" alt="" aria-hidden="true">
-              <img src="assets/cutouts/A1.webp" width="1086" height="1448" alt="Herald, the single angel: a white diamond-lattice shell lit warm from inside, with a halo above." data-en-alt="Herald, the single angel: a white diamond-lattice shell lit warm from inside, with a halo above." data-zh-alt="報喜・單天使：白色菱格殼身由內透出暖光，頭頂一圈光環。">
-            </div>
-          </div>
-        </div>
-        <div class="hero-shade"></div>
-
-        <div class="hero-copy" id="hero-copy">
-          <p class="kick"><span class="en">Vorollumina Atelier</span><span class="zh">流光工房</span></p>
-          <h1 id="h-first"><span class="en">Openwork<br><em>light sculptures</em></span><span class="zh">鏤空燈雕</span></h1>
-          <p class="at-deck"><span class="en">Five sculptural lamps, printed in open lattice and lit from within. From HK$138.</span><span class="zh">五款 3D 打印燈雕，光從鏤空燈身透出。港幣 138 元起。</span></p>
-          <div class="hero-cta">
-            <a class="btn solid" href="#five"><span class="en">View the five</span><span class="zh">看五款</span></a>
-            <a class="tlink" href="order.html?mode=group&amp;lang=en" data-go="group"><span class="en">Group enquiry</span><span class="zh">團體查詢</span></a>
-          </div>
-        </div>
-
-        <div class="hero-side">
-          <p class="hero-feat"><b>A1</b><span class="en">Herald · HK$168</span><span class="zh">報喜・HK$168</span></p>
-          <p class="src src-cut"><span class="en"><b>Cutout</b><i class="tail"> from the actual photo, AI-assisted</i></span><span class="zh"><b>去背造型圖</b><i class="tail">　按實物原相 AI 輔助去背</i></span></p>
-          <p class="src src-render"><span class="en"><b>Computer render</b><i class="tail"> of the 3D model</i></span><span class="zh"><b>電腦渲染</b><i class="tail">　立體造型</i></span></p>
-        </div>
-        <div class="at-details" id="at-details"><figure class="at-detail" data-detail="0"><img src="assets/renders/hero-macro.webp" alt="Computer render of the pierced shell, with warm light visible through the openings." data-en-alt="Computer render of the pierced shell, with warm light visible through the openings." data-zh-alt="電腦渲染：暖光透過菱形鏤孔。" decoding="async"><figcaption><span class="en">Diamond lattice</span><span class="zh">菱形鏤格</span></figcaption></figure><figure class="at-detail" data-detail="1"><img src="assets/renders/hero-halo.webp" alt="Computer render of the halo above the crown." data-en-alt="Computer render of the halo above the crown." data-zh-alt="電腦渲染：頭冠上方的琥珀色光環。" decoding="async"><figcaption><span class="en">Amber halo</span><span class="zh">琥珀光環</span></figcaption></figure><figure class="at-detail" data-detail="2"><img src="assets/renders/hero-foot.webp" alt="Computer render of the lower shell and gold-coloured foot." data-en-alt="Computer render of the lower shell and gold-coloured foot." data-zh-alt="電腦渲染：燈身下緣及金色底座。" decoding="async"><figcaption><span class="en">The gold foot</span><span class="zh">金色底座</span></figcaption></figure></div>
-        <nav class="at-cues" aria-label="Herald details" data-en-label="Herald details" data-zh-label="報喜燈雕細節"><button type="button" data-shot="0" data-en-label="View diamond lattice" data-zh-label="看菱形鏤格" aria-label="View diamond lattice"><i></i></button><button type="button" data-shot="1" data-en-label="View amber halo" data-zh-label="看琥珀光環" aria-label="View amber halo"><i></i></button><button type="button" data-shot="2" data-en-label="View the gold foot" data-zh-label="看金色底座" aria-label="View the gold foot"><i></i></button></nav>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 一段小字 ================= -->
-  <section class="intro" aria-label="Vorollumina">
-    <div class="wrap intro-in rise">
-      <p class="en">Vorollumina makes five light sculptures. Each has a 3D-printed openwork shell and a built-in lithium battery that lights it from inside, from HK$138 to HK$268.</p>
-      <p class="zh">流光有五款燈雕。每款都是 3D 打印的鏤空殼身，內置鋰電池，光從內裡透出，售價由 HK$138 至 HK$268。</p>
-    </div>
-  </section>
-
-  <!-- ================= 02 五款：一張目錄配一幅大圖 ================= -->
-  <section class="index" id="five" data-chapter="five" data-flow="68,56,1.2,.42" aria-labelledby="h-five">
-    <div class="wrap">
-      <div class="index-grid" id="index-grid">
-        <svg class="thread" id="thread" aria-hidden="true" focusable="false"><path id="thread-p" d=""/></svg>
-
-        <div class="index-list">
-          <p class="kick"><i>02</i><span class="en">The five</span><span class="zh">五款</span></p>
-          <h2 class="h-quiet" id="h-five"><span class="en">Choose one. The rest of the page follows it.</span><span class="zh">選一款，下面的內容都會跟著它。</span></h2>
-          <div class="cat" id="cat" role="radiogroup" aria-labelledby="h-five">
-            <button type="button" role="radio" aria-checked="true" data-sku="A1"><i class="mk" aria-hidden="true"></i><span class="cd">A1</span><span class="nm"><span class="en">Herald</span><span class="zh">報喜</span><small><span class="en">Single angel</span><span class="zh">單天使</span></small></span><span class="pr">HK$168</span></button>
-            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-sku="A2"><i class="mk" aria-hidden="true"></i><span class="cd">A2</span><span class="nm"><span class="en">Companions</span><span class="zh">同行</span><small><span class="en">Angel pair</span><span class="zh">雙天使</span></small></span><span class="pr">HK$268</span></button>
-            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-sku="C1"><i class="mk" aria-hidden="true"></i><span class="cd">C1</span><span class="nm"><span class="en">Stillness</span><span class="zh">靜坐</span><small><span class="en">Lattice cat</span><span class="zh">菱格貓</span></small></span><span class="pr">HK$148</span></button>
-            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-sku="C2"><i class="mk" aria-hidden="true"></i><span class="cd">C2</span><span class="nm"><span class="en">Glance</span><span class="zh">回眸</span><small><span class="en">Turning cat</span><span class="zh">側身貓</span></small></span><span class="pr">HK$158</span></button>
-            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-sku="S1"><i class="mk" aria-hidden="true"></i><span class="cd">S1</span><span class="nm"><span class="en">First Snow</span><span class="zh">初雪</span><small><span class="en">Snowman</span><span class="zh">雪人</span></small></span><span class="pr">HK$138</span></button>
-          </div>
-          <p class="cat-form" data-b="form" aria-live="polite"><span class="en">Round head, two wings and a halo above; diamond lattice all over.</span><span class="zh">圓頭、雙翼，頭頂一圈光環；全身菱格。</span></p>
-          <p class="note"><span class="en">3D-printed · Built-in lithium battery</span><span class="zh">3D 打印・內置鋰電池</span></p>
-        </div>
-
-        <div class="show" id="show">
-          <div class="pool" aria-hidden="true"></div>
-          <div class="slide on" id="slide-a"><img src="assets/cutouts/A1.webp" width="1086" height="1448" alt="Cutout: Herald, single angel" style="--drop:.5%"></div>
-          <div class="slide" id="slide-b"><img alt="" width="1086" height="1448"></div>
-          <div class="show-foot">
-            <p class="src"><span class="en"><b>Cutout</b><i class="tail"> from the actual photo, AI-assisted.</i> Not to scale.</span><span class="zh"><b>去背造型圖</b><i class="tail">　按實物原相 AI 輔助去背，</i>　並非按比例</span></p>
-            <div class="show-nav">
-              <button type="button" id="prev" data-en-label="Previous piece" data-zh-label="上一款" aria-label="Previous piece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
-              <span class="count" aria-hidden="true"><b id="count">1</b> / 5</span>
-              <button type="button" id="next" data-en-label="Next piece" data-zh-label="下一款" aria-label="Next piece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 03 立體：幾何分層 ================= -->
-  <section class="sec layers" id="layers" data-chapter="layers" data-flow="30,50,1.1,.4" aria-labelledby="h-layers">
-    <div class="wrap layers-grid">
-      <div class="draw rise" id="draw" role="img" aria-label="Line drawing of the piece, separated into its geometric layers" data-en-label="Line drawing of the piece, separated into its geometric layers" data-zh-label="所選款式的幾何線圖，可分開成數層"></div>
-      <div class="layers-txt rise">
-        <p class="kick"><i>03</i><span class="en">In 3D</span><span class="zh">立體</span></p>
-        <h2 id="h-layers"><span class="en">The shape,<br>taken apart</span><span class="zh">把造型分開看</span></h2>
-        <p class="lead"><span class="en">Drag to separate the geometry of <span data-b="name-en">Herald</span>. This is a line drawing made from the product photos, not a production drawing and not a parts list.</span><span class="zh">左右拖動，把「<span data-b="name-zh">報喜</span>」的幾何層分開。這是按產品相繪畫的線圖，不是生產圖，也不是零件清單。</span></p>
-        <div class="slide-row">
-          <span><span class="en">Together</span><span class="zh">合</span></span>
-          <input type="range" id="explode" min="0" max="100" value="0" step="1" aria-label="Separate the layers" data-en-label="Separate the layers" data-zh-label="分開幾何層">
-          <span><span class="en">Apart</span><span class="zh">分</span></span>
-        </div>
-        <ol class="legend" id="legend">
-          <li><span class="en">Halo ring</span><span class="zh">光環</span></li>
-          <li><span class="en">Round head, diamond lattice</span><span class="zh">圓頭・菱格</span></li>
-          <li><span class="en">Flat wings</span><span class="zh">平面雙翼</span></li>
-          <li><span class="en">Bell-shaped shell, diamond lattice</span><span class="zh">鐘形殼身・菱格</span></li>
-          <li><span class="en">Base band</span><span class="zh">底環</span></li>
-        </ol>
-        <p class="layers-cta"><a class="tlink" href="studio.html?sku=A1&amp;lang=en&amp;explode=1" data-go="explode"><span class="en">Turn it and take it apart in the 3D Studio →</span><span class="zh">到立體工坊轉動、拆開看 →</span></a></p>
-        <p class="src"><span class="en"><b>Line drawing</b>, drawn from product photos</span><span class="zh"><b>幾何線圖</b>　按產品相繪畫</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 04 實物 ================= -->
-  <section class="proof" id="proof" data-chapter="proof" data-flow="50,60,1,0" aria-labelledby="h-proof">
-    <div class="wrap proof-grid">
-      <div class="lens-col rise">
-        <div class="lens" id="lens" data-mode="close">
-          <div class="lens-pan" id="lens-pan">
-            <img data-img="actual" src="assets/actual/A1.webp" width="1125" height="1500" loading="lazy" alt="Actual photo: Herald, single angel" data-alt="actual">
-            <button type="button" class="pin" data-zone="0" style="left:43.5%;top:19.5%" tabindex="-1" aria-hidden="true"><span>1</span></button>
-            <button type="button" class="pin" data-zone="1" style="left:47%;top:56%" tabindex="-1" aria-hidden="true"><span>2</span></button>
-            <button type="button" class="pin" data-zone="2" style="left:50%;top:79%" tabindex="-1" aria-hidden="true"><span>3</span></button>
-          </div>
-          <img class="cmp-top" data-img="editorial" src="assets/editorial/A1.webp" width="1086" height="1449" loading="lazy" alt="AI-generated studio visual: Herald, single angel" data-alt="editorial">
-          <span class="cmp-tag a"><span class="en">Actual photo</span><span class="zh">實物原相</span></span>
-          <span class="cmp-tag b"><span class="en">Studio visual, AI-generated</span><span class="zh">棚拍示意（AI 生成）</span></span>
-          <div class="cmp-bar" id="cmp-bar" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="How much of the actual photo is shown" data-en-label="How much of the actual photo is shown" data-zh-label="實物原相顯示的範圍"><i></i></div>
-        </div>
-        <p class="src"><span class="en"><b>Actual photo</b>, supplied by the brand, compressed only</span><span class="zh"><b>實物原相</b>　品牌提供，只做壓縮</span></p>
-      </div>
-
-      <div class="proof-side rise">
-        <p class="kick"><i>04</i><span class="en">Actual photo</span><span class="zh">實物</span></p>
-        <h2 id="h-proof" data-b="namekind"><span class="en">Herald, single angel</span><span class="zh">報喜・單天使</span></h2>
-
-        <div class="tabs" role="tablist" data-en-label="Ways to look at the photo" data-zh-label="看相的方法" aria-label="Ways to look at the photo">
-          <button type="button" role="tab" id="tab-close" aria-selected="true" aria-controls="panel-close" data-mode="close"><span class="en">Three places up close</span><span class="zh">近看三處</span></button>
-          <button type="button" role="tab" id="tab-compare" aria-selected="false" aria-controls="panel-compare" tabindex="-1" data-mode="compare"><span class="en">Against the studio visual</span><span class="zh">對照棚拍示意</span></button>
-        </div>
-
-        <div id="panel-close" role="tabpanel" aria-labelledby="tab-close">
-          <ol class="zones" id="zones">
-            <li><button type="button" data-zone="0" aria-pressed="false"><span class="n">1</span><span><b><span class="en">Halo</span><span class="zh">光環</span></b><span class="d"><span class="en">A translucent amber ring held above the head.</span><span class="zh">頭頂一圈琥珀色的半透明圓環。</span></span></span></button></li>
-            <li><button type="button" data-zone="1" aria-pressed="false"><span class="n">2</span><span><b><span class="en">Diamond lattice</span><span class="zh">菱格殼身</span></b><span class="d"><span class="en">A white shell pierced with diamond openings. Lit, the light shows through every one.</span><span class="zh">白色殼身滿佈菱形孔，亮燈時光從每一格透出。</span></span></span></button></li>
-            <li><button type="button" data-zone="2" aria-pressed="false"><span class="n">3</span><span><b><span class="en">Base band</span><span class="zh">底環</span></b><span class="d"><span class="en">An amber translucent band at the foot; it glows with the lamp.</span><span class="zh">底部一圈琥珀色半透明環，亮燈時一同透光。</span></span></span></button></li>
-          </ol>
-          <p class="zones-foot"><button type="button" class="whole" id="whole" data-zone="-1" aria-pressed="true"><span class="en">Whole photo</span><span class="zh">看全貌</span></button><span class="note"><span class="en">Described from this photo only.</span><span class="zh">只按這張相描述。</span></span></p>
-        </div>
-
-        <div id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
-          <p class="panel-lead"><span class="en">Drag across the picture, or use the arrow keys. One side is the actual photo; the other is an AI-generated studio visual. Where the two differ, the actual piece is what counts.</span><span class="zh">左右拖動畫面，或用方向鍵。一邊是實物原相，另一邊是 AI 生成的棚拍示意；兩者有出入時，以實物為準。</span></p>
-          <ul class="see" id="see">
-            <li><span class="en">White diamond-lattice shell, round head, two wings</span><span class="zh">白色菱格殼身，圓頭、雙翼</span></li>
-            <li><span class="en">Amber translucent halo and base band</span><span class="zh">琥珀色半透明的光環和底環</span></li>
-            <li><span class="en">Warm yellow light when lit</span><span class="zh">亮燈時透出暖黃光</span></li>
-          </ul>
-        </div>
-
-        <dl class="rows facts">
-          <div><dt><span class="en">Price</span><span class="zh">售價</span></dt><dd class="num" data-b="price">HK$168</dd></div>
-          <div><dt><span class="en">Made by</span><span class="zh">製作</span></dt><dd><span class="en">3D printing</span><span class="zh">3D 打印</span></dd></div>
-          <div><dt><span class="en">Power</span><span class="zh">供電</span></dt><dd><span class="en">Built-in lithium battery</span><span class="zh">內置鋰電池</span></dd></div>
-        </dl>
-        <p class="note"><span class="en">Size, light colour and packaging are not listed on this page. Ask when you order.</span><span class="zh">本頁沒有列出尺寸、燈色和包裝，落單時可一併查詢。</span></p>
-      </div>
-    </div>
-
-    <div class="wrap sources rise" id="sources">
-      <h3><span class="en">Where each image comes from</span><span class="zh">圖像來源</span></h3>
-      <dl class="rows">
-        <div><dt><span class="en">Actual photo</span><span class="zh">實物原相</span></dt><dd><span class="en">Supplied by the brand. Compressed only.</span><span class="zh">品牌提供，只做壓縮。</span></dd></div>
-        <div><dt><span class="en">Cutout</span><span class="zh">去背造型圖</span></dt><dd><span class="en">Cut out from the actual photo with AI assistance. Not the original photo.</span><span class="zh">按實物原相以 AI 輔助去背，不是原相。</span></dd></div>
-        <div><dt><span class="en">Studio visual</span><span class="zh">棚拍示意</span></dt><dd><span class="en">AI-generated styling. Details follow the actual piece.</span><span class="zh">AI 生成的造型情境，細節以實物為準。</span></dd></div>
-        <div><dt><span class="en">Computer render</span><span class="zh">電腦渲染</span></dt><dd><span class="en">Rendered from a 3D model rebuilt from product photos. Not a scan, not a production drawing.</span><span class="zh">立體造型按產品相重建後渲染，不是掃描，也不是生產圖。</span></dd></div>
-        <div><dt><span class="en">Line drawing</span><span class="zh">幾何線圖</span></dt><dd><span class="en">A diagram drawn from product photos.</span><span class="zh">按產品相繪畫的示意圖。</span></dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- ================= 05 訂購與市集：整行排版 ================= -->
-  <section class="order" id="order" data-chapter="order" aria-labelledby="h-order">
-    <div class="wrap">
-      <div class="rise">
-        <p class="kick"><i>05</i><span class="en">Order</span><span class="zh">訂購</span></p>
-        <h2 id="h-order"><span class="en">Order one piece,<br>or ask as a group</span><span class="zh">個人訂購，<br>或團體查詢</span></h2>
-      </div>
-
-      <div class="ledger rise">
-        <div class="entry" id="solo">
-          <p class="lb"><span class="en">Individual</span><span class="zh">個人</span></p>
-          <p class="what"><span class="big" data-b="name"><span class="en">Herald</span><span class="zh">報喜</span></span><span class="meta"><span data-b="code">A1</span>　<span data-b="kind"><span class="en">Single angel</span><span class="zh">單天使</span></span></span></p>
-          <p class="amt num" data-b="price">HK$168</p>
-          <a class="btn solid" href="order.html?sku=A1&amp;lang=en" data-go="order"><span class="en">Order this piece</span><span class="zh">訂購這一款</span><span class="arr" aria-hidden="true">→</span></a>
-        </div>
-        <div class="entry" id="group">
-          <p class="lb"><span class="en">Group</span><span class="zh">團體</span></p>
-          <p class="what"><span class="txt"><span class="en">Churches, fellowships and companies ordering several pieces at once can ask for a quote first.</span><span class="zh">教會、團契、公司一次訂購多盞，可以先查詢報價。</span></span></p>
-          <p class="amt"></p>
-          <a class="btn line" href="order.html?mode=group&amp;lang=en" data-go="group"><span class="en">Group enquiry</span><span class="zh">團體查詢</span><span class="arr" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <p class="note terms"><span class="en">To order another piece, change it in the bar at the bottom of the screen or in the list above. “Order” opens a form; nothing is charged on this site. We reply to confirm the pieces and quantity. Stock and hand-over time are as stated in that reply.</span><span class="zh">想訂其他款式，可在畫面底部的一條或上面的目錄更換。按「訂購」會前往落單頁填寫資料，並非即時付款。收到後會回覆確認款式和數量；存貨和交收時間以回覆為準。</span></p>
-
-      <div class="visit rise" id="visit" data-chapter="visit">
-        <p class="kick"><i>06</i><span class="en">Market</span><span class="zh">市集</span></p>
+<a class="skip" href="#details"><span class="en" lang="en">Skip to product details</span><span class="zh" lang="zh-Hant-HK">跳至產品細節</span></a>
+<header class="mast"><a class="wordmark" href="#top"><img src="assets/brand/logo-h-night.svg" width="682" height="96" alt="Vorollumina 流光"></a><nav aria-label="Sections"><a href="#details" class=""><span class="en" lang="en">Details</span><span class="zh" lang="zh-Hant-HK">細節</span></a><a href="#packaging" class=""><span class="en" lang="en">Packaging</span><span class="zh" lang="zh-Hant-HK">包裝</span></a><a href="#visit" class=""><span class="en" lang="en">Visit</span><span class="zh" lang="zh-Hant-HK">市集</span></a></nav><div class="lang"><a href="?lang=en" data-set-lang="en" lang="en">EN</a><a href="?lang=zh" data-set-lang="zh" lang="zh-Hant-HK">中文</a></div></header>
+<main>
+<section class="gallery" id="top" aria-labelledby="hero-title">
+<div class="orama" id="hero-art">
+<picture id="poster"><source media="(max-width:760px)" srcset="assets/renders/hero-mobile.webp?v=4ba888319d"><img src="assets/renders/hero-atelier.webp?v=4a54fe2934" fetchpriority="high" alt=""></picture>
+<div id="atelier-view" tabindex="0" aria-label="3D product viewer"></div>
+</div>
+<div class="hero-letter">
+<p class="overline"><span class="en" lang="en">Vorollumina Atelier</span><span class="zh" lang="zh-Hant-HK">流光工房</span></p>
+<h1 id="hero-title" data-field="name"><span class="en" lang="en">Herald</span><span class="zh" lang="zh-Hant-HK">報喜</span></h1>
+<p class="sub" data-field="poem"><span class="en" lang="en">A ring of amber above a pair of ivory wings.</span><span class="zh" lang="zh-Hant-HK">一圈琥珀色光環，懸在象牙白雙翼之上。</span></p>
+<div class="herometa"><span data-field="kind"><span class="en" lang="en">Single angel</span><span class="zh" lang="zh-Hant-HK">單天使</span></span><i></i><span data-field="price">HK$168</span></div>
+<a href="#details" class="explore"><span class="en" lang="en">Explore this piece ↓</span><span class="zh" lang="zh-Hant-HK">款式細節 ↓</span></a>
+</div>
+<span class="fallback-note"><span class="en">Studio rendering</span><span class="zh">造型渲染圖</span></span>
+<div class="turntools" id="turntools"><span class="hint"><span class="en" lang="en">Swipe beside the piece to browse · Drag the piece to turn</span><span class="zh" lang="zh-Hant-HK">掃空位換款 · 拖住燈身旋轉</span></span><button data-turn="-30" type="button" aria-label="Rotate left">↶</button><button data-turn="30" type="button" aria-label="Rotate right">↷</button></div>
+<div class="shelf" id="five">
+<div class="transport"><button type="button" id="back" aria-label="Previous piece">←</button><span class="folio"><span id="number">01</span> / 05</span><button type="button" id="forward" aria-label="Next piece">→</button></div>
+<div class="names" role="radiogroup" aria-label="Five light sculptures"><button type="button" data-sku="A1" role="radio" aria-checked="true" tabindex="0"><span class="sno">A1</span><span class="en" lang="en">Herald</span><span class="zh" lang="zh-Hant-HK">報喜</span></button><button type="button" data-sku="A2" role="radio" aria-checked="false" tabindex="-1"><span class="sno">A2</span><span class="en" lang="en">Companions</span><span class="zh" lang="zh-Hant-HK">同行</span></button><button type="button" data-sku="C1" role="radio" aria-checked="false" tabindex="-1"><span class="sno">C1</span><span class="en" lang="en">Stillness</span><span class="zh" lang="zh-Hant-HK">靜坐</span></button><button type="button" data-sku="C2" role="radio" aria-checked="false" tabindex="-1"><span class="sno">C2</span><span class="en" lang="en">Glance</span><span class="zh" lang="zh-Hant-HK">回眸</span></button><button type="button" data-sku="S1" role="radio" aria-checked="false" tabindex="-1"><span class="sno">S1</span><span class="en" lang="en">First Snow</span><span class="zh" lang="zh-Hant-HK">初雪</span></button></div>
+<button type="button" id="playback" aria-pressed="true"><span class="en" lang="en">Pause</span><span class="zh" lang="zh-Hant-HK">暫停</span></button>
+</div>
+</section>
+<section id="details" class="spread section">
+<figure class="portrait"><img id="editorial" src="assets/editorial/A1.webp" width="1086" height="1449" loading="lazy" alt=""><figcaption><span class="en" lang="en">Studio visual</span><span class="zh" lang="zh-Hant-HK">造型棚拍示意</span></figcaption></figure>
+<div class="notes"><p class="overline"><span data-field="sku">A1</span> · <span data-field="kind">Single angel</span></p><h2 data-field="name">Herald</h2><p class="blurb" data-field="detail"></p><dl class="spec"><div><dt><span class="en" lang="en">Construction</span><span class="zh" lang="zh-Hant-HK">製作</span></dt><dd><span class="en" lang="en">3D-printed shell</span><span class="zh" lang="zh-Hant-HK">3D 打印燈身</span></dd></div><div><dt><span class="en" lang="en">Power</span><span class="zh" lang="zh-Hant-HK">供電</span></dt><dd><span class="en" lang="en">Built-in lithium battery</span><span class="zh" lang="zh-Hant-HK">內置鋰電池</span></dd></div><div><dt><span class="en" lang="en">Price</span><span class="zh" lang="zh-Hant-HK">售價</span></dt><dd data-field="price">HK$168</dd></div></dl>
+<p class="actions"><a class="button" data-go="order" href="order.html?sku=A1&amp;lang=en"><span class="en" lang="en">Reserve this piece</span><span class="zh" lang="zh-Hant-HK">預留這款</span></a><a data-go="studio" href="studio.html?sku=A1&amp;lang=en"><span class="en" lang="en">Open 3D studio ↗</span><span class="zh" lang="zh-Hant-HK">進入立體工坊 ↗</span></a></p></div></section>
+<section id="packaging" class="parcel section"><div class="parcel-copy"><p class="overline"><span class="en" lang="en">Presentation</span><span class="zh" lang="zh-Hant-HK">禮盒</span></p><h2><span class="en" lang="en">The folded carton</span><span class="zh" lang="zh-Hant-HK">六角紙盒</span></h2><p class="blurb"><span class="en" lang="en">The cats sit inside a blush-pink, six-sided paperboard carton. Its handle folds up from the top, and a long clear window shows the lamp inside.</span><span class="zh" lang="zh-Hant-HK">貓燈的淡粉紅六角紙盒，頂部摺出紙提手。正面的長透明窗一直延伸到兩邊斜面，可以望見燈身和底座。</span></p><p class="caption"><span class="en" lang="en">Cat carton · rendering based on the original packaging</span><span class="zh" lang="zh-Hant-HK">貓燈原裝紙盒・按實物重建</span></p><a class="textlink" data-go="group" href="order.html?mode=group&amp;lang=en"><span class="en" lang="en">Enquire about group orders →</span><span class="zh" lang="zh-Hant-HK">查詢團體訂購 →</span></a></div><figure><img id="parcel-image" src="assets/packaging/hex-C1.webp" alt="" width="1200" height="900" loading="lazy"></figure></section>
+<section class="market section"><div class="visit" id="visit" data-chapter="visit">
+        <p class="kick"><span class="en">Market</span><span class="zh">市集</span></p>
         <h2 class="h-mid"><span class="en"><span lang="zh-Hant-HK">「尋香・拾味」</span> Christmas Market</span><span class="zh">「尋香・拾味」聖誕市集</span></h2>
         <dl class="rows">
           <div><dt><span class="en">Saturday</span><span class="zh">星期六</span></dt><dd><span class="en">5 December 2026</span><span class="zh">2026 年 12 月 5 日</span></dd><dd class="num">12:00–20:00</dd></div>
           <div><dt><span class="en">Sunday</span><span class="zh">星期日</span></dt><dd><span class="en">6 December 2026</span><span class="zh">2026 年 12 月 6 日</span></dd><dd class="num">13:00–20:00</dd></div>
           <div><dt><span class="en">Place</span><span class="zh">地點</span></dt><dd><span class="en"><span lang="zh-Hant-HK">康山浸信會</span><br>1/F, Gain Yu Building, 104 Wharf Road, North Point, Hong Kong</span><span class="zh">康山浸信會<br>北角和富道 104 號僑裕大廈 1 樓全層</span></dd></div>
           <div><dt><span class="en">Getting there</span><span class="zh">前往</span></dt><dd><span class="en">MTR North Point Station, Exit A1. Walk along Java Road and Tong Shui Road to Wharf Road.</span><span class="zh">港鐵北角站 A1 出口，經渣華道、糖水道轉入和富道。</span></dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer id="foot">
-  <div class="wrap">
-    <div class="foot">
-      <img src="assets/brand/logo-v-night.svg" width="340" height="260" loading="lazy" alt="Vorollumina 流光">
-      <div class="foot-links">
-        <a class="tlink" href="studio.html?sku=A1&amp;lang=en" data-go="studio"><span class="en">3D Studio</span><span class="zh">立體工坊</span></a>
-        <a class="tlink" href="#sources"><span class="en">Image sources</span><span class="zh">圖像來源</span></a>
-        <a class="tlink" href="#visit"><span class="en">Market</span><span class="zh">市集</span></a>
-      </div>
-    </div>
-    <p class="fine">Vorollumina <span lang="zh-Hant-HK">流光</span></p>
-  </div>
-</footer>
-
-<!-- 所選款式：過了封面之後一直跟住 -->
-<div class="dock" id="dock" role="region" aria-label="Your piece" data-en-label="Your piece" data-zh-label="所選款式">
-  <div class="picker" id="picker" role="radiogroup" hidden aria-label="Choose a piece" data-en-label="Choose a piece" data-zh-label="選擇款式">
-    <button type="button" role="radio" aria-checked="true" data-sku="A1"><img src="assets/cutouts/A1.webp" width="1086" height="1448" loading="lazy" alt=""><span class="cd">A1</span><span class="nm"><span class="en">Herald</span><span class="zh">報喜</span></span><em>HK$168</em></button>
-    <button type="button" role="radio" aria-checked="false" data-sku="A2"><img src="assets/cutouts/A2.webp" width="1312" height="1199" loading="lazy" alt=""><span class="cd">A2</span><span class="nm"><span class="en">Companions</span><span class="zh">同行</span></span><em>HK$268</em></button>
-    <button type="button" role="radio" aria-checked="false" data-sku="C1"><img src="assets/cutouts/C1.webp" width="1086" height="1449" loading="lazy" alt=""><span class="cd">C1</span><span class="nm"><span class="en">Stillness</span><span class="zh">靜坐</span></span><em>HK$148</em></button>
-    <button type="button" role="radio" aria-checked="false" data-sku="C2"><img src="assets/cutouts/C2.webp" width="1000" height="1500" loading="lazy" alt=""><span class="cd">C2</span><span class="nm"><span class="en">Glance</span><span class="zh">回眸</span></span><em>HK$158</em></button>
-    <button type="button" role="radio" aria-checked="false" data-sku="S1"><img src="assets/cutouts/S1.webp" width="1086" height="1448" loading="lazy" alt=""><span class="cd">S1</span><span class="nm"><span class="en">First Snow</span><span class="zh">初雪</span></span><em>HK$138</em></button>
-  </div>
-  <button type="button" class="dock-pick" id="dock-pick" aria-haspopup="true" aria-expanded="false" aria-controls="picker" data-en-label="Change piece" data-zh-label="更換款式" aria-label="Change piece">
-    <span class="dock-thumb"><img data-img="cutout" src="assets/cutouts/A1.webp" width="1086" height="1448" alt=""></span>
-    <span class="dock-txt"><span class="l1"><span data-b="code">A1</span> · <span data-b="price">HK$168</span></span><span class="l2" data-b="name"><span class="en">Herald</span><span class="zh">報喜</span></span></span>
-    <span class="car" aria-hidden="true"></span>
-  </button>
-  <a class="btn line to-studio" href="studio.html?sku=A1&amp;lang=en" data-go="studio"><span class="en">3D</span><span class="zh">立體</span></a>
-  <a class="btn solid" href="order.html?sku=A1&amp;lang=en" data-go="order"><span class="en">Order</span><span class="zh">訂購</span></a>
-</div>
-
-<script src="assets/maison.js?v=bf4b398a80" defer></script>
-</body>
-</html>
+        </dl></div></section>
+</main><footer><a href="#top">Vorollumina · 流光 ↑</a><a data-go="group" href="order.html?mode=group&amp;lang=en"><span class="en" lang="en">Group enquiries</span><span class="zh" lang="zh-Hant-HK">團體查詢</span></a></footer>
+<script defer src="vendor/three.r180.iife.min.js"></script><script defer src="assets/models.js?v=a8169c0601"></script><script defer src="assets/gallery.js?v=b19bbbad6b"></script><script defer src="assets/atelier-materials.js?v=6f87970e0d"></script><script defer src="assets/atelier-orbit.js?v=1bc5509480"></script>
+</body></html>

@@ -1,0 +1,125 @@
+/* Vorollumina 流光 · 互動展廳收尾樣式（Fable）
+   要排在 gallery.css、atelier-orbit.css 之後載入：
+     <link rel="stylesheet" href="assets/fable-gallery.css">
+   只管下方控制列、字款、互動提示和鍵盤／觸控可發現性；不改版面結構、鏡頭、燈光或文案。
+   金色只用在選中標記、細線和焦點框。 */
+
+/* ---------- 1. 文字底：不論模型怎樣取景，字都讀得清 ---------- */
+.gallery::after{content:"";position:absolute;left:0;right:0;bottom:0;height:168px;z-index:1;pointer-events:none;
+  background:linear-gradient(0deg,rgba(9,15,27,.9) 0%,rgba(9,15,27,.62) 46%,rgba(9,15,27,0) 100%)}
+.gallery .hero-letter{text-shadow:0 1px 2px rgba(6,11,20,.8),0 0 24px rgba(6,11,20,.6)}
+
+/* ---------- 2. 頂欄 ---------- */
+.mast nav a{padding:10px 1px;border-bottom:1px solid transparent;letter-spacing:.08em;transition:border-color .2s}
+.mast nav a:hover{border-bottom-color:var(--brass)}
+.mast .lang a{min-width:42px;padding:7px 12px;text-align:center;letter-spacing:.06em}
+
+/* ---------- 3. 首屏字款 ---------- */
+.gallery .herometa{letter-spacing:.04em}
+.gallery .herometa [data-field=price],.spec [data-field=price],.rows .num{font-variant-numeric:tabular-nums lining-nums}
+.gallery .herometa [data-field=price]{color:var(--cream)}
+.gallery .explore{margin-top:14px;padding:10px 0 5px;letter-spacing:.06em;transition:border-color .2s}
+.gallery .explore:hover,.textlink:hover,.actions a:not(.button):hover{border-bottom-color:var(--brass)}
+.gallery .hero-letter .sub{text-wrap:balance}
+html[data-lang=zh] .gallery .hero-letter .sub{max-width:19em}
+/* 長款名（Companions、First Snow）在桌面收細一級，免得標題伸入燈的範圍 */
+@media(min-width:761px){
+  html[data-lang=en][data-sku=A2] .gallery .hero-letter h1,html[data-lang=en][data-sku=S1] .gallery .hero-letter h1{font-size:clamp(54px,6.4vw,102px)}
+}
+/* 中文內文不用只含標題字的子集字型，免得「嘅、襯」等字跌去另一款字而粗幼不一 */
+html[data-lang=zh] .hero-letter .sub,html[data-lang=zh] .blurb{font-family:"Songti TC","STSong","Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;font-weight:400;letter-spacing:.03em}
+
+/* ---------- 4. 下方控制列 ---------- */
+.gallery .shelf{background:none}
+.gallery .transport button{width:44px;min-height:44px;border-radius:50%;transition:background-color .2s}
+.gallery .folio{font-size:12px;letter-spacing:.1em}
+.gallery .names button{font:500 19px/1 var(--display);letter-spacing:.01em;color:#cdc7ba;min-height:44px;padding:8px 0 7px;transition:color .2s,border-color .2s}
+html[data-lang=zh] .gallery .names button{font-size:16px;letter-spacing:.16em}
+.gallery .names button:hover{color:var(--cream)}
+.gallery .names button[aria-checked=true]{color:var(--cream);border-bottom-color:var(--brass)}
+.gallery .names .sno{font:400 10px/1 Inter,"PingFang HK",sans-serif;letter-spacing:.16em;color:#b5a88c;margin-right:8px;vertical-align:.3em}
+.gallery #playback{min-height:36px;padding:0 14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:background-color .2s,border-color .2s}
+html[data-lang=zh] .gallery #playback{font-size:12.5px;letter-spacing:.24em;text-indent:.24em}
+.gallery .transport button:hover,.gallery .turntools button:hover,.gallery #playback:hover{background:rgba(251,242,223,.08)}
+.gallery #playback:hover,.gallery .turntools button:hover{border-color:rgba(251,242,223,.5)}
+
+/* ---------- 5. 轉動掣與提示 ---------- */
+/* 用線條圖示取代字符箭嘴（各系統字型畫出來不一樣）；aria-label 由 gallery.js 提供 */
+.gallery .turntools button{position:relative;width:40px;height:40px;font-size:0;flex:none;transition:background-color .2s,border-color .2s}
+.gallery .turntools button::before{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:var(--cream);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 12.2a7.4 7.4 0 1 0 2.5-5.7L4.3 9'/%3E%3Cpath d='M4 4.6V9h4.4'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 12.2a7.4 7.4 0 1 0 2.5-5.7L4.3 9'/%3E%3Cpath d='M4 4.6V9h4.4'/%3E%3C/svg%3E") center/contain no-repeat}
+.gallery .turntools button[data-turn="30"]::before{transform:scaleX(-1)}
+.gallery .turntools .hint{font-size:11.5px;line-height:1.4;letter-spacing:.04em;color:#e3dccf}
+/* 鍵盤：焦點落在立體檢視器時，提示前面亮出左右鍵 */
+.gallery .orama:focus-within ~ .turntools .hint::before{content:"←  →";display:inline-block;margin-right:10px;padding:2px 7px;border:1px solid rgba(251,242,223,.45);border-radius:4px;font:400 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:0;color:var(--cream);white-space:pre}
+.gallery #atelier-view:focus-visible{outline-offset:-8px;border-radius:6px}
+
+@media(min-width:761px){
+  /* 提示與轉動掣收成一粒深色膠囊，壓在燈腳或地台上都讀得清 */
+  .gallery .turntools{gap:4px;padding:5px 5px 5px 18px;border-radius:999px;border:1px solid rgba(251,242,223,.14);
+    background:rgba(9,15,27,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .gallery .turntools .hint{margin-right:10px}
+  .gallery .turntools button{border-color:transparent}
+}
+
+/* ---------- 6. 內頁字款 ---------- */
+.market .kick{font:400 11px/1.4 Inter,"PingFang HK",sans-serif;letter-spacing:.23em;text-transform:uppercase}
+.actions a:not(.button){padding:9px 0 3px}
+.spec dt,.rows dt{letter-spacing:.08em;opacity:.78}
+footer a{padding:10px 0}
+
+/* ---------- 7. 手機 ---------- */
+@media(max-width:760px){
+  .gallery::after{height:46%;background:linear-gradient(0deg,rgba(9,15,27,.97) 0%,rgba(9,15,27,.9) 36%,rgba(9,15,27,.58) 68%,rgba(9,15,27,.2) 88%,rgba(9,15,27,0) 100%)}
+
+  /* 由下而上：款名一行；前後款｜轉動｜輪播同一行；上面一行提示；然後才是文字 */
+  .gallery .hero-letter{bottom:134px}
+  .gallery .hero-letter .overline{font-size:10px;letter-spacing:.22em;margin-bottom:8px}
+  html[data-lang=zh] .gallery .hero-letter .overline{font-size:11px;letter-spacing:.3em}
+  .gallery .hero-letter .sub{text-wrap:balance}
+  html[data-lang=zh] .gallery .hero-letter .sub{font-size:15.5px;line-height:1.6;max-width:none}
+  .gallery .herometa{font-size:13px}
+  .gallery .explore{margin-top:0;padding:8px 0 4px}
+
+  /* 轉動掣放進控制列那一行的中間；整條不擋手指，只有掣本身可按 */
+  .gallery .turntools{left:22px;right:22px;bottom:calc(44px + max(8px,env(safe-area-inset-bottom)));height:44px;max-width:none;z-index:5;
+    justify-content:flex-end;gap:4px;padding-right:96px;pointer-events:none}
+  .gallery .turntools button{width:40px;height:40px;pointer-events:auto}
+  .gallery .turntools .hint{display:block;position:absolute;left:0;right:0;bottom:calc(100% + 9px);max-width:none;margin:0;padding-left:22px;font-size:11px;color:#d8d1c4}
+  .gallery .turntools .hint::after{content:"";position:absolute;left:0;top:.7em;width:14px;height:1px;background:var(--brass)}
+  .gallery .orama:focus-within ~ .turntools .hint::before{display:none}
+
+  .gallery .shelf{padding-top:0}
+  .gallery .transport{gap:2px;margin-left:-10px}
+  .gallery .transport button{width:42px;min-height:44px}
+  .gallery #playback{min-height:34px;padding:0 12px;align-self:center}
+  .gallery .names{gap:0;justify-content:space-between}
+  .gallery .names button{flex:1 1 auto;min-height:44px;padding:0 2px;font-size:16px;text-align:center}
+  html[data-lang=zh] .gallery .names button{font-size:15px;letter-spacing:.12em;text-indent:.12em}
+  .gallery .names button:first-child{text-align:left;flex-grow:.6}
+  .gallery .names button:last-child{text-align:right;flex-grow:.6}
+  html[data-lang=zh] .gallery .names button:first-child,html[data-lang=zh] .gallery .names button:last-child{text-indent:0}
+
+  .mast .lang a{padding:8px 11px}
+
+  html[data-lang=zh] .visit h2{font-size:27px;letter-spacing:.02em}
+  html[data-lang=en] .visit h2{font-size:34px}
+  .rows>div{padding:13px 0}
+}
+
+/* 矮身手機（例如 375×667）：文字收緊，但提示保留 */
+@media(max-height:720px) and (max-width:760px){
+  .gallery .hero-letter{bottom:128px}
+  .gallery .turntools{bottom:calc(44px + max(8px,env(safe-area-inset-bottom)))}
+  .gallery .turntools .hint{display:block;font-size:10.5px;bottom:calc(100% + 7px)}
+  .gallery .explore{padding:5px 0 3px}
+}
+/* 窄手機：控制列收緊，五個款名仍然一行 */
+@media(max-width:370px){
+  .gallery .transport button{width:36px}
+  .gallery .turntools{padding-right:88px;gap:2px}
+  .gallery .turntools button{width:38px}
+  .gallery .names button{font-size:14.5px}
+  html[data-lang=zh] .gallery .names button{font-size:14px;letter-spacing:.06em;text-indent:0}
+}
