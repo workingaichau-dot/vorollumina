@@ -16,7 +16,7 @@
 (function (global) {
   'use strict';
 
-  var VERSION = '0.2.1';
+  var VERSION = '0.2.2';
   var TARGET_HEIGHT = 2.6;
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -111,7 +111,11 @@
     [-1, 1].forEach(function (direction) {
       for (var i = 0; i < count; i += 1) {
         (function (direction, i) {
-          var a0 = i / count * Math.PI * 2;
+          // Offset the return pass by half a cell.  Starting both passes at
+          // the same points creates a duplicated bottom seam and makes the
+          // shell look filled even though it is made from open ribs.
+          var passOffset = direction < 0 ? 0.5 : 0;
+          var a0 = (i + passOffset) / count * Math.PI * 2;
           group.add(tube(THREE, function (t) {
             var y = y0 + (y1 - y0) * t;
             var p = bodyPoint(profile, y, a0 + direction * turn * t);
@@ -122,6 +126,10 @@
     });
     addHorizontalRing(THREE, group, profile, y0, profile.radius(y0), material, lineRadius * 2.2);
     addHorizontalRing(THREE, group, profile, y1, profile.radius(y1), material, lineRadius * 1.7);
+    group.name = 'Shell_OpenDiamondRibs';
+    group.userData.openShell = true;
+    group.userData.throughHoles = true;
+    group.userData.ribCount = count * 2;
     return group;
   }
 
@@ -144,7 +152,25 @@
     }
     addHorizontalRing(THREE, group, profile, y0, profile.radius(y0), material, lineRadius * 2.1);
     addHorizontalRing(THREE, group, profile, y1, profile.radius(y1), material, lineRadius * 1.7);
+    group.name = 'Shell_OpenVerticalRibs';
+    group.userData.openShell = true;
+    group.userData.throughHoles = true;
+    group.userData.ribCount = count;
     return group;
+  }
+
+  // Keep the three snowman balls visually separate.  One continuous profile
+  // makes ribs bridge the joins and leaves a dense, almost solid horizontal
+  // band; separate shells preserve the same silhouette while exposing the
+  // real open interior at each ball-to-ball seam.
+  function snowBallShell(THREE, material, cy, radius, y0, y1, opts) {
+    var profile = makeProfile(y0, y1, ball(cy, radius));
+    var shell = ribbedLattice(THREE, profile, material, opts);
+    shell.name = 'Shell_SnowBall_' + cy.toFixed(2);
+    shell.userData.ballCenterY = cy;
+    shell.userData.ballRadius = radius;
+    shell.userData.seamRange = [y0, y1];
+    return shell;
   }
 
   // Each patch occupies a periodic Voronoi cell on the unwrapped shell.
@@ -154,7 +180,10 @@
     var seeds = [], positions = [], indices = [];
     var random = 18497;
     function jitter() { random = (Math.imul(random, 1664525) + 1013904223) >>> 0; return random / 4294967296; }
-    var cols = 15, rows = 16;
+    // C2 is an organic perforated shell, not a wireframe.  Fewer cells make
+    // the real light source and the S-shaped negative space legible from the
+    // storefront camera; each cell still has a rounded bevel wall.
+    var cols = 11, rows = 12;
     for (var row = 0; row < rows; row++) {
       for (var col = 0; col < cols; col++) {
         seeds.push([(col + 0.32 + 0.38 * (row % 2) + (jitter() - 0.5) * 0.80) / cols * perimeter,
@@ -221,7 +250,14 @@
     var g=new THREE.BufferGeometry();
     g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
     g.setIndex(indices); g.computeVertexNormals();
-    return mesh(THREE,g,material);
+    var shell = mesh(THREE,g,material);
+    shell.name = 'Shell_OpenOrganicCells';
+    shell.userData.openShell = true;
+    shell.userData.throughHoles = true;
+    shell.userData.openCellColumns = cols;
+    shell.userData.openCellRows = rows;
+    shell.userData.openCellCount = seeds.length;
+    return shell;
   }
 
   function roundedPlinth(THREE, width, depth, height, corner, material) {
@@ -247,6 +283,7 @@
     var cap = mesh(THREE, new THREE.CylinderGeometry(radius, radius * 0.95, 0.075, 40), dark ? mats.wood : mats.gold);
     cap.position.y = 0.145;
     g.add(foot, cap);
+    g.name = 'Base_RoundWood';
     return g;
   }
 
@@ -280,6 +317,7 @@
     var stem = mesh(THREE, new THREE.CylinderGeometry(0.022, 0.022, stemHeight || 0.16, 8), mats.halo);
     stem.position.y = y - (stemHeight || 0.16) * 0.5;
     g.add(ring, stem);
+    g.name = 'Accent_Halo';
     return g;
   }
 
@@ -294,18 +332,27 @@
       ball(1.91, 0.31)
     );
     var profile = makeProfile(0.15, 2.16, bodyRadius);
-    g.add(diamondLattice(THREE, profile, mats.shell, { count: 25, turn: 2.18, lineRadius: 0.014, tubular: 38 }));
+    var shell = diamondLattice(THREE, profile, mats.shell, { count: 22, turn: 2.18, lineRadius: 0.012, tubular: 38 });
+    g.add(shell);
     var base = mesh(THREE, new THREE.CylinderGeometry(0.48, 0.51, 0.14, 44), mats.gold);
     base.position.y = 0.08;
+    base.name = 'Base_Gold';
     g.add(base);
-    g.add(wing(THREE, mats, -1), wing(THREE, mats, 1));
+    var leftWing = wing(THREE, mats, -1), rightWing = wing(THREE, mats, 1);
+    leftWing.name = 'Accent_Wing_L';
+    rightWing.name = 'Accent_Wing_R';
+    g.add(leftWing, rightWing);
     g.add(halo(THREE, mats, 2.40, 0.31, 0.19));
     var light = new THREE.PointLight(0xffbd72, 0.95, 3.4, 2);
     light.position.set(0, 0.95, 0);
     lights.push(light);
+    light.name = 'Emitter_Point';
+    light.userData.explodeIgnore = true;
     g.add(light);
     var glow = mesh(THREE, new THREE.SphereGeometry(0.07, 10, 8), mats.glow);
     glow.position.copy(light.position);
+    glow.name = 'Emitter_Glow';
+    glow.userData.explodeIgnore = true;
     g.add(glow);
     if (scale && scale !== 1) g.scale.setScalar(scale);
     return g;
@@ -320,11 +367,14 @@
   function buildA2(THREE, mats, lights) {
     var g = new THREE.Group();
     var plinth = roundedPlinth(THREE, 1.65, 0.70, 0.18, 0.18, mats.woodDark);
+    plinth.name = 'Base_SharedWoodPlinth';
     g.add(plinth);
     var small = angelUnit(THREE, mats, lights, 0.72);
     small.position.set(-0.45, 0.18, 0.0);
+    small.name = 'Part_AngelSmall';
     var large = angelUnit(THREE, mats, lights, 0.98);
     large.position.set(0.40, 0.18, 0.0);
+    large.name = 'Part_AngelLarge';
     g.add(small, large);
     g.name = 'Voro_A2_DoubleAngel';
     return g;
@@ -356,6 +406,7 @@
     [-1, 1].forEach(function (side) {
       g.add(roundedEar(THREE, mats.shell, side, opts));
     });
+    g.name = 'Accent_IntegratedEars';
     return g;
   }
 
@@ -388,9 +439,11 @@
     var radius = spline([[0.17,0.39],[0.53,0.49],[0.78,0.48],[1.12,0.35],[1.46,0.215],[1.59,0.185],
                          [1.69,0.20],[1.81,0.29],[1.97,0.345],[2.10,0.32],[2.17,0.27]]);
     var profile = makeProfile(0.17, 2.17, radius);
-    g.add(diamondLattice(THREE, profile, mats.cat, { count: 37, turn: 2.38, lineRadius: 0.013, tubular: 64 }));
+    var shell = diamondLattice(THREE, profile, mats.cat, { count: 28, turn: 2.38, lineRadius: 0.0105, tubular: 58 });
+    shell.name = 'Shell_OpenDiamondRibs_C1';
+    g.add(shell);
     var dome = mesh(THREE,new THREE.SphereGeometry(1,32,12,0,Math.PI*2,0,Math.PI/2),mats.shell);
-    dome.scale.set(.27,.12,.27); dome.position.y=2.17; g.add(dome);
+    dome.scale.set(.27,.12,.27); dome.position.y=2.17; dome.name='Shell_HeadCap'; g.add(dome);
     g.add(roundBase(THREE, mats, 0.56, true));
     g.add(catEars(THREE, mats, { x: 0, y: 2.055, z: -0.01, scale: 1.13 }));
     var nose = mesh(THREE, new THREE.SphereGeometry(0.065, 14, 10), mats.shell);
@@ -399,20 +452,28 @@
     // studio camera, so keep the recognisable face on +Z for the default 360
     // viewer start angle.
     nose.position.set(0, 1.91, 0.356);
+    nose.name = 'Accent_Nose';
     g.add(nose);
     [-1, 1].forEach(function (side) {
       var foot = mesh(THREE, new THREE.SphereGeometry(0.145, 16, 10), mats.shell);
       foot.scale.set(1.01, 0.93, 1.10);
       foot.position.set(side * 0.18, 0.285, 0.398);
+      foot.name = side < 0 ? 'Accent_Paw_L' : 'Accent_Paw_R';
       g.add(foot);
     });
-    g.add(catTail(THREE, mats, false));
+    var tail = catTail(THREE, mats, false);
+    tail.name = 'Accent_Tail_CloseToBase';
+    g.add(tail);
     var light = new THREE.PointLight(0x91c8ff, 0.82, 3.2, 2);
     light.position.set(0, 0.95, 0);
     lights.push(light);
+    light.name = 'Emitter_Point';
+    light.userData.explodeIgnore = true;
     g.add(light);
     var glow = mesh(THREE, new THREE.SphereGeometry(0.065, 10, 8), mats.glowCool);
     glow.position.copy(light.position);
+    glow.name = 'Emitter_Glow';
+    glow.userData.explodeIgnore = true;
     g.add(glow);
     g.name = 'Voro_C1_DiamondCat';
     return g;
@@ -427,17 +488,40 @@
       return [-0.09 + 0.37 * Math.sin(t * Math.PI * 0.70) - 0.10 * t * t * t, -0.06 - 0.035 * Math.sin(t * Math.PI * 1.15)];
     };
     var profile = makeProfile(0.18, 2.32, r, center);
-    g.add(cellularShell(THREE, profile, mats.c2));
+    var shell = cellularShell(THREE, profile, mats.c2);
+    shell.name = 'Shell_OpenOrganicCells_C2';
+    g.add(shell);
     g.add(roundBase(THREE, mats, 0.54, true));
     var headCenter = center(2.03);
     g.add(catEars(THREE, { shell: mats.c2 }, { x: headCenter[0], y: 2.12, z: headCenter[1], scale: 0.77, yaw: 0.12 }));
-    g.add(catTail(THREE, mats, true));
+    // A small same-shell muzzle gives the turned head a readable side profile
+    // without adding a pasted-on contrasting part.
+    var muzzle = mesh(THREE, new THREE.SphereGeometry(0.085, 16, 10), mats.c2);
+    muzzle.scale.set(1.45, 0.86, 1.05);
+    muzzle.position.set(headCenter[0] - 0.34, 1.98, headCenter[1] - 0.02);
+    muzzle.name = 'Accent_SideMuzzle';
+    g.add(muzzle);
+    var pawCenter = center(0.28);
+    [-1, 1].forEach(function (side) {
+      var paw = mesh(THREE, new THREE.SphereGeometry(0.14, 14, 10), mats.c2);
+      paw.scale.set(1.18, 0.82, 1.18);
+      paw.position.set(pawCenter[0] + side * 0.22, 0.38, pawCenter[1] + 0.60);
+      paw.name = side < 0 ? 'Accent_Paw_L' : 'Accent_Paw_R';
+      g.add(paw);
+    });
+    var tail = catTail(THREE, mats, true);
+    tail.name = 'Accent_Tail_CloseToBase';
+    g.add(tail);
     var light = new THREE.PointLight(0xffc16d, 0.92, 3.4, 2);
     light.position.set(-0.04, 1.02, 0.02);
     lights.push(light);
+    light.name = 'Emitter_Point';
+    light.userData.explodeIgnore = true;
     g.add(light);
     var glow = mesh(THREE, new THREE.SphereGeometry(0.07, 10, 8), mats.glow);
     glow.position.copy(light.position);
+    glow.name = 'Emitter_Glow';
+    glow.userData.explodeIgnore = true;
     g.add(glow);
     g.name = 'Voro_C2_OrganicCurlCat';
     return g;
@@ -468,28 +552,45 @@
 
   function buildS1(THREE, mats, lights) {
     var g = new THREE.Group();
-    var profile = makeProfile(0.12, 2.17, snowRadius());
-    g.add(ribbedLattice(THREE, profile, mats.shell, { count: 30, lineRadius: 0.025, tubular: 40 }));
+    // Three independently ribbed shells keep the snowman reads as stacked
+    // balls with open holes instead of one continuous dense mesh.
+    var bottom = snowBallShell(THREE, mats.shell, 0.56, 0.56, 0.16, 1.03, { count: 22, lineRadius: 0.017, tubular: 36 });
+    var middle = snowBallShell(THREE, mats.shell, 1.24, 0.45, 1.00, 1.64, { count: 20, lineRadius: 0.016, tubular: 34 });
+    var top = snowBallShell(THREE, mats.shell, 1.83, 0.35, 1.61, 2.18, { count: 18, lineRadius: 0.015, tubular: 32 });
+    bottom.name = 'Part_SnowShellBottom';
+    middle.name = 'Part_SnowShellMiddle';
+    top.name = 'Part_SnowShellTop';
+    g.add(bottom, middle, top);
     var base = mesh(THREE, new THREE.CylinderGeometry(0.53, 0.56, 0.15, 42), mats.gold);
     base.position.y = 0.075;
+    base.name = 'Base_Gold';
     g.add(base);
     var brim = mesh(THREE, new THREE.CylinderGeometry(0.47, 0.50, 0.12, 42), mats.red);
     brim.position.y = 2.20;
     var crown = mesh(THREE, new THREE.CylinderGeometry(0.36, 0.34, 0.39, 36), mats.red);
     crown.position.y = 2.42;
-    g.add(brim, crown, scarf(THREE, mats));
+    brim.name = 'Accent_HatBrim';
+    crown.name = 'Accent_HatCrown';
+    var scarfPart = scarf(THREE, mats);
+    scarfPart.name = 'Accent_GreenScarf';
+    g.add(brim, crown, scarfPart);
     [0.52, 1.20, 1.78].forEach(function (y) {
       var b = mesh(THREE, new THREE.SphereGeometry(0.075, 14, 10), mats.button);
       b.position.set(0, y, -snowRadius()(y) - 0.04);
       b.scale.set(0.82, 1, 0.48);
+      b.name = 'Accent_Button_' + y.toFixed(2);
       g.add(b);
     });
     var light = new THREE.PointLight(0xffb969, 1.0, 3.5, 2);
     light.position.set(0, 0.92, 0);
     lights.push(light);
+    light.name = 'Emitter_Point';
+    light.userData.explodeIgnore = true;
     g.add(light);
     var glow = mesh(THREE, new THREE.SphereGeometry(0.07, 10, 8), mats.glow);
     glow.position.copy(light.position);
+    glow.name = 'Emitter_Glow';
+    glow.userData.explodeIgnore = true;
     g.add(glow);
     g.name = 'Voro_S1_Snowman';
     return g;
@@ -547,6 +648,61 @@
     group.userData.boundsBeforeNormalise = { minY: box.min.y, maxY: box.max.y, height: size.y };
   }
 
+  // Expose a reversible, visual-only exploded view.  The actual joinery and
+  // lamp internals are unknown, so parts are the authored top-level visual
+  // groups/meshes rather than claims about manufacturing components.  Vectors
+  // are captured once in local coordinates; every later call is based on the
+  // same origin, so setExplode(0) is exactly reversible after any number of
+  // intermediate values.
+  function attachExplode(THREE, group, sku) {
+    var parts = [];
+    var overall = new THREE.Box3().setFromObject(group);
+    var overallCenter = overall.getCenter(new THREE.Vector3());
+    group.worldToLocal(overallCenter);
+
+    group.children.forEach(function (child, index) {
+      if (!child || child.userData.explodeIgnore || child.isLight || child.visible === false) return;
+      if (/^(Emitter|Glow)/i.test(child.name || '')) return;
+
+      var box = new THREE.Box3().setFromObject(child);
+      var center = box.getCenter(new THREE.Vector3());
+      group.worldToLocal(center);
+      var direction = center.sub(overallCenter);
+      if (direction.lengthSq() < 1e-8) {
+        // A centred shell still needs a stable layer direction when there are
+        // multiple nested visual parts at its origin.
+        direction.set(0, index % 2 === 0 ? 1 : -1, 0);
+      } else {
+        direction.normalize();
+      }
+
+      var size = box.getSize(new THREE.Vector3());
+      var distance = 0.12 + Math.min(0.16, (size.x + size.y + size.z) * 0.018);
+      child.userData.explodeOrigin = child.position.clone();
+      child.userData.explodeVector = direction.multiplyScalar(distance);
+      child.userData.explodePart = true;
+      child.userData.explodeIndex = parts.length;
+      parts.push(child);
+    });
+
+    group.userData.explodeParts = parts;
+    group.userData.explodePartNames = parts.map(function (part) { return part.name || 'part'; });
+    group.userData.explodeT = 0;
+    group.userData.explodeSku = sku;
+    group.setExplode = function (t) {
+      t = clamp(val(t, 0), 0, 1);
+      parts.forEach(function (part) {
+        part.position.copy(part.userData.explodeOrigin).addScaledVector(part.userData.explodeVector, t);
+      });
+      group.userData.explodeT = t;
+      return group;
+    };
+    group.getExplodeParts = function () { return parts.slice(); };
+    group.userData.setExplode = group.setExplode;
+    group.userData.getExplodeParts = group.getExplodeParts;
+    group.userData.explodeReversible = true;
+  }
+
   function attachRig(THREE, group, mats, lights, sku) {
     // Keep identity accents (the snowman's red hat and green scarf) on their
     // own base colours; only the warm shell/metal materials track the lamp
@@ -594,7 +750,14 @@
     else if (sku === 'C2') group = buildC2(THREE, mats, lights);
     else group = buildS1(THREE, mats, lights);
     normalise(THREE, group);
+    attachExplode(THREE, group, sku);
     attachRig(THREE, group, mats, lights, sku);
+    group.userData.geometryAudit = {
+      sku: sku,
+      visualOnly: true,
+      throughHoles: true,
+      note: 'Open rib/cell shells are visual references; part boundaries are not manufacturing claims.',
+    };
     return group;
   }
 

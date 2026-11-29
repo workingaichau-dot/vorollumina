@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="zh-Hant-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>流光｜訂購</title><main><a id="go" href="https://vorollumina-order-desk.workingaichau.chatgpt.site/">前往流光訂購及團體查詢</a></main>
+<title>流光｜訂購</title><main><a id="go" href="https://vorollumina-order-desk.workingaichau.chatgpt.site/">訂購及團體查詢 · Orders and group enquiries</a></main>
 <script>
 const target = new URL("https://vorollumina-order-desk.workingaichau.chatgpt.site/");
 const source = new URLSearchParams(location.search);
 const sku = source.get('sku');
 if (['A1','A2','C1','C2','S1'].includes(sku)) target.searchParams.set('sku',sku);
+if (['en','zh'].includes(source.get('lang'))) target.searchParams.set('lang',source.get('lang'));
 if (source.get('mode') === 'group') target.searchParams.set('mode','group');
 document.querySelector('#go').href = target.href;
 location.replace(target.href);
