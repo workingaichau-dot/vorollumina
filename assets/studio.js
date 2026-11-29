@@ -73,7 +73,7 @@
 
 
   const stage = document.querySelector('.room'), canvas = $('view');
-  let fallbackMode = false;
+  let fallbackMode = false, closeView = false;
   const pref = qs.get('lang') || localStorage.getItem('voro-lang');
   const state = { sku: BY[qs.get('sku')] ? qs.get('sku') : 'A1', scene: SCENE_KEYS.includes(qs.get('scene')) ? qs.get('scene') : 'silence', lang: pref === 'en' ? 'en' : 'zh', lit: qs.get('lit') !== '0', explode: clamp(Number(qs.get('explode')) || 0,0,1) };
   var GL = (function () {
@@ -256,8 +256,46 @@
     }
 
 
+    function mergeStaticPart(model) {
+      model.updateMatrixWorld(true);
+      var inv = new T.Matrix4().copy(model.matrixWorld).invert();
+
+      var buckets = {}, order = [], meshes = [];
+      model.traverse(function (o) { if (o.isMesh) meshes.push(o); });
+      var v = new T.Vector3(), mtx = new T.Matrix4(), nm = new T.Matrix3();
+      meshes.forEach(function (m) {
+        var g = m.geometry, pos = g.attributes.position, nor = g.attributes.normal, uv = g.attributes.uv;
+        if (!pos || !nor || Array.isArray(m.material)) return;
+        var b = buckets[m.material.uuid];
+        if (!b) { b = buckets[m.material.uuid] = { mat: m.material, P: [], N: [], U: [], I: [], n: 0 }; order.push(b); }
+        mtx.multiplyMatrices(inv, m.matrixWorld); nm.getNormalMatrix(mtx);
+        for (var i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(mtx); b.P.push(v.x, v.y, v.z);
+          v.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize(); b.N.push(v.x, v.y, v.z);
+          b.U.push(uv ? uv.getX(i) : 0, uv ? uv.getY(i) : 0);
+        }
+        if (g.index) { var ix = g.index; for (var j = 0; j < ix.count; j++) b.I.push(ix.getX(j) + b.n); }
+        else { for (var q = 0; q < pos.count; q++) b.I.push(q + b.n); }
+        b.n += pos.count;
+        m.removeFromParent(); g.dispose();
+      });
+      order.forEach(function (b) {
+        var g = new T.BufferGeometry();
+        g.setAttribute('position', new T.Float32BufferAttribute(b.P, 3));
+        g.setAttribute('normal', new T.Float32BufferAttribute(b.N, 3));
+        g.setAttribute('uv', new T.Float32BufferAttribute(b.U, 2));
+        g.setIndex(b.n > 65535 ? new T.Uint32BufferAttribute(b.I, 1) : new T.Uint16BufferAttribute(b.I, 1));
+        var m = new T.Mesh(g, b.mat);
+        model.add(m);
+      });
+    }
     function prepareModel(model) {
+      model.traverse(part => {
+        if (part.isGroup && part.children.length > 12 && part.children.every(n => n.isMesh && n.material === part.children[0].material)) mergeStaticPart(part);
+      });
       const mats = model.userData.materials;
+      for (const wood of [mats.wood,mats.woodDark]) { wood.map = room.wood; wood.bumpMap = room.wood; wood.bumpScale = 0.008; }
+
       model.traverse(node => {
         if (!node.isMesh) return;
         const solid = node.material !== mats.glow && node.material !== mats.glowCool;
@@ -321,7 +359,7 @@
       var p = pS, a, b, u;
       if (p < 0.5) { a = KF[0]; b = KF[1]; u = smooth(p / 0.5); } else { a = KF[1]; b = KF[2]; u = smooth((p - 0.5) / 0.5); }
       var ty = lerp(a.ty, b.ty, u), dist = lerp(a.dist, b.dist, u), az = lerp(a.az, b.az, u), el = lerp(a.el, b.el, u) + pitch, off = lerp(a.off, b.off, u);
-      dist *= 1 + state.explode * 0.53; ty += state.explode * 0.48;
+      dist *= 1 + state.explode * 0.14; ty += state.explode * 0.04;
       camera.position.set(Math.sin(az) * Math.cos(el) * dist, ty + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
       camera.lookAt(0, ty, 0);
       camera.setViewOffset(W, H, 0, off * H, W, H);
@@ -464,10 +502,10 @@
   }());
 
   const english = {
-    A1:['Annunciation','Single angel','A ring of gold above two ivory wings. Small diamonds open up along the curves of the shade.'],
+    A1:['Herald','Single angel','A ring of gold above two ivory wings. Small diamonds open up along the curves of the shade.'],
     A2:['Companions','Twin angels','Two figures share an oval base. Turn the pair to see how their wings frame the space between them.'],
     C1:['Stillness','Lattice cat','Two round paws meet a tapering lattice. Turn the lamp to follow the raised tail around the back.'],
-    C2:['A Backward Glance','Turning cat','The head turns away from the seated body. Each opening follows a different curve.'],
+    C2:['Glance','Turning cat','The head turns away from the seated body. Each opening follows a different curve.'],
     S1:['First Snow','Snowman','Vertical ribs rise towards a red top hat. Light falls through the gaps beneath the green scarf.']
   };
   function setLit(on) { state.lit = on; GL.setLit(on); paint(); }
@@ -481,7 +519,7 @@
     root.lang = en ? 'en' : 'zh-Hant-HK';
     $('lang').textContent = en ? '繁體中文' : 'English';
     $('back').textContent = say('← 返回系列','← Back to the collection');
-    $('back').href = $('home').href = 'index.html?lang='+state.lang+'&sku='+state.sku+'#collection';
+    $('back').href = $('home').href = 'index.html?lang='+state.lang+'&sku='+state.sku+'#five';
     $('name').textContent = say(lamp.word,entry[0]);
     document.title = $('name').textContent + ' · Vorollumina';
     $('explain').textContent = say(lamp.form,entry[2]);
@@ -491,6 +529,8 @@
     options('scene',SCENE_KEYS.map((key,i)=>[key,say(SCENES[key].name,['Morning prayer','Evening quiet','Advent'][i])]),state.scene);
     $('lit').textContent = state.lit ? say('熄燈','Switch off') : say('亮燈','Switch on');
     $('turn').textContent = say('轉 45°','Turn 45°');
+    $('zoom').textContent = closeView ? say('睇全盞','Full view') : say('近看紋理','Close-up');
+    $('zoom').setAttribute('aria-pressed',String(closeView));
     $('partsLabel').textContent = say('分開看結構','Explore the layers');
     $('explode').value = Math.round(state.explode*100);
     $('partsNote').textContent = say('按實物相片重建。分層只作造型示意。','Reconstructed from product photographs. Layers illustrate the form.');
@@ -500,13 +540,14 @@
     canvas.setAttribute('aria-label',say('立體燈具，左右鍵旋轉，空白鍵開關','Lamp in 3D. Arrow keys rotate. Space toggles the light.'));
     $('fallback').alt = say(lamp.kind+'實物相片',entry[1]+' product photograph'); $('fallback').hidden = !fallbackMode;
     if(fallbackMode) $('fallback').src='assets/actual/'+lamp.sku+'.webp';
-    for(const id of ['scene','lit','turn','explode']) $(id).disabled=fallbackMode;
+    for(const id of ['scene','lit','turn','zoom','explode']) $(id).disabled=fallbackMode;
     const u=new URL(location.href); for(const key of ['sku','lang','scene','explode']) u.searchParams.set(key,state[key]);
     u.searchParams.set('lit',state.lit?'1':'0'); history.replaceState(null,'',u);
   }
   $('lang').onclick=()=>{state.lang=state.lang==='en'?'zh':'en';localStorage.setItem('voro-lang',state.lang);paint();};
   $('product').onchange=e=>{state.sku=e.target.value;GL.setSku(state.sku,true);paint();};
   $('scene').onchange=e=>{state.scene=e.target.value;GL.setScene(state.scene);paint();};
+  $('zoom').onclick=()=>{ closeView=!closeView; GL.setP(closeView ? .5 : 0); paint(); };
   $('turn').onclick=()=>GL.rotate(); $('lit').onclick=()=>setLit(!state.lit);
   $('explode').oninput=e=>{state.explode=Number(e.target.value)/100;GL.explode();paint();};
   paint(); GL.init();
