@@ -1,0 +1,177 @@
+/* Vorollumina 流光 · bag and market desk.
+   Same room, kept at night. No panels and no cells: a floor line the lamps
+   stand on, hairlines between entries, and one gold button. */
+
+.order-page{--top-h:68px;background:var(--wall);min-height:100svh}
+.desk{padding:clamp(4px,1.2vh,16px) max(var(--gutter),env(safe-area-inset-right)) calc(clamp(40px,7vh,72px) + env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left));max-width:1320px;margin:0 auto}
+.desk-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 40px;padding-bottom:clamp(14px,2.6vh,26px)}
+.desk-head h1{font:500 clamp(30px,3.5vw,44px)/1.1 var(--serif);letter-spacing:-.005em;text-wrap:balance}
+.desk-head h1 .bi-primary{letter-spacing:.02em}
+.desk-head h1 .bi-secondary{font-style:italic;font-size:.62em}
+.desk-head p{flex:1 1 20em;font-size:14px;line-height:1.5;color:var(--soft);text-align:right;text-wrap:balance}
+.desk-head p .bi-secondary{display:block;margin:2px 0 0}
+.market .desk-head h1{flex:none;max-width:100%}
+
+/* quantity: two round keys and a numeral, nothing boxed */
+.shop-stepper{display:inline-flex;align-items:center;justify-content:center}
+.shop-stepper button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);font:400 20px/1 var(--sans);color:var(--ink);transition:border-color .15s,background-color .15s}
+.shop-stepper button:hover{border-color:var(--ink)}
+.shop-stepper button:active{background:rgba(246,238,220,.12)}
+.shop-stepper button:disabled{opacity:.3;cursor:default;border-color:var(--line)}
+.shop-stepper input{width:2.2em;padding:0;border:0;background:none;text-align:center;font:500 24px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--ink);appearance:textfield;-moz-appearance:textfield;border-radius:4px}
+.shop-stepper input::-webkit-outer-spin-button,.shop-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+.nm{display:block;font:500 22px/1.15 var(--serif);letter-spacing:.01em}
+.nm em{font-style:italic;font-size:.86em;letter-spacing:0;color:var(--soft)}
+.kd{display:block;margin-top:4px;font:400 13px/1.35 var(--sans);color:var(--soft)}
+.unit-price{font-size:15px;font-variant-numeric:tabular-nums}
+.line-total{font:500 20px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--gold);white-space:nowrap}
+.text-button{font-size:13px;color:var(--soft);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;min-height:32px}
+.text-button:hover{color:var(--ink)}
+
+/* ---------- market shelf: five lamps on one floor ---------- */
+.market-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));--lamp-h:clamp(132px,24vh,208px)}
+.market-row{position:relative;display:grid;grid-template-rows:var(--lamp-h) auto auto 1.6em;justify-items:center;text-align:center;row-gap:0;padding:0 6px}
+.market-row::before{content:"";position:absolute;left:0;right:0;top:var(--lamp-h);border-top:1px solid var(--line)}
+.pick{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;height:var(--lamp-h);padding-bottom:0;-webkit-tap-highlight-color:transparent}
+.pick img{height:86%;width:auto;max-width:none;object-fit:contain;filter:saturate(.55) brightness(.72);transition:filter .35s ease,transform .25s ease;transform-origin:50% 100%}
+.pick:active img{transform:scale(.97)}
+.pick::after{content:"";position:absolute;left:50%;bottom:-1px;width:0;height:2px;background:var(--gold);translate:-50% 0;transition:width .3s ease}
+.market-row.is-selected .pick img{filter:none}
+.market-row.is-selected .pick::after{width:56%}
+.market-row[data-market-row="A2"] .pick img{height:62%}
+.market-row[data-market-row="C2"] .pick img{height:76%}
+.market-info{padding:14px 0 12px}
+.market-info .unit-price{margin-top:6px}
+.market-row .line-total{align-self:end;font-size:17px}
+.market-row.is-selected .shop-stepper input{color:var(--gold)}
+
+/* ---------- the till: who is ordering, how much, send ---------- */
+.till{margin-top:clamp(20px,3.6vh,36px)}
+.till-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;align-items:end;gap:20px clamp(20px,3vw,40px)}
+.field{display:grid;gap:4px;min-width:0}
+.field label{font-size:13px;color:var(--soft)}
+.field label .bi-secondary{margin-left:.4em}
+.field input,.field select,.field textarea{width:100%;min-height:46px;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:400 18px/1.3 var(--sans);appearance:none;-webkit-appearance:none}
+.field textarea{min-height:72px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:var(--soft);opacity:.55}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-bottom-color:var(--gold);box-shadow:0 1px 0 var(--gold)}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-size:6px 6px;background-position:calc(100% - 9px) 55%,calc(100% - 3px) 55%;background-repeat:no-repeat;padding-right:24px}
+.field select option{color:#14213a;background:#fff}
+.sum{display:grid;justify-items:end;gap:2px;white-space:nowrap}
+.sum-count{display:flex;align-items:baseline;gap:6px;font-size:13px;color:var(--soft)}
+.sum-count .text-button{margin-left:10px}
+.sum-count .bi-secondary{margin-left:.3em}
+.sum-total{font:500 34px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.till .btn{min-height:54px;padding:0 30px}
+.till .btn:disabled{opacity:.6}
+.counter-options{margin-top:18px}
+.counter-options summary{display:block;padding:11px 0;min-height:44px;font-size:14px;color:var(--soft);cursor:pointer;list-style:none}
+.counter-options summary::-webkit-details-marker{display:none}
+.counter-options summary::before{content:"+";display:inline-block;width:1.2em;font-size:17px;color:var(--gold)}
+.counter-options[open] summary::before{content:"–"}
+.counter-options .field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(20px,3vw,40px);padding:10px 0 6px}
+.field.full{grid-column:1/-1}
+.price-note{margin-top:14px;font-size:13px;line-height:1.5;color:var(--soft)}
+.price-note > span{display:block}
+.price-note .bi-secondary{margin-left:.4em}
+.shop-feedback{margin-top:12px;font-size:15px}
+.shop-feedback.is-error{color:#ffb9ac}
+.shop-feedback.is-success{color:var(--gold)}
+
+/* ---------- bag ---------- */
+.bag-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.9fr);gap:clamp(36px,6vw,96px);align-items:start;margin-top:clamp(8px,2vh,20px)}
+.lines-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+.cart-row{display:grid;grid-template-columns:76px minmax(0,1fr) auto minmax(84px,auto);align-items:center;gap:8px clamp(14px,2.4vw,28px);padding:20px 0;border-bottom:1px solid var(--line)}
+.cart-row .product-thumb{display:flex;align-items:flex-end;justify-content:center;height:96px}
+.cart-row .product-thumb img{height:100%;width:auto;object-fit:contain}
+.cart-info .unit-price{margin-top:6px;color:var(--soft)}
+.cart-info .text-button{margin-top:2px}
+.cart-row .line-total{justify-self:end;color:var(--ink);font-size:22px}
+.empty-state{padding:clamp(36px,8vh,80px) 0}
+.empty-state h2{font:500 clamp(28px,3vw,38px)/1.15 var(--serif)}
+.empty-state h2 .bi-secondary{display:block;margin:.3em 0 0;font-style:italic;font-size:.66em}
+.empty-state p{margin-top:12px;max-width:30em;color:var(--soft)}
+.empty-state p .bi-secondary{display:block;margin:2px 0 0}
+.empty-state .btn{margin-top:26px}
+.bag-till{display:grid;gap:22px}
+.bag-till h2{font:500 26px/1.15 var(--serif);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.bag-till h2 .bi-secondary{font-style:italic;font-size:.74em}
+.bag-till .field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+.bag-till .sum{grid-auto-flow:column;justify-content:space-between;align-items:baseline;justify-items:start;padding-top:18px;border-top:1px solid var(--line)}
+.bag-till .btn{width:100%}
+.bag-till .price-note{margin-top:0}
+
+/* ---------- confirmation: one sheet of paper ---------- */
+.receipt{width:min(100%,640px);margin:clamp(12px,3vh,36px) auto 0;padding:clamp(26px,4.5vw,48px);background:#f6eedc;color:#14213a;border-radius:3px;box-shadow:0 30px 50px -24px rgba(0,0,0,.7)}
+.receipt-logo{height:22px;width:auto}
+.receipt-content{margin-top:26px}
+.receipt-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.receipt .eyebrow{font-size:13px;color:#566076}
+.receipt h2{margin-top:4px;font:500 clamp(24px,3vw,32px)/1.15 var(--serif);max-width:14em}
+.receipt-ref{display:grid;justify-items:start;gap:2px;font-size:13px;color:#566076}
+.receipt-ref strong{font:500 24px/1 var(--serif);color:#14213a;letter-spacing:.02em}
+.receipt-status{margin-top:16px;font-size:14px;color:#566076}
+.receipt table{width:100%;margin-top:22px;border-collapse:collapse;font-size:15px}
+.receipt th{padding:8px 0;border-bottom:1px solid rgba(20,33,58,.25);text-align:left;font-weight:400;font-size:13px;color:#566076}
+.receipt td{padding:12px 0;border-bottom:1px solid rgba(20,33,58,.12);vertical-align:top;font-variant-numeric:tabular-nums}
+.receipt th:nth-child(n+2),.receipt td:nth-child(n+2){text-align:right;padding-left:16px;white-space:nowrap}
+.receipt td strong{display:block;font-weight:500}
+.receipt td small{display:block;margin-top:2px;font-size:13px;color:#566076}
+.receipt-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;font-size:14px;color:#566076}
+.receipt-total strong{font:500 32px/1 var(--serif);color:#14213a;font-variant-numeric:lining-nums tabular-nums}
+.receipt-message{margin-top:18px;font-size:14px;line-height:1.55;color:#3a4458}
+.receipt-message strong{margin-right:.5em;color:#14213a}
+.receipt-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.secondary-button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;border:1px solid rgba(20,33,58,.35);color:#14213a;font:500 15px/1.1 var(--sans)}
+.secondary-button[data-next-customer]{background:#14213a;border-color:#14213a;color:#f6eedc;flex:1}
+/* once the sheet is out, the desk steps back */
+.desk:has(.receipt:not([hidden])) :is(.desk-head,.shelf,.till,.bag-layout){display:none}
+
+/* ---------- iPad upright ---------- */
+@media (max-width:900px){
+  .till-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .till-row .sum{justify-items:start}
+  .till-row .btn{justify-self:end}
+  .bag-layout{grid-template-columns:1fr;gap:40px}
+  .market-list{--lamp-h:clamp(150px,20vh,220px)}
+  .shop-stepper input{width:1.5em}
+}
+@media (orientation:portrait) and (min-width:641px){
+  .market-list{--lamp-h:clamp(180px,27vh,300px)}
+  .market-info{padding:18px 0 16px}
+  .till{margin-top:44px}
+}
+/* ---------- phone: the shelf becomes a list ---------- */
+@media (max-width:640px){
+  .order-page{--top-h:60px}
+  .desk-head{padding-bottom:10px}
+  .desk-head p{text-align:left;flex-basis:100%}
+  .desk-head h1 .bi-secondary{display:block;margin:.25em 0 0}
+  .pick img{filter:saturate(.7) brightness(.82)}
+  .market-list{grid-template-columns:1fr;--lamp-h:auto}
+  .market-row{grid-template-columns:64px minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;justify-items:start;text-align:left;column-gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .market-row::before{display:none}
+  .pick{height:78px;width:64px}
+  .pick img,.market-row[data-market-row="A2"] .pick img,.market-row[data-market-row="C2"] .pick img{height:100%;max-width:64px}
+  .pick::after{display:none}
+  .market-info{padding:0}
+  .market-info .unit-price{margin-top:4px}
+  .market-row .line-total{display:none}
+  .nm{font-size:20px}
+  .shop-stepper input{width:1.8em;font-size:22px}
+  .till-row{grid-template-columns:1fr;gap:18px}
+  .till-row .sum{grid-auto-flow:column;justify-content:space-between;align-items:baseline;width:100%}
+  .till-row .btn{justify-self:stretch}
+  .counter-options .field-grid,.bag-till .field-grid{grid-template-columns:1fr}
+  .cart-row{grid-template-columns:60px minmax(0,1fr) auto;row-gap:10px}
+  .cart-row .product-thumb{height:78px}
+  .cart-row .line-total{grid-column:2/-1;justify-self:end;font-size:20px}
+  .receipt{padding:24px 20px}
+}
+
+@media print{
+  .top,.desk-head,.shelf,.till,.bag-layout,.receipt-actions{display:none!important}
+  body,.order-page{background:#fff!important}
+  .receipt{box-shadow:none;margin:0;width:100%}
+}
