@@ -15,8 +15,10 @@
 <link rel="alternate" hreflang="en" href="?lang=en">
 <link rel="alternate" hreflang="zh-Hant-HK" href="?lang=zh">
 <link rel="icon" href="assets/brand/symbol-night.svg" type="image/svg+xml">
-<script>(function(){var d=document.documentElement,l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('voro-lang')}catch(e){}if(l!=='en'&&l!=='zh'){l=/^zh\b/i.test(navigator.language||'')?'zh':'en'}d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant-HK':'en';d.className=d.className.replace('no-js','js')})();</script>
-<link rel="stylesheet" href="assets/maison.css?v=8084276946">
+<script>(function(){var d=document.documentElement,l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('voro-lang')}catch(e){}if(l!=='en'&&l!=='zh'){l='en'}d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant-HK':'en';d.className=d.className.replace('no-js','js')})();</script>
+<link rel="stylesheet" href="assets/maison.css?v=e7395df39f">
+<link rel="preload" href="assets/type/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/atelier.css?v=e0a0276a46">
 </head>
 <body>
 <a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到內容</span></a>
@@ -59,11 +61,12 @@
         <div class="hero-shade"></div>
 
         <div class="hero-copy" id="hero-copy">
-          <p class="kick"><span class="en">3D-printed light sculptures</span><span class="zh">3D 打印燈雕</span></p>
-          <h1 id="h-first"><span class="en">Five openwork<br>light sculptures</span><span class="zh">五款鏤空燈雕</span></h1>
+          <p class="kick"><span class="en">Vorollumina Atelier</span><span class="zh">流光工房</span></p>
+          <h1 id="h-first"><span class="en">Openwork<br><em>light sculptures</em></span><span class="zh">鏤空燈雕</span></h1>
+          <p class="at-deck"><span class="en">Five sculptural lamps, printed in open lattice and lit from within. From HK$138.</span><span class="zh">五款 3D 打印燈雕，光從鏤空燈身透出。港幣 138 元起。</span></p>
           <div class="hero-cta">
-            <a class="btn solid" href="#five"><span class="en">See the five</span><span class="zh">看五款</span></a>
-            <a class="tlink" href="#visit"><span class="en">Market, 5–6 December</span><span class="zh">市集　12 月 5、6 日</span></a>
+            <a class="btn solid" href="#five"><span class="en">View the five</span><span class="zh">看五款</span></a>
+            <a class="tlink" href="order.html?mode=group&amp;lang=en" data-go="group"><span class="en">Group enquiry</span><span class="zh">團體查詢</span></a>
           </div>
         </div>
 
@@ -72,7 +75,8 @@
           <p class="src src-cut"><span class="en"><b>Cutout</b><i class="tail"> from the actual photo, AI-assisted</i></span><span class="zh"><b>去背造型圖</b><i class="tail">　按實物原相 AI 輔助去背</i></span></p>
           <p class="src src-render"><span class="en"><b>Computer render</b><i class="tail"> of the 3D model</i></span><span class="zh"><b>電腦渲染</b><i class="tail">　立體造型</i></span></p>
         </div>
-        <div class="hero-dim" aria-hidden="true"></div>
+        <div class="at-details" id="at-details"><figure class="at-detail" data-detail="0"><img src="assets/renders/hero-macro.webp" alt="Computer render of the pierced shell, with warm light visible through the openings." data-en-alt="Computer render of the pierced shell, with warm light visible through the openings." data-zh-alt="電腦渲染：暖光透過菱形鏤孔。" decoding="async"><figcaption><span class="en">Diamond lattice</span><span class="zh">菱形鏤格</span></figcaption></figure><figure class="at-detail" data-detail="1"><img src="assets/renders/hero-halo.webp" alt="Computer render of the halo above the crown." data-en-alt="Computer render of the halo above the crown." data-zh-alt="電腦渲染：頭冠上方的琥珀色光環。" decoding="async"><figcaption><span class="en">Amber halo</span><span class="zh">琥珀光環</span></figcaption></figure><figure class="at-detail" data-detail="2"><img src="assets/renders/hero-foot.webp" alt="Computer render of the lower shell and gold-coloured foot." data-en-alt="Computer render of the lower shell and gold-coloured foot." data-zh-alt="電腦渲染：燈身下緣及金色底座。" decoding="async"><figcaption><span class="en">The gold foot</span><span class="zh">金色底座</span></figcaption></figure></div>
+        <nav class="at-cues" aria-label="Herald details" data-en-label="Herald details" data-zh-label="報喜燈雕細節"><button type="button" data-shot="0" data-en-label="View diamond lattice" data-zh-label="看菱形鏤格" aria-label="View diamond lattice"><i></i></button><button type="button" data-shot="1" data-en-label="View amber halo" data-zh-label="看琥珀光環" aria-label="View amber halo"><i></i></button><button type="button" data-shot="2" data-en-label="View the gold foot" data-zh-label="看金色底座" aria-label="View the gold foot"><i></i></button></nav>
       </div>
     </div>
   </section>
@@ -80,8 +84,8 @@
   <!-- ================= 一段小字 ================= -->
   <section class="intro" aria-label="Vorollumina">
     <div class="wrap intro-in rise">
-      <p class="en">Vorollumina makes five light sculptures. Each has a 3D-printed openwork shell and a built-in lithium battery that lights it from inside, from HK$138 to HK$268. On 5 and 6 December we have a stall at the <span lang="zh-Hant-HK">「尋香・拾味」</span> Christmas Market in North Point, Hong Kong.</p>
-      <p class="zh">流光有五款燈雕。每款都是 3D 打印的鏤空殼身，內置鋰電池，光從內裡透出，售價由 HK$138 至 HK$268。12 月 5、6 日，流光在北角「尋香・拾味」聖誕市集擺檔。</p>
+      <p class="en">Vorollumina makes five light sculptures. Each has a 3D-printed openwork shell and a built-in lithium battery that lights it from inside, from HK$138 to HK$268.</p>
+      <p class="zh">流光有五款燈雕。每款都是 3D 打印的鏤空殼身，內置鋰電池，光從內裡透出，售價由 HK$138 至 HK$268。</p>
     </div>
   </section>
 
@@ -220,17 +224,17 @@
     <div class="wrap">
       <div class="rise">
         <p class="kick"><i>05</i><span class="en">Order</span><span class="zh">訂購</span></p>
-        <h2 id="h-order"><span class="en">Order one piece,<br>or ask as a group</span><span class="zh">個人訂購，或團體查詢</span></h2>
+        <h2 id="h-order"><span class="en">Order one piece,<br>or ask as a group</span><span class="zh">個人訂購，<br>或團體查詢</span></h2>
       </div>
 
       <div class="ledger rise">
-        <div class="line" id="solo">
+        <div class="entry" id="solo">
           <p class="lb"><span class="en">Individual</span><span class="zh">個人</span></p>
           <p class="what"><span class="big" data-b="name"><span class="en">Herald</span><span class="zh">報喜</span></span><span class="meta"><span data-b="code">A1</span>　<span data-b="kind"><span class="en">Single angel</span><span class="zh">單天使</span></span></span></p>
           <p class="amt num" data-b="price">HK$168</p>
           <a class="btn solid" href="order.html?sku=A1&amp;lang=en" data-go="order"><span class="en">Order this piece</span><span class="zh">訂購這一款</span><span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <div class="line" id="group">
+        <div class="entry" id="group">
           <p class="lb"><span class="en">Group</span><span class="zh">團體</span></p>
           <p class="what"><span class="txt"><span class="en">Churches, fellowships and companies ordering several pieces at once can ask for a quote first.</span><span class="zh">教會、團契、公司一次訂購多盞，可以先查詢報價。</span></span></p>
           <p class="amt"></p>
@@ -285,6 +289,6 @@
   <a class="btn solid" href="order.html?sku=A1&amp;lang=en" data-go="order"><span class="en">Order</span><span class="zh">訂購</span></a>
 </div>
 
-<script src="assets/maison.js?v=1757d4f2a8" defer></script>
+<script src="assets/maison.js?v=bf4b398a80" defer></script>
 </body>
 </html>

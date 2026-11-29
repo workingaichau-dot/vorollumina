@@ -447,11 +447,11 @@
     var y = W.pageYOffset, vh = W.innerHeight, r = first.getBoundingClientRect(), range = r.height - vh,
       p = STILL || range <= 0 ? 0 : clamp(-r.top / range, 0, 1);
     if (!STILL) {
-      var c = 1 - smooth(p / 0.45);
-      first.style.setProperty('--z', smooth(p).toFixed(4));
-      first.style.setProperty('--c', c.toFixed(3));
-      first.style.setProperty('--d', (smooth((p - 0.5) / 0.5) * 0.7).toFixed(3));
-      heroCopy.style.visibility = c < 0.02 ? 'hidden' : '';
+      var headline = 1 - smooth((p - .12) / .14);
+      first.style.setProperty('--z', smooth((p - .13) / .26).toFixed(4));
+      first.style.setProperty('--c', headline.toFixed(3));
+      heroCopy.style.visibility = headline < .02 ? 'hidden' : '';
+      updateShots(p);
     }
     bar.classList.toggle('solid', y > 24);
 
@@ -528,22 +528,63 @@
   }
 
   /* ---------------- 封面渲染（有就用，載入失敗退回去背造型圖企台） ---------------- */
+  var shotFrames = [
+    {start: .27, hold: .42, end: .55, out: .63},
+    {start: .54, hold: .64, end: .73, out: .81},
+    {start: .73, hold: .83, end: .91, out: .995}
+  ];
+  var shotPlates = $$('.at-detail'), shotKeys = $$('[data-shot]');
+  function updateShots(progress) {
+    shotFrames.forEach(function (shot, i) {
+      var enter = smooth((progress - shot.start) / (shot.hold - shot.start));
+      var leave = smooth((progress - shot.end) / (shot.out - shot.end));
+      var opacity = enter * (1 - leave);
+      var el = shotPlates[i];
+      el.style.opacity = opacity.toFixed(3);
+      el.style.visibility = opacity < .001 ? 'hidden' : 'visible';
+      el.style.setProperty('--travel', smooth((progress - shot.start) / (shot.out - shot.start)).toFixed(4));
+      if (opacity > .55) shotKeys[i].setAttribute('aria-current', 'step');
+      else shotKeys[i].removeAttribute('aria-current');
+    });
+  }
+  shotKeys.forEach(function (key, i) {
+    var detailImage = $('img', shotPlates[i]);
+    function omitMissingShot() {
+      shotPlates[i].hidden = true;
+      key.hidden = true;
+    }
+    detailImage.addEventListener('error', omitMissingShot);
+    if (detailImage.complete && detailImage.naturalWidth === 0) omitMissingShot();
+    key.addEventListener('click', function () {
+      var area = first.getBoundingClientRect();
+      var distance = area.height - W.innerHeight;
+      W.scrollTo({top: W.pageYOffset + area.top + distance * shotFrames[i].hold, behavior: 'instant'});
+    });
+  });
   function tryRender(mode) {
     if (mode !== 'render') return;
     var im = new Image();
     im.alt = ''; im.className = 'hero-render';
-    im.setAttribute('data-en-alt', 'Computer render: Herald, the single angel, on a plinth beside an arched window.');
-    im.setAttribute('data-zh-alt', '電腦渲染：報喜・單天使立在座上，旁邊是一扇拱窗。');
+    im.setAttribute('data-en-alt', 'Computer render: Herald, the single angel, with an amber halo and a gold foot.');
+    im.setAttribute('data-zh-alt', '電腦渲染：報喜・單天使配琥珀色光環和金色底座。');
     plateHero.classList.add('want-render');
     first.classList.add('render');
     im.onload = function () { plateHero.classList.add('has-render'); };
     im.onerror = function () {
       plateHero.classList.remove('want-render');
       first.classList.remove('render');
+      first.classList.add('render-fallback');
       if (im.parentNode) im.parentNode.removeChild(im);
     };
-    $('#hero-art').appendChild(im);
-    im.src = 'assets/renders/hero.webp';
+    var picture = D.createElement('picture');
+    var portrait = D.createElement('source');
+    portrait.media = '(max-width: 760px)';
+    portrait.srcset = 'assets/renders/hero-mobile.webp';
+    picture.appendChild(portrait);
+    picture.appendChild(im);
+    $('#hero-art').appendChild(picture);
+    im.fetchPriority = 'high';
+    im.src = 'assets/renders/hero-atelier.webp';
   }
 
   /* ---------------- 開始 ---------------- */
@@ -553,6 +594,11 @@
     state.sku = BY[sku] ? sku : (BY[saved] ? saved : 'A1');
 
     tryRender(qs.get('hero') || R.getAttribute('data-hero'));
+    if (STILL) {
+      var details = $('#at-details');
+      details.className = 'at-static';
+      first.after(details);
+    }
     setLang(state.lang, true);
     renderSku(1);
     setMode('close');
