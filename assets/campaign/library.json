@@ -386,6 +386,51 @@
       ]
     },
     {
+      "id": "film",
+      "title": {
+        "zh": "直式短片",
+        "en": "Short films",
+        "ja": "縦型ショート動画",
+        "ko": "세로 숏폼 영상"
+      },
+      "items": [
+        {
+          "href": "assets/campaign/films/rednote/rednote-herald.mp4",
+          "title": {
+            "zh": "REDnote",
+            "en": "REDnote",
+            "ja": "REDnote",
+            "ko": "REDnote"
+          },
+          "meta": "1080 × 1920 · 7.0s · MP4",
+          "kind": "video",
+          "poster": "assets/campaign/films/rednote/rednote-herald-cover.jpg",
+          "tracks": [
+            {
+              "lang": "en",
+              "src": "assets/campaign/films/rednote/rednote-herald.en.vtt",
+              "label": "English"
+            },
+            {
+              "lang": "ja",
+              "src": "assets/campaign/films/rednote/rednote-herald.ja.vtt",
+              "label": "日本語"
+            },
+            {
+              "lang": "ko",
+              "src": "assets/campaign/films/rednote/rednote-herald.ko.vtt",
+              "label": "한국어"
+            },
+            {
+              "lang": "zh",
+              "src": "assets/campaign/films/rednote/rednote-herald.zh.vtt",
+              "label": "繁體中文"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "copy",
       "title": {
         "zh": "上架及發帖文案",

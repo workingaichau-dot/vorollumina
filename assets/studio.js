@@ -42,6 +42,39 @@
   var BY = {};
   LAMPS.forEach(function (l, i) { l.i = i; BY[l.sku] = l; });
 
+  var LOCALIZED = {
+    A1: {
+      en: { name: 'Herald', kind: 'Single angel', form: 'Round head, two wings and a halo; an open diamond shell.', see: 'Round head, two wings and a halo; warm light rises through the diamond shell.', cap: ['Diamond lattice', 'Two diagonal sets cross to form the open diamonds.'] },
+      zh: { name: '報喜', kind: '單天使', form: '圓頭、雙翼，頭頂一圈光環；全身菱格。', see: '圓頭、雙翼，頭頂一圈光環；全身菱格，底部透出暖光。', cap: ['菱格', '兩組斜線反方向繞上去，交出一格格菱形孔。'] },
+      ja: { name: '知らせ', kind: 'ひとつの天使', form: '丸い頭、二枚の翼、頭上の光輪。全身を菱格子が包みます。', see: '丸い頭と二枚の翼。菱格子の底から暖かな光が立ち上がります。', cap: ['菱格子', '二方向の斜線が交差し、ひとつひとつの孔をつくります。'] },
+      ko: { name: '기쁜 소식', kind: '싱글 엔젤', form: '둥근 머리와 두 날개, 머리 위 후광. 몸 전체는 열린 격자입니다.', see: '둥근 머리와 두 날개, 다이아몬드 격자 아래에서 따뜻한 빛이 올라옵니다.', cap: ['다이아몬드 격자', '서로 다른 방향의 사선이 교차해 열린 구멍을 만듭니다.'] }
+    },
+    A2: {
+      en: { name: 'Companions', kind: 'Twin angels', form: 'A tall and a small angel sharing one long oval base.', see: 'Two angels share one deep oval base, with a clear space between their wings.', cap: ['Diamond lattice', 'Two sizes, one openwork language, one shared base.'] },
+      zh: { name: '同行', kind: '雙天使', form: '一高一矮兩個天使，同放一個長圓底座。', see: '一高一矮兩個天使，同放一個深色長圓底座。', cap: ['菱格', '一大一細，同一種菱形孔，同一個底座。'] },
+      ja: { name: 'ふたり', kind: 'ふたりの天使', form: '大きな天使と小さな天使が、ひとつの長いオーバル台座に立ちます。', see: '二体の天使が深いオーバル台座を共有し、翼の間に余白を残します。', cap: ['菱格子', '大小二つのシルエットを、ひとつの格子と台座でつなぎます。'] },
+      ko: { name: '동행자들', kind: '두 천사', form: '키 큰 천사와 작은 천사가 하나의 긴 타원형 받침을 나눕니다.', see: '두 천사가 깊은 타원형 받침에 서며 날개 사이에 여백이 남습니다.', cap: ['다이아몬드 격자', '서로 다른 크기, 같은 격자 언어, 하나의 받침.'] }
+    },
+    C1: {
+      en: { name: 'Stillness', kind: 'Lattice cat', form: 'A seated cat with pointed ears and round paws; an open diamond shell.', see: 'A seated cat with pointed ears and round paws. The warm interior light is cooler on this brown shell.', cap: ['Diamond lattice', 'The cells narrow as the pattern rises from paws to ears.'] },
+      zh: { name: '靜坐', kind: '菱格貓', form: '正面坐，尖耳，兩隻圓腳掌；全身菱格。', see: '正面坐，尖耳，兩隻圓腳掌；全身菱格。相中呢盞殼身係啡色，燈光偏藍。', cap: ['菱格', '由腳到頭一路收窄，格仔跟住變細。'] },
+      ja: { name: '静けさ', kind: '菱格子の猫', form: '尖った耳と丸い足を持つ座り猫。全身を菱格子が包みます。', see: '尖った耳と丸い足の座り猫。茶色の殻に、少し冷たい光が宿ります。', cap: ['菱格子', '足元から耳へ、セルが少しずつ細くなります。'] },
+      ko: { name: '고요', kind: '격자 고양이', form: '뾰족한 귀와 둥근 발을 가진 앉은 고양이. 몸 전체가 열린 격자입니다.', see: '뾰족한 귀와 둥근 발의 고양이. 갈색 셸 안쪽의 빛은 조금 차갑습니다.', cap: ['다이아몬드 격자', '발에서 귀로 올라갈수록 셀이 조금씩 좁아집니다.'] }
+    },
+    C2: {
+      en: { name: 'Glance', kind: 'Turning cat', form: 'A seated cat looking back; irregular open cells over a curved body.', see: 'A seated cat looking back, with irregular openings tracing the curve of its back.', cap: ['Irregular cells', 'No two openings are quite the same size or shape.'] },
+      zh: { name: '回眸', kind: '側身貓', form: '側身坐，抬頭；不規則鏤空紋。', see: '側身坐，抬頭；不規則鏤空紋。相入面有三盞，中間一盞放喺粉色窗盒入面。', cap: ['不規則孔', '大細唔同嘅孔，冇兩格一樣。'] },
+      ja: { name: '振り返り', kind: '振り返る猫', form: '横向きに座って顔を上げる猫。不規則な孔が曲線を描きます。', see: '振り返る猫の背に沿って、不揃いの孔が並びます。', cap: ['不規則な孔', '大きさも形も、同じ孔はふたつとありません。'] },
+      ko: { name: '눈길', kind: '돌아보는 고양이', form: '옆으로 앉아 고개를 든 고양이. 불규칙한 구멍이 곡선을 만듭니다.', see: '돌아보는 고양이의 등을 따라 서로 다른 구멍이 이어집니다.', cap: ['불규칙한 구멍', '크기와 모양이 완전히 같은 구멍은 없습니다.'] }
+    },
+    S1: {
+      en: { name: 'First Snow', kind: 'Snowman', form: 'Three ribbed forms, a red top hat and a green scarf.', see: 'Three rounded forms carry a green scarf, dark buttons and a red top hat.', cap: ['Vertical ribs', 'Straight ribs rise from base to hat, letting light pass between them.'] },
+      zh: { name: '初雪', kind: '雪人', form: '三層圓身直坑紋，紅色高帽、綠色頸巾。', see: '三層圓身直坑紋，紅色高帽、綠色頸巾，三粒深色鈕。', cap: ['直坑', '一條條直坑由底到頂，光由坑縫透出嚟。'] },
+      ja: { name: '初雪', kind: '雪だるま', form: '三つのリブ状の丸い体、赤い帽子と緑のマフラー。', see: '三つの丸い体に緑のマフラーと濃色のボタン。上には赤い帽子。', cap: ['縦リブ', 'まっすぐなリブが台座から帽子まで伸び、隙間から光を通します。'] },
+      ko: { name: '첫눈', kind: '눈사람', form: '세 겹의 리브 몸체, 빨간 모자와 초록 목도리.', see: '세 개의 둥근 몸체에 초록 목도리와 어두운 단추, 빨간 모자가 놓입니다.', cap: ['세로 리브', '곧은 리브가 받침에서 모자까지 올라가 틈 사이로 빛을 통과시킵니다.'] }
+    }
+  };
+
   /* 三個場景。每個都改實際 WebGL 環境：牆、檯面材質、主光位置同顏色、窗影、霧、遠景。 */
   var SCENES = {
     morning: {
@@ -70,12 +103,19 @@
     }
   };
   var SCENE_KEYS = ['morning', 'silence', 'advent'];
+  var LANGS = ['en', 'zh', 'ja', 'ko'];
+  var STUDIO_COPY = {
+    en: { back: '← Back to the collection', object: 'Object', setting: 'Setting', off: 'Switch off', on: 'Switch on', turn: 'Turn 45°', close: 'Close-up', full: 'Full view', layers: 'Explore the layers', note: 'Reconstructed from product photographs. Layers illustrate the form.', order: 'Request an order', hint: 'Drag to rotate · Tap the lamp to switch it on or off', fallback: 'Product photograph on this device', aria: 'Lamp in 3D. Arrow keys rotate. Space toggles the light.', scenes: ['Morning prayer','Evening quiet','Advent'], language:'Language' },
+    zh: { back: '← 返回系列', object: '款式', setting: '場景', off: '熄燈', on: '亮燈', turn: '轉 45°', close: '近看紋理', full: '睇全盞', layers: '分開看結構', note: '按實物相片重建。分層只作造型示意。', order: '查詢訂購', hint: '拖動旋轉 · 點燈切換光暗', fallback: '此裝置顯示實物相片', aria: '立體燈具，左右鍵旋轉，空白鍵開關', scenes: ['晨禱','靜默','將臨'], language:'語言' },
+    ja: { back: '← コレクションへ戻る', object: '作品', setting: 'シーン', off: '消灯', on: '点灯', turn: '45°回す', close: '質感を近くで見る', full: '全体を見る', layers: '構造のレイヤーを見る', note: '製品写真をもとにした再構成です。分解表示は造形の説明用です。', order: '注文デスクへ進む', hint: 'ドラッグで回転 · タップで点灯／消灯', fallback: 'この端末では製品写真を表示', aria: '3Dランプ。矢印キーで回転、スペースキーで点灯を切り替えます。', scenes: ['朝の祈り','静かな夜','アドベント'], language:'言語' },
+    ko: { back: '← 컬렉션으로 돌아가기', object: '제품', setting: '장면', off: '불 끄기', on: '불 켜기', turn: '45° 회전', close: '질감 가까이 보기', full: '전체 보기', layers: '구조 레이어 살펴보기', note: '제품 사진을 바탕으로 재구성했습니다. 분해 보기는 형태 설명용입니다.', order: '주문 데스크로 이동', hint: '드래그해 회전 · 탭해 조명 켜기／끄기', fallback: '이 기기에서는 제품 사진을 표시합니다', aria: '3D 램프입니다. 화살표 키로 회전하고 스페이스 키로 조명을 전환합니다.', scenes: ['아침 기도','고요한 저녁','대림절'], language:'언어' }
+  };
 
 
   const stage = document.querySelector('.room'), canvas = $('view');
   let fallbackMode = false, closeView = false;
-  const pref = qs.get('lang') || localStorage.getItem('voro-lang');
-  const state = { sku: BY[qs.get('sku')] ? qs.get('sku') : 'A1', scene: SCENE_KEYS.includes(qs.get('scene')) ? qs.get('scene') : 'silence', lang: pref === 'en' ? 'en' : 'zh', lit: qs.get('lit') !== '0', explode: clamp(Number(qs.get('explode')) || 0,0,1) };
+  var pref = qs.get('lang') || localStorage.getItem('voro-lang');
+  const state = { sku: BY[qs.get('sku')] ? qs.get('sku') : 'A1', scene: SCENE_KEYS.includes(qs.get('scene')) ? qs.get('scene') : 'silence', lang: LANGS.includes(pref) ? pref : 'en', lit: qs.get('lit') !== '0', explode: clamp(Number(qs.get('explode')) || 0,0,1) };
   var GL = (function () {
     var T = window.THREE, api = {};
     var ok = false, renderer, scene, camera, env;
@@ -514,37 +554,37 @@
     $(id).value = value;
   }
   function paint() {
-    const en = state.lang === 'en', say = (zh,eng) => en ? eng : zh;
-    const lamp = BY[state.sku], entry = english[state.sku];
-    root.lang = en ? 'en' : 'zh-Hant-HK';
-    $('lang').textContent = en ? '繁體中文' : 'English';
-    $('back').textContent = say('← 返回系列','← Back to the collection');
+    const copy = STUDIO_COPY[state.lang], entry = LOCALIZED[state.sku][state.lang] || LOCALIZED[state.sku].en;
+    const lamp = BY[state.sku];
+    root.lang = state.lang === 'zh' ? 'zh-Hant-HK' : state.lang;
+    $('lang').value = state.lang; $('lang').setAttribute('aria-label',copy.language);
+    $('back').textContent = copy.back;
     $('back').href = $('home').href = 'index.html?lang='+state.lang+'&sku='+state.sku+'#five';
-    $('name').textContent = say(lamp.word,entry[0]);
+    $('name').textContent = entry.name;
     document.title = $('name').textContent + ' · Vorollumina';
-    $('explain').textContent = say(lamp.form,entry[2]);
-    $('productLabel').textContent = say('款式','Object');
-    $('sceneLabel').textContent = say('場景','Setting');
-    options('product',LAMPS.map(l=>[l.sku,l.sku+' · '+say(l.word+'・'+l.kind,english[l.sku][0]+' · '+english[l.sku][1])]),state.sku);
-    options('scene',SCENE_KEYS.map((key,i)=>[key,say(SCENES[key].name,['Morning prayer','Evening quiet','Advent'][i])]),state.scene);
-    $('lit').textContent = state.lit ? say('熄燈','Switch off') : say('亮燈','Switch on');
-    $('turn').textContent = say('轉 45°','Turn 45°');
-    $('zoom').textContent = closeView ? say('睇全盞','Full view') : say('近看紋理','Close-up');
+    $('explain').textContent = entry.form;
+    $('productLabel').textContent = copy.object;
+    $('sceneLabel').textContent = copy.setting;
+    options('product',LAMPS.map(l=>[l.sku,l.sku+' · '+(LOCALIZED[l.sku][state.lang]||LOCALIZED[l.sku].en).name+' · '+(LOCALIZED[l.sku][state.lang]||LOCALIZED[l.sku].en).kind]),state.sku);
+    options('scene',SCENE_KEYS.map((key,i)=>[key,copy.scenes[i]]),state.scene);
+    $('lit').textContent = state.lit ? copy.off : copy.on;
+    $('turn').textContent = copy.turn;
+    $('zoom').textContent = closeView ? copy.full : copy.close;
     $('zoom').setAttribute('aria-pressed',String(closeView));
-    $('partsLabel').textContent = say('分開看結構','Explore the layers');
+    $('partsLabel').textContent = copy.layers;
     $('explode').value = Math.round(state.explode*100);
-    $('partsNote').textContent = say('按實物相片重建。分層只作造型示意。','Reconstructed from product photographs. Layers illustrate the form.');
-    $('order').textContent = say('查詢訂購','Request an order')+' · HK$'+lamp.price;
+    $('partsNote').textContent = copy.note;
+    $('order').textContent = copy.order+' · HK$'+lamp.price;
     $('order').href = 'order.html?sku='+lamp.sku+'&lang='+state.lang;
-    $('hint').textContent = fallbackMode ? say('此裝置顯示實物相片','Product photograph on this device') : say('拖動旋轉 · 點燈切換光暗','Drag to rotate · Tap the lamp to switch it on or off');
-    canvas.setAttribute('aria-label',say('立體燈具，左右鍵旋轉，空白鍵開關','Lamp in 3D. Arrow keys rotate. Space toggles the light.'));
-    $('fallback').alt = say(lamp.kind+'實物相片',entry[1]+' product photograph'); $('fallback').hidden = !fallbackMode;
+    $('hint').textContent = fallbackMode ? copy.fallback : copy.hint;
+    canvas.setAttribute('aria-label',copy.aria);
+    $('fallback').alt = entry.kind+' · '+copy.fallback; $('fallback').hidden = !fallbackMode;
     if(fallbackMode) $('fallback').src='assets/actual/'+lamp.sku+'.webp';
     for(const id of ['scene','lit','turn','zoom','explode']) $(id).disabled=fallbackMode;
     const u=new URL(location.href); for(const key of ['sku','lang','scene','explode']) u.searchParams.set(key,state[key]);
     u.searchParams.set('lit',state.lit?'1':'0'); history.replaceState(null,'',u);
   }
-  $('lang').onclick=()=>{state.lang=state.lang==='en'?'zh':'en';localStorage.setItem('voro-lang',state.lang);paint();};
+  $('lang').onchange=e=>{state.lang=LANGS.includes(e.target.value)?e.target.value:'en';localStorage.setItem('voro-lang',state.lang);paint();};
   $('product').onchange=e=>{state.sku=e.target.value;GL.setSku(state.sku,true);paint();};
   $('scene').onchange=e=>{state.scene=e.target.value;GL.setScene(state.scene);paint();};
   $('zoom').onclick=()=>{ closeView=!closeView; GL.setP(closeView ? .5 : 0); paint(); };
