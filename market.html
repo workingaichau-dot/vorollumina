@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#18233a">
   <title>Market order · Vorollumina 流光</title>
-  <link rel="stylesheet" href="assets/shop-order.css?v=928bd02add">
-  <script defer src="assets/shop-cart.js?v=adb888d0bd"></script>
+  <link rel="stylesheet" href="assets/shop-order.css?v=3137e8fa2d">
+  <script defer src="assets/shop-cart.js?v=0f8f2b0967"></script>
 </head>
 <body data-shop-page="market" data-api-base="https://vorollumina-order-desk.workingaichau.chatgpt.site">
   <header class="shop-header">
@@ -56,7 +56,7 @@
 
       <aside class="checkout-panel">
         <h2 data-i18n="contactTitle">留下聯絡方法</h2>
-        <p data-i18n="contactIntro">只用於處理這次要求。存貨、取貨及運送會另行確認。</p>
+        <p data-i18n="counterIntro">只用於處理這次要求。存貨、取貨及運送會另行確認。</p>
         <form id="market-checkout" data-shop-checkout autocomplete="off" novalidate>
           <div class="field-grid">
             <div class="field">
@@ -64,12 +64,16 @@
               <input id="market-contact-name" name="contactName" autocomplete="off" required data-i18n-placeholder="namePlaceholder" placeholder="例如：陳小姐">
             </div>
             <div class="field">
-              <label for="market-email" data-i18n="email">電郵</label>
-              <input id="market-email" name="email" type="email" autocomplete="off" data-i18n-placeholder="emailPlaceholder" placeholder="you@example.com">
-            </div>
-            <div class="field">
               <label for="market-phone" data-i18n="phone">電話</label>
               <input id="market-phone" name="phone" type="tel" autocomplete="off" required data-i18n-placeholder="phonePlaceholder" placeholder="+852 6123 4567">
+            </div>
+          </div>
+          <details class="counter-options">
+            <summary data-i18n="optionalDetails">電郵、送貨或備註（選填）</summary>
+            <div class="field-grid">
+            <div class="field">
+              <label for="market-email" data-i18n="email">電郵</label>
+              <input id="market-email" name="email" type="email" autocomplete="off" data-i18n-placeholder="emailPlaceholder" placeholder="you@example.com">
             </div>
             <div class="field">
               <label for="market-pickup" data-i18n="pickup">安排偏好</label>
@@ -83,7 +87,8 @@
               <label for="market-notes" data-i18n="notes">備註</label>
               <textarea id="market-notes" name="notes" autocomplete="off" data-i18n-placeholder="notesPlaceholder" placeholder="取貨日期、送給誰或其他需要我們知道的事"></textarea>
             </div>
-          </div>
+            </div>
+          </details>
           <div class="summary-strip">
             <span><span data-market-items>0</span> <span data-i18n="unit">件</span></span>
             <strong data-market-total>HK$0</strong>
