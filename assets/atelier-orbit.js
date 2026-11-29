@@ -95,6 +95,7 @@
     }
     root.classList.add('atelier-orbit');
 
+    var isolated = root.hasAttribute('data-isolated');
     var renderer, scene, camera, stage, modelRoot, current, raf = 0;
     var shadowReceiver = null;
     var plateTextures = {};
@@ -118,8 +119,8 @@
       // The approved Cycles plate projects the product at about 0.626 of a
       // wide frame and 0.526 of a phone frame, so keep a generous first-frame
       // camera distance for the full halo, wings and foot.
-      radius: global.innerWidth <= 760 ? 12.5 : 9.0,
-      targetRadius: global.innerWidth <= 760 ? 12.5 : 9.0,
+      radius: isolated ? 7.8 : global.innerWidth <= 760 ? 12.5 : 9.0,
+      targetRadius: isolated ? 7.8 : global.innerWidth <= 760 ? 12.5 : 9.0,
       scroll: 0,
       lastInteraction: 0,
       dragging: false,
@@ -134,9 +135,9 @@
 
     // The live camera maps one world unit to roughly 190 desktop pixels at
     // the fitted radius; 1.4 places the visual centre at ~68% of a 1440 hero.
-    function compositionX() { return global.innerWidth > 760 ? 1.4 : 0; }
-    function compositionTargetY() { return global.innerWidth > 760 ? 1.34 : .25; }
-    function baseRadius() { return global.innerWidth > 760 ? 9.0 : 12.5; }
+    function compositionX() { if (isolated) return 0; return global.innerWidth > 760 ? 1.4 : 0; }
+    function compositionTargetY() { if (isolated) return 1.42; return global.innerWidth > 760 ? 1.34 : .25; }
+    function baseRadius() { if (isolated) return 7.8; return global.innerWidth > 760 ? 9.0 : 12.5; }
 
     function safeDispose(obj) {
       if (!obj || !obj.traverse) return;
@@ -222,6 +223,7 @@
 
     function loadPlate(mode) {
       if (!scene || !renderer) return;
+      if (isolated) { scene.background = null; scene.fog = null; renderer.setClearColor(0, 0); stageVisibility(true); return; }
       mode = mode === 'phone' ? 'phone' : 'wide';
       if (activePlateMode === mode && plateTextures[mode]) return;
       activePlateMode = mode;

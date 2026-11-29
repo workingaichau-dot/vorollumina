@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18233a">
+  <title>Market order · Vorollumina 流光</title>
+  <link rel="stylesheet" href="assets/shop-order.css?v=a86a8a43c4">
+  <script defer src="assets/shop-cart.js?v=6c141bb7b1"></script>
+</head>
+<body data-shop-page="market" data-api-base="https://vorollumina-order-desk.workingaichau.chatgpt.site">
+  <header class="shop-header">
+    <a class="brand" href="index.html" data-lang-link>
+      <img class="brand-logo" src="assets/brand/logo-h-ivory.svg" alt="Vorollumina 流光">
+    </a>
+    <nav class="shop-nav" aria-label="Order navigation">
+      <a href="market.html" data-lang-link data-i18n="market">市集快訂</a>
+      <label class="sr-only" for="shop-language">Language</label>
+      <select id="shop-language" data-language>
+        <option value="zh">繁中</option>
+        <option value="en">EN</option>
+        <option value="bi">中英 · EN</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+      </select>
+      <a class="basket-link" href="basket.html" data-lang-link>
+        <span data-i18n="basket">購物籃</span>
+        <span class="basket-count" data-cart-count>0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="shop-main">
+    <header class="page-intro">
+      <p class="eyebrow">VOROLLUMINA / MARKET DESK</p>
+      <h1 data-i18n="marketTitle">「尋香・拾味」聖誕市集</h1>
+      <p data-i18n="marketIntro">逐款揀選，再一次送出取貨或運送要求。數量可在此頁快速調整。</p>
+    </header>
+
+    <div class="market-layout">
+      <section aria-labelledby="market-heading">
+        <div class="section-head">
+          <h2 id="market-heading" data-i18n="market">市集快訂</h2>
+          <div class="section-tools">
+            <p><span data-market-items>0</span> <span data-i18n="unit">件</span></p>
+            <button type="button" class="text-button" data-cart-clear data-i18n="clear">清空</button>
+          </div>
+        </div>
+        <div class="market-tools">
+          <span data-i18n="allProducts">五款流光</span>
+          <strong><span data-market-total>HK$0</span></strong>
+        </div>
+        <div class="market-list" data-market-list></div>
+        <p class="market-note" data-i18n="priceNote">價格以伺服器回覆為準，現時只作參考。</p>
+      </section>
+
+      <aside class="checkout-panel">
+        <h2 data-i18n="contactTitle">留下聯絡方法</h2>
+        <p data-i18n="contactIntro">只用於處理這次要求。存貨、取貨及運送會另行確認。</p>
+        <form id="market-checkout" data-shop-checkout novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="market-contact-name" data-i18n="name">聯絡人姓名</label>
+              <input id="market-contact-name" name="contactName" autocomplete="name" required data-i18n-placeholder="namePlaceholder" placeholder="例如：陳小姐">
+            </div>
+            <div class="field">
+              <label for="market-email" data-i18n="email">電郵</label>
+              <input id="market-email" name="email" type="email" autocomplete="email" data-i18n-placeholder="emailPlaceholder" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="market-phone" data-i18n="phone">電話</label>
+              <input id="market-phone" name="phone" type="tel" autocomplete="tel" required data-i18n-placeholder="phonePlaceholder" placeholder="+852 6123 4567">
+            </div>
+            <div class="field">
+              <label for="market-pickup" data-i18n="pickup">安排偏好</label>
+              <select id="market-pickup" name="pickupPreference">
+                <option value="pickup" data-i18n="pickupOnly" selected>市集自取</option>
+                <option value="confirm-later" data-i18n="confirmLater">稍後一起確認</option>
+                <option value="shipping" data-i18n="shipping">運送</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="market-notes" data-i18n="notes">備註</label>
+              <textarea id="market-notes" name="notes" data-i18n-placeholder="notesPlaceholder" placeholder="取貨日期、送給誰或其他需要我們知道的事"></textarea>
+            </div>
+          </div>
+          <div class="summary-strip">
+            <span><span data-market-items>0</span> <span data-i18n="unit">件</span></span>
+            <strong data-market-total>HK$0</strong>
+          </div>
+          <p class="price-note" data-i18n="priceNote">價格以伺服器回覆為準，現時只作參考。</p>
+          <button class="primary-button" type="submit" data-i18n="submit">送出訂購要求</button>
+          <div class="shop-feedback" data-feedback role="status" aria-live="polite" hidden></div>
+        </form>
+      </aside>
+    </div>
+
+    <section class="receipt" data-receipt aria-live="polite" hidden></section>
+  </main>
+</body>
+</html>

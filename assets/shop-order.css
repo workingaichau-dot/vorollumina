@@ -1,0 +1,280 @@
+:root {
+    color-scheme: light;
+    --navy: #293953;
+    --deep: #18233a;
+    --ivory: #fbf2df;
+    --paper: #fffaf0;
+    --brass: #cfa96e;
+    --gold: #e2c991;
+    --line: #d9cfb8;
+    --muted: #657087;
+    --red: #9f453b;
+    --shadow: rgba(24, 35, 58, .12);
+    font-family: "PingFang HK", "Noto Sans HK", "Microsoft JhengHei", system-ui, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    min-width: 320px;
+    margin: 0;
+    background: var(--ivory);
+    color: var(--navy);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .6; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.shop-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 1240px;
+    min-height: 72px;
+    margin: auto;
+    padding: 15px 34px;
+    border-bottom: 1px solid var(--line);
+}
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--navy);
+    font: 17px Baskerville, "Libre Baskerville", Georgia, serif;
+    letter-spacing: .04em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.brand-logo { display: block; width: 205px; height: auto; max-width: 44vw; }
+.brand em { margin-left: 5px; color: var(--muted); font-family: "Songti TC", "Noto Serif HK", serif; font-style: normal; letter-spacing: .1em; }
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--brass);
+    color: var(--brass);
+    font: 18px Baskerville, Georgia, serif;
+}
+.shop-nav { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 12px; }
+.shop-nav a { text-decoration: none; }
+.shop-nav a:hover { color: var(--navy); }
+.shop-nav select {
+    min-width: 86px;
+    padding: 6px 20px 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+}
+.basket-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--brass);
+}
+.basket-count { color: var(--navy); font-variant-numeric: tabular-nums; }
+
+.shop-main { max-width: 1240px; margin: auto; padding: 62px 34px 96px; }
+.page-intro { max-width: 760px; margin-bottom: 42px; }
+.eyebrow { margin: 0 0 10px; color: var(--brass); font: 11px Baskerville, Georgia, serif; letter-spacing: .18em; text-transform: uppercase; }
+.page-intro h1 { margin: 0 0 13px; font: 400 clamp(38px, 5vw, 66px)/1.12 "Songti TC", "Noto Serif HK", "PMingLiU", serif; letter-spacing: .055em; }
+.page-intro p { max-width: 630px; margin: 0; color: var(--muted); font-size: 15px; }
+.shop-layout { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(320px, .72fr); align-items: start; gap: clamp(34px, 6vw, 78px); }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
+.section-head h2 { margin: 0; font: 400 31px/1.2 "Songti TC", "Noto Serif HK", "PMingLiU", serif; letter-spacing: .04em; }
+.section-head p { margin: 0; color: var(--muted); font-size: 12px; }
+.section-tools { display: flex; align-items: center; gap: 15px; }
+.text-button { padding: 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 12px; }
+.text-button:hover { border-color: var(--navy); color: var(--navy); }
+
+.cart-lines, .market-list { border-top: 1px solid var(--navy); }
+.cart-row, .market-row {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+.product-thumb { width: 82px; height: 96px; overflow: hidden; border: 1px solid var(--line); background: var(--deep); }
+.product-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cart-info, .market-info { min-width: 0; }
+.product-meta { display: flex; justify-content: space-between; gap: 14px; margin-bottom: 5px; color: var(--brass); font: 11px Baskerville, Georgia, serif; letter-spacing: .08em; }
+.product-meta span:last-child { color: var(--muted); letter-spacing: 0; }
+.cart-info h3, .market-info h3 { margin: 0 0 7px; font: 400 19px/1.3 "Songti TC", "Noto Serif HK", "PMingLiU", serif; }
+.line-total { min-width: 86px; color: var(--navy); font: 18px Baskerville, Georgia, serif; text-align: right; font-variant-numeric: tabular-nums; }
+.shop-stepper { display: grid; grid-template-columns: 42px 56px 42px; align-items: stretch; border: 1px solid var(--line); }
+.shop-stepper button, .shop-stepper input { min-height: 44px; border: 0; border-radius: 0; background: var(--paper); color: var(--navy); text-align: center; }
+.shop-stepper button { font-size: 20px; line-height: 1; }
+.shop-stepper button:hover, .shop-stepper button:focus-visible { background: var(--gold); outline: 0; }
+.shop-stepper input { width: 56px; border-right: 1px solid var(--line); border-left: 1px solid var(--line); font-size: 14px; font-variant-numeric: tabular-nums; }
+.shop-stepper input:focus { outline: 2px solid var(--brass); outline-offset: -2px; }
+.cart-info .text-button { font-size: 11px; }
+
+.empty-state { padding: 40px 0; border-bottom: 1px solid var(--line); }
+.empty-state h2 { margin: 0 0 7px; font: 400 29px/1.2 "Songti TC", "Noto Serif HK", "PMingLiU", serif; }
+.empty-state p { max-width: 470px; margin: 0 0 19px; color: var(--muted); font-size: 13px; }
+
+.checkout-panel {
+    position: sticky;
+    top: 20px;
+    padding: 25px;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--brass);
+    background: var(--paper);
+    box-shadow: 0 18px 44px var(--shadow);
+}
+.checkout-panel h2 { margin: 0 0 7px; font: 400 28px/1.2 "Songti TC", "Noto Serif HK", "PMingLiU", serif; }
+.checkout-panel > p { margin: 0 0 22px; color: var(--muted); font-size: 12px; }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 15px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field.full { grid-column: 1 / -1; }
+.field label { color: var(--navy); font-size: 11px; letter-spacing: .04em; }
+.field input, .field select, .field textarea {
+    width: 100%;
+    padding: 10px 0 8px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--navy);
+    font-size: 14px;
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: .82; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--navy); box-shadow: 0 2px 0 var(--brass); }
+.field textarea { min-height: 62px; resize: vertical; }
+.summary-strip { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--navy); font-size: 12px; }
+.summary-strip strong { font: 23px Baskerville, Georgia, serif; font-variant-numeric: tabular-nums; }
+.price-note { margin: 8px 0 20px !important; color: var(--muted); font-size: 10px !important; }
+.primary-button, .secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 17px;
+    border: 1px solid var(--navy);
+    border-radius: 0;
+    background: var(--navy);
+    color: var(--ivory);
+    font-size: 13px;
+    letter-spacing: .04em;
+    text-decoration: none;
+}
+.primary-button { width: 100%; }
+.primary-button:hover, .secondary-button:hover { background: var(--deep); }
+.secondary-button { background: transparent; color: var(--navy); }
+.secondary-button:hover { color: var(--ivory); }
+.shop-feedback { min-height: 23px; margin-top: 16px; color: var(--muted); font-size: 12px; }
+.shop-feedback.is-error { color: var(--red); }
+.shop-feedback.is-success { color: var(--navy); }
+
+.receipt {
+    margin-top: 54px;
+    border: 1px solid var(--navy);
+    border-top: 3px solid var(--brass);
+    background: var(--paper);
+    box-shadow: 0 17px 38px var(--shadow);
+}
+.receipt-brand { display: flex; align-items: center; gap: 11px; padding: 15px 21px; border-bottom: 1px solid var(--navy); font: 16px Baskerville, Georgia, serif; letter-spacing: .05em; }
+.receipt-logo { display: block; width: 205px; height: auto; max-width: 76%; }
+.receipt-brand em { margin-left: 5px; color: var(--brass); font-family: "Songti TC", "Noto Serif HK", serif; font-style: normal; letter-spacing: .08em; }
+.receipt-brand .brand-mark { width: 30px; height: 30px; }
+.receipt-content { padding: 22px; }
+.receipt-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--navy); }
+.receipt-heading .eyebrow { margin-bottom: 4px; }
+.receipt-heading h2 { margin: 0; font: 400 25px/1.25 "Songti TC", "Noto Serif HK", "PMingLiU", serif; }
+.receipt-ref { color: var(--muted); font-size: 11px; text-align: right; }
+.receipt-ref strong { display: block; margin-top: 3px; color: var(--navy); font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.receipt-status { margin: 16px 0 14px; padding: 7px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--navy); font-size: 11px; letter-spacing: .06em; }
+.receipt table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.receipt th { padding: 0 0 8px; color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: .06em; text-align: left; text-transform: uppercase; }
+.receipt th:not(:first-child), .receipt td:not(:first-child) { text-align: right; }
+.receipt td { padding: 10px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.receipt td strong, .receipt td small { display: block; }
+.receipt td strong { font-weight: 500; }
+.receipt td small { margin-top: 2px; color: var(--muted); font-size: 10px; }
+.receipt-total { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-top: 13px; padding-top: 13px; border-top: 2px solid var(--navy); font-size: 12px; }
+.receipt-total strong { font: 23px Baskerville, Georgia, serif; }
+.receipt-message { margin: 17px 0; padding: 11px 13px; border-left: 2px solid var(--brass); background: rgba(207, 169, 110, .1); color: var(--muted); font-size: 11px; }
+.receipt-message strong { display: block; margin-bottom: 3px; color: var(--navy); font-size: 12px; }
+
+.market-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .72fr); align-items: start; gap: clamp(34px, 6vw, 78px); }
+.market-row { grid-template-columns: 82px minmax(0, 1fr) auto auto; }
+.market-row.is-selected { background: rgba(207, 169, 110, .08); }
+.market-tools { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 14px; color: var(--muted); font-size: 12px; }
+.market-tools strong { color: var(--navy); font: 19px Baskerville, Georgia, serif; }
+.market-note { margin-top: 16px; color: var(--muted); font-size: 11px; }
+
+@media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --navy: #eef0ef; --deep: #0e1626; --ivory: #172033; --paper: #202b40; --brass: #e0bd7d; --gold: #d4b476; --line: #4d576a; --muted: #b8c0cc; --red: #ff9e91; --shadow: rgba(0, 0, 0, .28); }
+    .shop-header { border-color: var(--line); }
+    .brand em, .shop-nav, .product-meta span:last-child, .section-head p, .page-intro p, .checkout-panel > p, .field input::placeholder, .field textarea::placeholder, .shop-feedback, .price-note, .receipt-ref, .receipt td small, .market-tools, .market-note { color: var(--muted); }
+    .product-thumb, .shop-stepper button, .shop-stepper input { background: var(--deep); }
+    .shop-stepper input { border-color: var(--line); }
+    .primary-button, .secondary-button:hover { background: var(--brass); border-color: var(--brass); color: var(--deep); }
+    .secondary-button { border-color: var(--navy); color: var(--navy); }
+    .receipt-message { background: rgba(224, 189, 125, .12); }
+}
+
+@media (max-width: 820px) {
+    .shop-layout, .market-layout { grid-template-columns: 1fr; gap: 42px; }
+    .checkout-panel { position: static; }
+}
+
+@media (max-width: 620px) {
+    .shop-header { align-items: flex-start; padding: 14px 18px; }
+    .brand { font-size: 14px; }
+    .brand-logo { width: 165px; max-width: 54vw; }
+    .shop-nav { flex-wrap: wrap; justify-content: flex-end; gap: 6px 12px; font-size: 11px; }
+    .shop-main { padding: 46px 18px 70px; }
+    .page-intro { margin-bottom: 32px; }
+    .page-intro h1 { font-size: 42px; }
+    .section-head { display: block; }
+    .section-head h2 { margin-bottom: 9px; }
+    .section-tools { margin-top: 14px; }
+    .cart-row, .market-row { grid-template-columns: 62px minmax(0, 1fr); gap: 13px; padding: 14px 0; }
+    .product-thumb { width: 62px; height: 74px; }
+    .cart-info h3, .market-info h3 { font-size: 17px; }
+    .cart-row .shop-stepper, .market-row .shop-stepper { grid-column: 2; justify-self: start; }
+    .cart-row .line-total, .market-row .line-total { grid-column: 2; grid-row: 2; justify-self: end; align-self: end; min-width: 0; font-size: 17px; }
+    .checkout-panel { padding: 20px; }
+    .field-grid { grid-template-columns: 1fr; gap: 14px; }
+    .field.full { grid-column: auto; }
+    .receipt-content { padding: 18px; }
+    .receipt-heading { display: block; }
+    .receipt-ref { margin-top: 13px; text-align: left; }
+    .receipt table { font-size: 11px; }
+    .receipt th { font-size: 9px; }
+}
+
+@media print {
+    @page { size: A5 portrait; margin: 12mm; }
+    body { background: #fff; color: #18233a; }
+    .shop-header, .page-intro, .shop-layout, .market-layout, .receipt-actions, .shop-feedback { display: none !important; }
+    .shop-main { max-width: 120mm; padding: 0; }
+    .receipt { margin: 0; border: 0; border-top: 2px solid #cfa96e; box-shadow: none; }
+    .receipt-brand { padding: 12px 0; }
+    .receipt-content { padding: 18px 0 0; }
+}

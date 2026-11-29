@@ -16,7 +16,7 @@
 (function (global) {
   'use strict';
 
-  var VERSION = '0.2.4';
+  var VERSION = '0.2.5';
   var TARGET_HEIGHT = 2.6;
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -200,7 +200,7 @@
     // C2 is an organic perforated shell, not a wireframe.  Fewer cells make
     // the real light source and the S-shaped negative space legible from the
     // storefront camera; each cell still has a rounded bevel wall.
-    var cols = 11, rows = 12;
+    var cols = 22, rows = 24;
     for (var row = 0; row < rows; row++) {
       for (var col = 0; col < cols; col++) {
         seeds.push([(col + 0.32 + 0.38 * (row % 2) + (jitter() - 0.5) * 0.80) / cols * perimeter,
@@ -225,10 +225,8 @@
     function vertex(uv, inset) {
       var y = profile.y0 + uv[1], a = 2*Math.PI*uv[0]/perimeter;
       var r = Math.max(0.001, profile.radius(y) - inset), c = profile.center(y);
-      // The little muzzle grows out of the same perforated shell as the head.
-      var muzzle = 0.095 * Math.exp(-Math.pow((y-2.03) / 0.095, 2)) * Math.pow(Math.max(0,-Math.cos(a)),7);
-      r += muzzle;
-      positions.push(c[0] + r*Math.cos(a), y, c[1] + r*Math.sin(a));
+      var depth = Math.max(0.002, profile.depth(y) - inset);
+      positions.push(c[0] + r*Math.cos(a), y, c[1] + depth*Math.sin(a));
     }
     seeds.forEach(function(s) {
       var poly = [[s[0]-.55,0],[s[0]+.55,0],[s[0]+.55,height],[s[0]-.55,height]];
@@ -498,39 +496,37 @@
 
   function buildC2(THREE, mats, lights) {
     var g = new THREE.Group();
-    var r = spline([[.18,.38],[.5,.50],[.78,.51],[1.15,.395],[1.48,.255],
-                    [1.63,.17],[1.74,.198],[1.88,.32],[2.035,.366],[2.16,.31],[2.25,.20],[2.30,.10],[2.32,.004]]);
-    var center = function (y) {
-      var t = clamp((y - 0.18) / 2.0, 0, 1);
-      return [-0.09 + 0.37 * Math.sin(t * Math.PI * 0.70) - 0.10 * t * t * t, -0.06 - 0.035 * Math.sin(t * Math.PI * 1.15)];
+    // Sampled left and right edges of the photographed seated cat, in display units.
+    // Both ear tips and the tucked front foot belong to this single openwork shell.
+    var contour = [[0.38,-0.493,0.464],[0.3974,-0.493,0.464],[0.4148,-0.493,0.464],[0.438,-0.5046,0.4814],[0.4786,-0.5278,0.493],[0.5134,-0.5336,0.4872],[0.5482,-0.5336,0.4814],[0.5772,-0.5394,0.4524],[0.6178,-0.551,0.4002],[0.6642,-0.5568,0.3654],[0.7106,-0.5626,0.348],[0.7976,-0.5742,0.3248],[0.9078,-0.5684,0.3248],[1.0064,-0.551,0.3364],[1.0934,-0.5278,0.3654],[1.1804,-0.4872,0.406],[1.2616,-0.4292,0.4582],[1.3312,-0.3712,0.4988],[1.3892,-0.3132,0.5336],[1.453,-0.2378,0.5568],[1.511,-0.1508,0.5742],[1.5458,-0.0754,0.58],[1.569,-0.029,0.58],[1.5864,-0.0174,0.5858],[1.6038,-0.0174,0.5858],[1.6212,-0.0232,0.5858],[1.656,-0.058,0.58],[1.6966,-0.1102,0.58],[1.743,-0.1624,0.5684],[1.7894,-0.203,0.5568],[1.8358,-0.2378,0.5394],[1.8764,-0.2668,0.522],[1.9286,-0.2958,0.5046],[1.9692,-0.3248,0.4872],[2.004,-0.3422,0.4756],[2.033,-0.3538,0.464],[2.0504,-0.3538,0.4582],[2.0678,-0.348,0.4524],[2.0852,-0.3248,0.4466],[2.0968,-0.2784,0.4408],[2.1084,-0.203,0.435],[2.1258,-0.1102,0.4234],[2.1432,-0.0696,0.4118],[2.1664,-0.029,0.3944],[2.207,0.0058,0.3654],[2.2534,0.0232,0.3248],[2.2998,0.0406,0.2784],[2.3578,0.058,0.232],[2.4042,0.0754,0.203],[2.4332,0.087,0.1798],[2.4506,0.0986,0.1682],[2.468,0.116,0.1392]];
+    function edge(y, k) {
+      if (y <= contour[0][0]) return contour[0][k];
+      for (var i=1;i<contour.length;i++) {
+        if (y<=contour[i][0]) {
+          var lo=contour[i-1], hi=contour[i];
+          return lerp(lo[k],hi[k],(y-lo[0])/(hi[0]-lo[0]));
+        }
+      }
+      return contour[contour.length-1][k];
+    }
+    var profile=makeProfile(contour[0][0],contour[contour.length-1][0],
+      function(y){return (edge(y,2)-edge(y,1))*.5;},
+      function(y){return [(edge(y,2)+edge(y,1))*.5,0];});
+    // Depth is inferred from the other views. The ears narrow at the top.
+    profile.depth=function(y){
+      var w=profile.radius(y);
+      var maxDepth=y<1.45?.365:y<1.82?.295:.285;
+      return Math.min(maxDepth,w*(y>2.1?.74:.91));
     };
-    var profile = makeProfile(0.18, 2.32, r, center);
-    var shell = cellularShell(THREE, profile, mats.c2);
-    shell.name = 'Shell_OpenOrganicCells_C2';
+    var shell=cellularShell(THREE,profile,mats.c2);
+    shell.name='Shell_OpenOrganicCells_C2';
     g.add(shell);
-    g.add(roundBase(THREE, mats, 0.54, true));
-    var headCenter = center(2.03);
-    g.add(catEars(THREE, { shell: mats.c2 }, { x: headCenter[0], y: 2.12, z: headCenter[1], scale: 0.77, yaw: 0.12 }));
-    // A small same-shell muzzle gives the turned head a readable side profile
-    // without adding a pasted-on contrasting part.
-    var muzzle = mesh(THREE, new THREE.SphereGeometry(0.085, 16, 10), mats.c2);
-    muzzle.scale.set(1.45, 0.86, 1.05);
-    muzzle.position.set(headCenter[0] - 0.34, 1.98, headCenter[1] - 0.02);
-    muzzle.name = 'Accent_SideMuzzle';
-    g.add(muzzle);
-    var pawCenter = center(0.28);
-    [-1, 1].forEach(function (side) {
-      var paw = mesh(THREE, new THREE.SphereGeometry(0.14, 14, 10), mats.c2);
-      paw.scale.set(1.18, 0.82, 1.18);
-      paw.position.set(pawCenter[0] + side * 0.22, 0.38, pawCenter[1] + 0.60);
-      paw.name = side < 0 ? 'Accent_Paw_L' : 'Accent_Paw_R';
-      g.add(paw);
-    });
-    var tail = catTail(THREE, mats, true);
-    tail.name = 'Accent_Tail_CloseToBase';
-    g.add(tail);
+    var foot=mesh(THREE,new THREE.CylinderGeometry(.484,.48,.20,64),mats.woodDark);
+    foot.position.y=.10;foot.name='Base_LowerHousing';g.add(foot);
+    var cap=mesh(THREE,new THREE.CylinderGeometry(.62,.617,.18,80),mats.wood);
+    cap.position.y=.29;cap.name='Base_WoodenRim';g.add(cap);
     var light = new THREE.PointLight(0xffc16d, 0.92, 3.4, 2);
-    light.position.set(-0.04, 1.02, 0.02);
+    light.position.set(-0.04, .71, 0.02);
     lights.push(light);
     light.name = 'Emitter_Point';
     light.userData.explodeIgnore = true;
