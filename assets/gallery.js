@@ -57,7 +57,7 @@
     }
     if(media){
       const studio='assets/editorial/'+p.sku+'.webp';
-      $('#editorial').src=studio;$('#parcel-image').src=p.sku==='C2'?'assets/packaging/hex-C2.webp?v=821046d8ad':'assets/packaging/hex-C1.webp?v=876f36aeb4';
+      $('#editorial').src=studio;$('#parcel-image').src=p.sku==='C2'?'assets/packaging/hex-C2.webp?v=a9f202d28d':'assets/packaging/hex-C1.webp?v=63bdf06d68';
       $('#poster source').srcset=p.sku==='A1'?'assets/renders/hero-mobile.webp?v=4ba888319d':studio;
       $('#poster img').src=p.sku==='A1'?'assets/renders/hero-atelier.webp?v=4a54fe2934':studio;
       emit('sku',{sku:p.sku,direction});
