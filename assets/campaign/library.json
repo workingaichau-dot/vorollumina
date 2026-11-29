@@ -395,6 +395,40 @@
       },
       "items": [
         {
+          "href": "assets/campaign/films/herald/herald-directors-film.mp4",
+          "title": {
+            "zh": "報喜・主片",
+            "en": "Herald · Director’s film",
+            "ja": "知らせ・メインフィルム",
+            "ko": "기쁜 소식 · 메인 필름"
+          },
+          "meta": "1080 × 1920 · 15.0s · MP4",
+          "kind": "video",
+          "poster": "assets/campaign/films/herald/herald-directors-film-cover.jpg",
+          "tracks": [
+            {
+              "lang": "en",
+              "src": "assets/campaign/films/herald/herald-directors-film.en.vtt",
+              "label": "English"
+            },
+            {
+              "lang": "ja",
+              "src": "assets/campaign/films/herald/herald-directors-film.ja.vtt",
+              "label": "日本語"
+            },
+            {
+              "lang": "ko",
+              "src": "assets/campaign/films/herald/herald-directors-film.ko.vtt",
+              "label": "한국어"
+            },
+            {
+              "lang": "zh",
+              "src": "assets/campaign/films/herald/herald-directors-film.zh.vtt",
+              "label": "繁體中文"
+            }
+          ]
+        },
+        {
           "href": "assets/campaign/films/rednote/rednote-herald.mp4",
           "title": {
             "zh": "REDnote",
@@ -427,6 +461,119 @@
               "label": "繁體中文"
             }
           ]
+        },
+        {
+          "href": "assets/campaign/films/vorollumina-douyin-9s-zh-en.mp4",
+          "title": {
+            "zh": "抖音 · Douyin",
+            "en": "抖音 · Douyin",
+            "ja": "抖音 · Douyin",
+            "ko": "抖音 · Douyin"
+          },
+          "meta": "1080 × 1920 · 9.0s · MP4",
+          "kind": "video",
+          "poster": "assets/campaign/films/vorollumina-douyin-9s-zh-en-cover.jpg",
+          "tracks": [
+            {
+              "lang": "en",
+              "src": "assets/campaign/films/vorollumina-douyin-9s-zh-en.en.vtt",
+              "label": "English"
+            },
+            {
+              "lang": "ja",
+              "src": "assets/campaign/films/vorollumina-douyin-9s-zh-en.ja.vtt",
+              "label": "日本語"
+            },
+            {
+              "lang": "ko",
+              "src": "assets/campaign/films/vorollumina-douyin-9s-zh-en.ko.vtt",
+              "label": "한국어"
+            },
+            {
+              "lang": "zh",
+              "src": "assets/campaign/films/vorollumina-douyin-9s-zh-en.zh-Hant.vtt",
+              "label": "繁體中文"
+            }
+          ]
+        },
+        {
+          "href": "assets/campaign/films/vorollumina-reels-12s-zh-en.mp4",
+          "title": {
+            "zh": "Instagram Reels",
+            "en": "Instagram Reels",
+            "ja": "Instagram Reels",
+            "ko": "Instagram Reels"
+          },
+          "meta": "1080 × 1920 · 12.0s · MP4",
+          "kind": "video",
+          "poster": "assets/campaign/films/vorollumina-reels-12s-zh-en-cover.jpg",
+          "tracks": [
+            {
+              "lang": "en",
+              "src": "assets/campaign/films/vorollumina-reels-12s-zh-en.en.vtt",
+              "label": "English"
+            },
+            {
+              "lang": "ja",
+              "src": "assets/campaign/films/vorollumina-reels-12s-zh-en.ja.vtt",
+              "label": "日本語"
+            },
+            {
+              "lang": "ko",
+              "src": "assets/campaign/films/vorollumina-reels-12s-zh-en.ko.vtt",
+              "label": "한국어"
+            },
+            {
+              "lang": "zh",
+              "src": "assets/campaign/films/vorollumina-reels-12s-zh-en.zh-Hant.vtt",
+              "label": "繁體中文"
+            }
+          ]
+        },
+        {
+          "href": "assets/campaign/films/vorollumina-shorts-xhs-15s-zh-en.mp4",
+          "title": {
+            "zh": "YouTube Shorts",
+            "en": "YouTube Shorts",
+            "ja": "YouTube Shorts",
+            "ko": "YouTube Shorts"
+          },
+          "meta": "1080 × 1920 · 15.0s · MP4",
+          "kind": "video",
+          "poster": "assets/campaign/films/vorollumina-shorts-xhs-15s-zh-en-cover.jpg",
+          "tracks": [
+            {
+              "lang": "en",
+              "src": "assets/campaign/films/vorollumina-shorts-xhs-15s-zh-en.en.vtt",
+              "label": "English"
+            },
+            {
+              "lang": "ja",
+              "src": "assets/campaign/films/vorollumina-shorts-xhs-15s-zh-en.ja.vtt",
+              "label": "日本語"
+            },
+            {
+              "lang": "ko",
+              "src": "assets/campaign/films/vorollumina-shorts-xhs-15s-zh-en.ko.vtt",
+              "label": "한국어"
+            },
+            {
+              "lang": "zh",
+              "src": "assets/campaign/films/vorollumina-shorts-xhs-15s-zh-en.zh-Hant.vtt",
+              "label": "繁體中文"
+            }
+          ]
+        },
+        {
+          "href": "assets/campaign/films/subtitles.zip",
+          "title": {
+            "zh": "字幕檔",
+            "en": "Subtitle files",
+            "ja": "字幕ファイル",
+            "ko": "자막 파일"
+          },
+          "meta": "SRT · ZIP",
+          "kind": "archive"
         }
       ]
     },
@@ -439,6 +586,17 @@
         "ko": "상품 설명과 게시글"
       },
       "items": [
+        {
+          "href": "assets/bundles/Vorollumina-Campaign.zip",
+          "title": {
+            "zh": "下載全套宣傳素材",
+            "en": "Complete campaign download",
+            "ja": "全素材をまとめてダウンロード",
+            "ko": "전체 캠페인 자료 다운로드"
+          },
+          "meta": "82 MB · ZIP",
+          "kind": "archive"
+        },
         {
           "href": "assets/campaign/copy/captions-and-listings.csv",
           "title": {

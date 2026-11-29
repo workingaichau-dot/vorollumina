@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:02,100
+Five openwork lamps
+
+2
+00:00:02,100 --> 00:00:04,700
+C1 Stillness · Lattice Cat
+
+3
+00:00:04,700 --> 00:00:07,100
+C2 Glance · Turning Cat
+
+4
+00:00:07,100 --> 00:00:09,500
+A1 Herald · Single Angel
+
+5
+00:00:09,500 --> 00:00:11,900
+A2 Companions · Twin Angels
+
+6
+00:00:11,900 --> 00:00:15,000
+S1 First Snow · Snowman
