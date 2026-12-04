@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#18233a">
   <title>Market order · Vorollumina 流光</title>
   <link rel="stylesheet" href="assets/shop-order.css?v=823b270024">
-  <script defer src="assets/shop-cart.js?v=8c8f4599fd"></script>
+  <script defer src="assets/shop-cart.js?v=820f08315a"></script>
 </head>
 <body data-shop-page="market" data-api-base="https://vorollumina-order-desk.workingaichau.chatgpt.site">
   <header class="shop-header">
@@ -57,7 +57,7 @@
 
       <aside class="checkout-panel">
         <h2 data-i18n="contactTitle">留下聯絡方法</h2>
-        <p data-i18n="counterIntro">只用於處理這次要求。存貨、取貨及運送會另行確認。</p>
+        <p data-i18n="counterIntro">市集自取只需填姓名同電話。如需順豐寄送或港鐵站交收，請在下方「安排偏好」選擇；運費及交收地點、時間會另行確認。</p>
         <form id="market-checkout" data-shop-checkout autocomplete="off" novalidate>
           <div class="field-grid">
             <div class="field">
@@ -81,7 +81,8 @@
               <select id="market-pickup" name="pickupPreference">
                 <option value="pickup" data-i18n="pickupOnly" selected>市集自取</option>
                 <option value="confirm-later" data-i18n="confirmLater">稍後一起確認</option>
-                <option value="shipping" data-i18n="shipping">運送</option>
+                <option value="shipping" data-arrange="順豐寄送" data-i18n="shipping">順豐寄送</option>
+                <option value="confirm-later" data-arrange="港鐵站交收" data-i18n="mtrMeet">港鐵站交收</option>
               </select>
             </div>
             <div class="field full">
