@@ -54,7 +54,7 @@
       rowsNote: '常青、主愛、印記、光階即將推出，請向攤位查詢。', less: '減一件', more: '加一件',
       needProducts: '請先選擇至少一款。', needName: '請填寫聯絡人姓名。', needPhone: '請填寫有效電話號碼（最少 8 位數字）。', badEmail: '電郵格式不正確；可以留空。', networkError: '暫時未能傳送，請稍後再試，或直接向攤位職員落單。',
       receiptTitle: '訂購要求已收到', reference: '預留編號', receiptStatus: '待人手確認 · 未收款', product: '款式', quantity: '數量', amount: '金額', serverTotal: '原價合計', payable: '預訂優惠價應收', total: '應收', receiptMsg: '請向我們出示這個編號，並在攤位付款。存貨和取貨安排由我們確認；這一頁不是付款或交貨憑證。', next: '下一位客人',
-      barGo: '前往訂購', footLine: '信仰燈藝 · Lamps of Faith', imageNote: '本頁產品圖片為造型及燈效示意圖，並非實物照片；實物以攤位陳列為準。', langSwitch: 'EN', langLabel: 'Switch to English'
+      siteMarket: '市集快訂', siteGroup: '團體訂購', siteCampaign: '宣傳作品', barGo: '前往訂購', footLine: '信仰燈藝 · Lamps of Faith', imageNote: '本頁產品圖片為造型及燈效示意圖，並非實物照片；實物以攤位陳列為準。', langSwitch: 'EN', langLabel: 'Switch to English'
     },
     en: {
       skip: 'Skip to ordering', brandLine: 'Vorollumina — 3D-printed lamps of faith from Hong Kong', showNote: 'Order on the tablet beside this screen', showOfferTitle: 'Market pre-order price', showOfferLine: 'HK$20 off each lamp, HK$40 off Companions. For pre-orders on 5 and 6 December.', showHouseTitle: 'Lamps of faith, for everyday life.', navCollection: 'Nine lamps', navHouse: 'The house', navMarket: 'Market', orderNow: 'Order now', seeNine: 'See the nine lamps',
@@ -75,7 +75,7 @@
       rowsNote: 'Evergreen, His Love, Ichthys and Steps of Light are coming soon; please ask at the stall.', less: 'One fewer', more: 'One more',
       needProducts: 'Choose at least one lamp first.', needName: 'Please enter a contact name.', needPhone: 'Please enter a valid phone number (at least 8 digits).', badEmail: 'That email address does not look right; you can leave it empty.', networkError: 'Could not send this request. Please try again, or order with us at the stall.',
       receiptTitle: 'Order request received', reference: 'Reservation reference', receiptStatus: 'Awaiting confirmation · No payment taken', product: 'Lamp', quantity: 'Qty', amount: 'Amount', serverTotal: 'Total at list price', payable: 'Payable at pre-order price', total: 'Payable', receiptMsg: 'Please show us this reference and pay at the stall. We confirm stock and collection; this page is not proof of payment or delivery.', next: 'Next customer',
-      barGo: 'Go to order', footLine: 'Lamps of Faith · 信仰燈藝', imageNote: 'Product pictures on this page are illustrations of form and light, not photographs; the lamps at the stall are the reference.', langSwitch: '中文', langLabel: '轉為中文'
+      siteMarket: 'Market quick order', siteGroup: 'Group orders', siteCampaign: 'Campaign', barGo: 'Go to order', footLine: 'Lamps of Faith · 信仰燈藝', imageNote: 'Product pictures on this page are illustrations of form and light, not photographs; the lamps at the stall are the reference.', langSwitch: '中文', langLabel: '轉為中文'
     }
   };
   /* Written into the order's notes for the stall, always in Chinese, in the words market.html uses. */
@@ -90,7 +90,8 @@
   var lang = (function () {
     var q = new URLSearchParams(location.search).get('lang');
     if (q === 'en' || q === 'zh') return q;
-    try { var s = localStorage.getItem('voro-lang'); if (s === 'en' || s === 'zh') return s; } catch (e) { /* private mode */ }
+    if (q === 'ja' || q === 'ko') return 'en';
+    try { var s = localStorage.getItem('voro-lang'); if (s === 'en' || s === 'zh') return s; if (s === 'ja' || s === 'ko') return 'en'; } catch (e) { /* private mode */ }
     return 'zh';
   })();
   function t(k) { return T[lang][k] !== undefined ? T[lang][k] : T.zh[k]; }
@@ -224,6 +225,7 @@
     $$('[data-i18n-aria]').forEach(function (n) { n.setAttribute('aria-label', t(n.dataset.i18nAria)); });
     var b = $('[data-lang-switch]'); b.textContent = t('langSwitch'); b.setAttribute('aria-label', t('langLabel'));
     $('[data-offer]').hidden = !offerLive;
+    $$('[data-page]').forEach(function (a) { a.href = a.dataset.page + (a.dataset.page.indexOf('?') < 0 ? '?' : '&') + 'lang=' + lang; });
     paint();
     if (lastReceipt) receipt(lastReceipt);
   }
@@ -311,5 +313,8 @@
     });
   }
 
-  buildLamps(); localize(); syncHow(); wireRail(); if (show) runShow();
+  buildLamps(); localize(); syncHow(); wireRail();
+  var asked = PRODUCTS.map(function (p) { return p.sku; }).indexOf(String(new URLSearchParams(location.search).get('sku') || '').toUpperCase());
+  if (asked > 0 && !show) railGo(asked, true);
+  if (show) runShow();
 })();

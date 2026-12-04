@@ -266,6 +266,7 @@ section.paper { background: var(--paper); color: var(--night); color-scheme: lig
 .social { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; font-size: 14px; letter-spacing: .06em; }
 .social a { min-height: 44px; display: inline-flex; align-items: center; color: var(--mist); }
 .social a:hover { color: var(--cream); }
+.social.pages { margin-top: 2px; font-size: 13px; }
 .fine { margin: 26px auto 0; max-width: 40em; font-size: 12.5px; line-height: 1.8; color: var(--faint); }
 
 /* ---------- the bar that follows a chosen order down the page ---------- */
