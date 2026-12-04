@@ -8,7 +8,7 @@
   var copy={en:{title:'Vorollumina · Order',link:'Order and group enquiries',note:'Opening the order desk…'},zh:{title:'流光｜訂購',link:'訂購及團體查詢',note:'正在開啟訂單管理…'},ja:{title:'Vorollumina｜注文',link:'注文デスクへ進む・グループ相談',note:'注文デスクを開いています…'},ko:{title:'Vorollumina｜주문',link:'주문 데스크로 이동 · 단체 문의',note:'주문 데스크를 여는 중…'},bi:{title:'流光｜訂購 · Vorollumina Order',link:'訂購及團體查詢 · Order and group enquiries',note:'正在開啟訂單管理 · Opening the order desk…'}};
   var source=new URLSearchParams(location.search), requested=source.get('lang'), lang=['en','zh','ja','ko','bi'].includes(requested)?requested:'en', bookingLang=lang==='bi'?'zh':lang;
   var target=new URL("https://vorollumina-order-desk.workingaichau.chatgpt.site/"), sku=source.get('sku');
-  if(['A1','A2','C1','C2','S1'].includes(sku))target.searchParams.set('sku',sku);
+  if(['A1','A2','C1','C2','S1','N1','N2','N3','N4'].includes(sku))target.searchParams.set('sku',sku);
   target.searchParams.set('lang',bookingLang);
   if(source.get('mode')==='group')target.searchParams.set('mode','group');
   document.documentElement.lang=lang==='zh'||lang==='bi'?'zh-Hant-HK':lang;document.title=copy[lang].title;

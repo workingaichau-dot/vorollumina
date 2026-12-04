@@ -341,6 +341,23 @@
         const arrangeChoice = form.querySelector('[name="pickupPreference"]')?.selectedOptions?.[0]?.dataset.arrange || '';
         const arrangeTag = arrangeChoice ? '【' + arrangeChoice + '】' : '';
         if (!contactName || !phone || (!marketOrder && !email)) { feedback(root, copy('required'), 'is-error'); return; }
+        let notes = arrangeTag + String(data.get('notes') || '').trim();
+        if (form.id === 'basket-checkout') {
+            const destination = String(data.get('destination') || '').trim();
+            const tender = { cash: '現金', payme: 'PayMe', fps: '轉數快' }[data.get('payment')];
+            const reach = { whatsapp: 'WhatsApp', call: '致電', email: '電郵' }[data.get('reach')];
+            if (!form.reportValidity()) return;
+            if (!arrangeTag || !destination || !tender || !reach) {
+                feedback(root, copy('required'), 'is-error');
+                if (!destination) form.elements.destination.focus();
+                return;
+            }
+            notes = [
+                arrangeTag + destination, '付款方式：' + tender, '聯絡方式：' + reach,
+                data.get('preferredDate') && '希望收貨日期：' + data.get('preferredDate'),
+                String(data.get('notes') || '').trim(),
+            ].filter(Boolean).join('\n');
+        }
         submitting = true;
         const button = form.querySelector('[type="submit"]');
         if (button) { button.disabled = true; button.textContent = copy('sending'); }
@@ -352,7 +369,7 @@
             email,
             phone,
             pickupPreference,
-            notes: arrangeTag + String(data.get('notes') || '').trim(),
+            notes,
             products: lines.map((line) => ({ sku: line.sku, quantity: line.quantity })),
             ...(marketOrder ? { channel: 'market' } : {}),
         };
@@ -478,21 +495,61 @@
 
     const copyDataPlaceholder = {
         zh: {
+            chooseDelivery: "請選擇收貨方式",
+            destination: "順豐地址或交收港鐵站",
+            preferredDate: "希望收貨日期（選填）",
+            reach: "聯絡方式",
+            callUs: "致電",
+            tender: "付款方式",
+            chooseTender: "請選擇付款方式",
+            cashTender: "現金",
+            fpsTender: "轉數快",
+
             optionalDetails: '電郵、送貨或備註（選填）', counterIntro: '市集自取只需填姓名同電話。如需順豐寄送或港鐵站交收，請在下方「安排偏好」選擇。香港本地順豐買滿兩件包郵；只買一件的運費，以及交收地點、時間，會另行確認。',
             marketTitle: '「尋香・拾味」聖誕市集', marketIntro: '逐款揀選，再一次送出取貨或運送要求。數量可在此頁快速調整。', marketEvent: '5/12 12:00 至 20:00 · 6/12 13:00 至 20:00 · 康山浸信會，香港北角和富道 104 號', nextCustomer: '下一位客人',
             language: '語言', market: '市集快訂', basket: '購物籃', basketTitle: '把幾款流光放在一起', basketIntro: '一次整理多款，再送出一張訂購要求。未付款，真人會逐項確認。', browse: '繼續揀款', clear: '清空', product: '款式', quantity: '數量', amount: '金額', remove: '移除', unit: '件', subtotal: '參考合計', serverTotal: '伺服器確認合計', emptyTitle: '購物籃仍然是空的', emptyText: '先到市集頁揀一款，或從展廳的訂購連結加入。', emptyAction: '開啟市集頁', contactTitle: '留下聯絡方法', contactIntro: '只用於處理這次要求。全部款式均為預訂，可選順豐寄送或港鐵站交收。香港本地順豐買滿兩件包郵；只買一件的運費，以及交收地點、時間，會另行確認。', name: '聯絡人姓名', namePlaceholder: '例如：陳小姐', email: '電郵', emailPlaceholder: 'you@example.com', phone: '電話', phonePlaceholder: '+852 6123 4567', pickup: '安排偏好', confirmLater: '稍後一起確認', pickupOnly: '市集自取', shipping: '順豐寄送（買滿兩件包郵）', mtrMeet: '港鐵站交收', notes: '備註', notesPlaceholder: '取貨日期、送給誰或其他需要我們知道的事', submit: '送出訂購要求', sending: '傳送中', required: '請完成必填欄位。', noProducts: '請先選擇至少一款產品。', networkError: '暫時未能傳送，請稍後再試。', reference: '預留編號', receiptTitle: '訂購要求已收到', receiptNote: '這是一張私人禮物式確認單。', receiptStatus: '待人手確認・未收款', receiptMessage: '我們會再確認存貨、取貨及運送安排。這不是付款或交貨承諾。', print: '列印確認單', saved: '已加入購物籃', priceNote: '價格以伺服器回覆為準，現時只作參考。', marketBack: '回到市集', basketBack: '查看購物籃', selected: '已選', allProducts: '九款流光', offerNote: '市集兩日限定優惠價：12 月 5 至 6 日預訂適用，每盞已包禮盒、掛牌及祝福卡。', noPayment: '未付款',
         },
         en: {
+            chooseDelivery: "Choose delivery",
+            destination: "SF delivery address or MTR station",
+            preferredDate: "Preferred date (optional)",
+            reach: "Contact method",
+            callUs: "Phone call",
+            tender: "Payment method",
+            chooseTender: "Choose payment method",
+            cashTender: "Cash",
+            fpsTender: "FPS",
+
             optionalDetails: 'Email, delivery or notes (optional)', counterIntro: 'For market pickup, enter your name and phone number. For SF Express delivery or a meet-up at an MTR station, choose it under Arrangement below. SF Express delivery within Hong Kong is free when you order two or more pieces; the fee for a single piece, and the meeting place and time, are confirmed separately.',
             marketTitle: 'Christmas market order desk', marketIntro: 'Choose pieces one by one, then send one pickup or shipping request. Adjust quantities here.', marketEvent: '5 Dec · 12:00 to 20:00; 6 Dec · 13:00 to 20:00 · 康山浸信會, 104 Wharf Road, North Point', nextCustomer: 'Next customer',
             language: 'Language', market: 'Market order', basket: 'Basket', basketTitle: 'Bring a few lights together', basketIntro: 'Arrange several pieces in one request. No payment is taken. A person confirms each detail.', browse: 'Keep browsing', clear: 'Clear', product: 'Piece', quantity: 'Quantity', amount: 'Amount', remove: 'Remove', unit: 'items', subtotal: 'Reference total', serverTotal: 'Server confirmed total', emptyTitle: 'Your basket is empty', emptyText: 'Choose a piece from the market page, or use an order link from the gallery.', emptyAction: 'Open market page', contactTitle: 'Leave a contact', contactIntro: 'Used only for this request. Every lamp is made to order; choose SF Express delivery or a meet-up at an MTR station. SF Express delivery within Hong Kong is free when you order two or more pieces; the fee for a single piece, and the meeting place and time, are confirmed separately.', name: 'Contact name', namePlaceholder: 'For example, Mei Chan', email: 'Email', emailPlaceholder: 'you@example.com', phone: 'Phone', phonePlaceholder: '+852 6123 4567', pickup: 'Arrangement', confirmLater: 'Confirm together later', pickupOnly: 'Pickup at market', shipping: 'SF Express delivery (free for 2 or more pieces)', mtrMeet: 'Meet at an MTR station', notes: 'Notes', notesPlaceholder: 'Pickup date, gift recipient or anything we should know', submit: 'Send order request', sending: 'Sending', required: 'Please complete the required fields.', noProducts: 'Choose at least one piece first.', networkError: 'Could not send this request. Please try again.', reference: 'Reservation reference', receiptTitle: 'Order request received', receiptNote: 'A private gift style confirmation note.', receiptStatus: 'Human confirmation pending. No payment taken.', receiptMessage: 'We will confirm stock, pickup and shipping separately. This is not a payment or delivery commitment.', print: 'Print confirmation', saved: 'Added to basket', priceNote: 'Prices are confirmed by the server and are reference figures until then.', marketBack: 'Back to market', basketBack: 'View basket', selected: 'Selected', allProducts: 'Nine lights', offerNote: 'Market price for these two days only: orders placed on 5–6 December. Gift box, tag and blessing card included with every lamp.', noPayment: 'No payment',
         },
         ja: {
+            chooseDelivery: "受取方法を選択",
+            destination: "配送先住所または待ち合わせのMTR駅",
+            preferredDate: "希望日（任意）",
+            reach: "連絡方法",
+            callUs: "電話",
+            tender: "支払方法",
+            chooseTender: "支払方法を選択",
+            cashTender: "現金",
+            fpsTender: "FPS",
+
             optionalDetails: 'メール・配送・備考（任意）', counterIntro: '会場受け取りはお名前と電話番号でお申し込みいただけます。SF Express（順豐）配送またはMTR駅での受け渡しをご希望の場合は、下の「受け取り方法」でお選びください。香港内のSF Express配送は2点以上のご注文で送料無料です。1点のみの送料、受け渡し場所と時間は別途確認します。',
             marketTitle: 'クリスマスマーケット注文', marketIntro: '作品を一つずつ選び、受け取りまたは配送の依頼をまとめて送信します。', marketEvent: '12月5日 12:00から20:00; 12月6日 13:00から20:00 · 康山浸信會、香港北角 Wharf Road 104', nextCustomer: '次のお客様',
             language: '言語', market: 'マーケット注文', basket: 'バスケット', basketTitle: 'いくつかの光をまとめる', basketIntro: '複数の作品を一つの依頼にまとめます。支払いは発生せず、担当者が内容を確認します。', browse: '作品を選び続ける', clear: 'クリア', product: '作品', quantity: '数量', amount: '金額', remove: '削除', unit: '点', subtotal: '参考合計', serverTotal: 'サーバー確認合計', emptyTitle: 'バスケットは空です', emptyText: 'マーケットから作品を選ぶか、ギャラリーの注文リンクから追加してください。', emptyAction: 'マーケットを開く', contactTitle: '連絡先を残す', contactIntro: '今回の依頼にのみ使用します。すべて受注制作です。SF Express（順豐）配送またはMTR駅での受け渡しから選べます。香港内のSF Express配送は2点以上のご注文で送料無料です。1点のみの送料、受け渡し場所と時間は別途確認します。', name: 'お名前', namePlaceholder: '例：陳さん', email: 'メール', emailPlaceholder: 'you@example.com', phone: '電話番号', phonePlaceholder: '+852 6123 4567', pickup: '受け取り方法', confirmLater: '後でまとめて確認', pickupOnly: 'マーケットで受け取り', shipping: 'SF Express（順豐）配送（2点以上で送料無料）', mtrMeet: 'MTR駅で受け渡し', notes: '備考', notesPlaceholder: '受け取り日、贈る相手など', submit: '注文依頼を送信', sending: '送信中', required: '必須項目を入力してください。', noProducts: '作品を一つ以上選んでください。', networkError: '送信できませんでした。もう一度お試しください。', reference: '予約番号', receiptTitle: '注文依頼を受け付けました', receiptNote: '個人的な贈り物のような確認メモです。', receiptStatus: '担当者の確認待ち。支払いは未完了です。', receiptMessage: '在庫、受け取り、配送を別途確認します。支払いや配送の確約ではありません。', print: '確認書を印刷', saved: 'バスケットに追加しました', priceNote: '価格はサーバー確認前の参考表示です。', marketBack: 'マーケットへ戻る', basketBack: 'バスケットを見る', selected: '選択中', allProducts: '九つの光', offerNote: 'マーケット2日間限定価格：12月5日・6日のご予約に適用。ギフトボックス、タグ、祝福カード付き。', noPayment: '支払いなし',
         },
         ko: {
+            chooseDelivery: "수령 방법 선택",
+            destination: "배송 주소 또는 MTR 역",
+            preferredDate: "희망 날짜 (선택)",
+            reach: "연락 방법",
+            callUs: "전화",
+            tender: "결제 수단",
+            chooseTender: "결제 수단 선택",
+            cashTender: "현금",
+            fpsTender: "FPS",
+
             optionalDetails: '이메일·배송·메모 (선택)', counterIntro: '현장 수령은 이름과 전화번호만 입력해 주세요. SF Express(順豐) 배송이나 MTR역 전달을 원하시면 아래 「수령 방법」에서 선택해 주세요. 홍콩 내 SF Express 배송은 2점 이상 주문 시 무료입니다. 1점만 주문할 때의 배송비, 전달 장소와 시간은 별도로 확인합니다.',
             marketTitle: '크리스마스 마켓 주문', marketIntro: '작품을 하나씩 고른 뒤 수령 또는 배송 요청을 한 번에 보냅니다.', marketEvent: '12월 5일 12:00부터 20:00; 12월 6일 13:00부터 20:00 · 康山浸信會, 홍콩 노스포인트 Wharf Road 104', nextCustomer: '다음 고객',
             language: '언어', market: '마켓 주문', basket: '바구니', basketTitle: '여러 빛을 함께 담기', basketIntro: '여러 작품을 한 번에 요청합니다. 결제는 없으며 담당자가 내용을 확인합니다.', browse: '계속 고르기', clear: '비우기', product: '작품', quantity: '수량', amount: '금액', remove: '삭제', unit: '개', subtotal: '참고 합계', serverTotal: '서버 확인 합계', emptyTitle: '바구니가 비어 있습니다', emptyText: '마켓에서 작품을 고르거나 갤러리 주문 링크로 추가해 주세요.', emptyAction: '마켓 열기', contactTitle: '연락처 남기기', contactIntro: '이번 요청 처리에만 사용합니다. 모든 제품은 주문 제작입니다. SF Express(順豐) 배송 또는 MTR역 전달 중에서 선택할 수 있습니다. 홍콩 내 SF Express 배송은 2점 이상 주문 시 무료입니다. 1점만 주문할 때의 배송비, 전달 장소와 시간은 별도로 확인합니다.', name: '연락처 이름', namePlaceholder: '예: 첸 씨', email: '이메일', emailPlaceholder: 'you@example.com', phone: '전화번호', phonePlaceholder: '+852 6123 4567', pickup: '수령 방법', confirmLater: '나중에 함께 확인', pickupOnly: '마켓에서 수령', shipping: 'SF Express(順豐) 배송 (2점 이상 무료)', mtrMeet: 'MTR역에서 전달', notes: '메모', notesPlaceholder: '수령일, 선물 받을 분 또는 전달할 내용', submit: '주문 요청 보내기', sending: '전송 중', required: '필수 항목을 입력해 주세요.', noProducts: '작품을 하나 이상 선택해 주세요.', networkError: '전송하지 못했습니다. 다시 시도해 주세요.', reference: '예약 번호', receiptTitle: '주문 요청이 접수되었습니다', receiptNote: '개인적인 선물처럼 정리한 확인 메모입니다.', receiptStatus: '담당자 확인 대기 중. 결제하지 않았습니다.', receiptMessage: '재고, 수령 및 배송을 별도로 확인합니다. 결제 또는 배송 확약이 아닙니다.', print: '확인서 인쇄', saved: '바구니에 추가했습니다', priceNote: '가격은 서버 확인 전 참고 금액입니다.', marketBack: '마켓으로 돌아가기', basketBack: '바구니 보기', selected: '선택됨', allProducts: '아홉 가지 빛', offerNote: '마켓 이틀 한정 가격: 12월 5–6일 예약에 적용. 선물 상자, 태그, 축복 카드 포함.', noPayment: '결제 없음',

@@ -7,7 +7,7 @@
   <title>Basket · Vorollumina 流光</title>
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="assets/shop-order.css?v=823b270024">
-  <script defer src="assets/shop-cart.js?v=201b957164"></script>
+  <script defer src="assets/shop-cart.js?v=ac1c79af28"></script>
 </head>
 <body data-shop-page="basket" data-api-base="https://vorollumina-order-desk.workingaichau.chatgpt.site">
   <header class="shop-header">
@@ -58,31 +58,51 @@
       <aside class="checkout-panel" data-checkout-panel hidden>
         <h2 data-i18n="contactTitle">留下聯絡方法</h2>
         <p data-i18n="contactIntro">只用於處理這次要求。全部款式均為預訂，可選順豐寄送或港鐵站交收。香港本地順豐買滿兩件包郵；只買一件的運費，以及交收地點、時間，會另行確認。</p>
-        <form id="basket-checkout" data-shop-checkout novalidate>
+        <form id="basket-checkout" data-shop-checkout>
           <div class="field-grid">
             <div class="field">
               <label for="basket-contact-name" data-i18n="name">聯絡人姓名</label>
-              <input id="basket-contact-name" name="contactName" autocomplete="name" required data-i18n-placeholder="namePlaceholder" placeholder="例如：陳小姐">
+              <input id="basket-contact-name" name="contactName" maxlength="80" autocomplete="name" required data-i18n-placeholder="namePlaceholder" placeholder="例如：陳小姐">
             </div>
             <div class="field">
               <label for="basket-email" data-i18n="email">電郵</label>
-              <input id="basket-email" name="email" type="email" autocomplete="email" required data-i18n-placeholder="emailPlaceholder" placeholder="you@example.com">
+              <input id="basket-email" name="email" maxlength="160" type="email" autocomplete="email" required data-i18n-placeholder="emailPlaceholder" placeholder="you@example.com">
             </div>
             <div class="field">
               <label for="basket-phone" data-i18n="phone">電話</label>
-              <input id="basket-phone" name="phone" type="tel" autocomplete="tel" required data-i18n-placeholder="phonePlaceholder" placeholder="+852 6123 4567">
+              <input id="basket-phone" name="phone" maxlength="24" minlength="8" type="tel" autocomplete="tel" required data-i18n-placeholder="phonePlaceholder" placeholder="+852 6123 4567">
             </div>
             <div class="field">
               <label for="basket-pickup" data-i18n="pickup">安排偏好</label>
-              <select id="basket-pickup" name="pickupPreference">
-                <option value="confirm-later" data-i18n="confirmLater">稍後一起確認</option>
+              <select id="basket-pickup" name="pickupPreference" required>
+                <option value="" data-i18n="chooseDelivery">請選擇收貨方式</option>
                 <option value="shipping" data-arrange="順豐寄送" data-i18n="shipping">順豐寄送（買滿兩件包郵）</option>
                 <option value="confirm-later" data-arrange="港鐵站交收" data-i18n="mtrMeet">港鐵站交收</option>
               </select>
             </div>
             <div class="field full">
+              <label for="basket-destination" data-i18n="destination">順豐地址或交收港鐵站</label>
+              <input id="basket-destination" name="destination" maxlength="160" required>
+            </div>
+            <div class="field">
+              <label for="basket-when" data-i18n="preferredDate">希望收貨日期（選填）</label>
+              <input type="date" id="basket-when" name="preferredDate">
+            </div>
+            <div class="field">
+              <label for="basket-reach" data-i18n="reach">聯絡方式</label>
+              <select id="basket-reach" name="reach" required>
+                <option value="whatsapp">WhatsApp</option><option value="call" data-i18n="callUs">致電</option><option value="email" data-i18n="email">電郵</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="basket-tender" data-i18n="tender">付款方式</label>
+              <select id="basket-tender" name="payment" required>
+                <option value="" data-i18n="chooseTender">請選擇付款方式</option><option value="cash" data-i18n="cashTender">現金</option><option value="payme">PayMe</option><option value="fps" data-i18n="fpsTender">轉數快</option>
+              </select>
+            </div>
+            <div class="field full">
               <label for="basket-notes" data-i18n="notes">備註</label>
-              <textarea id="basket-notes" name="notes" data-i18n-placeholder="notesPlaceholder" placeholder="取貨日期、送給誰或其他需要我們知道的事"></textarea>
+              <textarea id="basket-notes" name="notes" maxlength="260" data-i18n-placeholder="notesPlaceholder" placeholder="取貨日期、送給誰或其他需要我們知道的事"></textarea>
             </div>
           </div>
           <div class="summary-strip">

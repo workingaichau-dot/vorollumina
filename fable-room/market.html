@@ -1,89 +1,12 @@
 <!doctype html>
-<html lang="zh-Hant" dir="ltr">
+<html lang="zh-Hant-HK">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0c1730">
-  <title>Market order · Vorollumina 流光</title>
-  <link rel="icon" href="assets/brand/symbol-night.svg">
-  <link rel="preload" as="font" type="font/woff2" href="assets/type/cormorant-garamond-latin-500-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/voro-shop.css?v=914e057c2b">
-  <link rel="stylesheet" href="assets/voro-order.css?v=9acd4d4865">
-  <script defer src="assets/shop-cart.js?v=721851b6ff"></script>
+  <meta name="robots" content="noindex">
+  <title>Vorollumina 流光</title>
+  <link rel="canonical" href="https://workingaichau-dot.github.io/vorollumina/">
+  <script>location.replace('../' + location.search + '#order');</script>
+  <noscript><meta http-equiv="refresh" content="0; url=../#order"></noscript>
 </head>
-<body class="shop order-page market" data-shop-page="market" data-api-base="https://vorollumina-order-desk.workingaichau.chatgpt.site">
-  <header class="top">
-    <a class="mark" href="index.html" data-lang-link><img class="n" src="assets/brand/logo-h-night.svg" alt="Vorollumina 流光"></a>
-    <nav class="menu" aria-label="Shop">
-      <a class="home-link" href="index.html" data-lang-link data-i18n="collection">系列</a>
-      <a href="market.html" data-lang-link data-i18n="marketNav" aria-current="page">市集</a>
-      <a href="basket.html" data-lang-link><span data-i18n="basket">購物車</span></a>
-      <span class="lang">
-        <label class="sr-only" for="shop-language">Language</label>
-        <select id="shop-language" data-language>
-          <option value="zh">繁中</option>
-          <option value="en">EN</option>
-          <option value="bi">中英</option>
-          <option value="ja">日本語</option>
-          <option value="ko">한국어</option>
-        </select>
-      </span>
-    </nav>
-  </header>
-
-  <main class="desk">
-    <header class="desk-head">
-      <h1 data-i18n="marketTitle">「尋香・拾味」聖誕市集</h1>
-      <p data-i18n="marketEvent">5/12 12:00 至 20:00 · 6/12 13:00 至 20:00 · 康山浸信會，香港北角和富道 104 號</p>
-    </header>
-
-    <section class="shelf" aria-labelledby="market-heading">
-      <h2 id="market-heading" class="sr-only" data-i18n="allProducts">五款流光</h2>
-      <div class="market-list" data-market-list></div>
-    </section>
-
-    <form class="till" id="market-checkout" data-shop-checkout autocomplete="off" novalidate>
-      <div class="till-row">
-        <div class="field">
-          <label for="market-contact-name" data-i18n="name">聯絡人姓名</label>
-          <input id="market-contact-name" name="contactName" autocomplete="off" required data-i18n-placeholder="namePlaceholder" placeholder="例如：陳小姐">
-        </div>
-        <div class="field">
-          <label for="market-phone" data-i18n="phone">電話</label>
-          <input id="market-phone" name="phone" type="tel" inputmode="tel" autocomplete="off" required data-i18n-placeholder="phonePlaceholder" placeholder="+852 6123 4567">
-        </div>
-        <div class="sum">
-          <p class="sum-count"><span data-market-items>0</span> <span data-i18n="unit">件</span><button type="button" class="text-button" data-cart-clear data-i18n="clear">清空</button></p>
-          <strong class="sum-total" data-market-total>HK$0</strong>
-        </div>
-        <button class="btn gold" type="submit" data-i18n="submit">送出訂購要求</button>
-      </div>
-      <details class="counter-options">
-        <summary data-i18n="optionalDetails">電郵、送貨或備註（選填）</summary>
-        <div class="field-grid">
-          <div class="field">
-            <label for="market-email" data-i18n="email">電郵</label>
-            <input id="market-email" name="email" type="email" autocomplete="off" data-i18n-placeholder="emailPlaceholder" placeholder="you@example.com">
-          </div>
-          <div class="field">
-            <label for="market-pickup" data-i18n="pickup">安排偏好</label>
-            <select id="market-pickup" name="pickupPreference">
-              <option value="pickup" data-i18n="pickupOnly" selected>市集自取</option>
-              <option value="confirm-later" data-i18n="confirmLater">稍後一起確認</option>
-              <option value="shipping" data-i18n="shipping">運送</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label for="market-notes" data-i18n="notes">備註</label>
-            <textarea id="market-notes" name="notes" autocomplete="off" data-i18n-placeholder="notesPlaceholder" placeholder="取貨日期、送給誰或其他需要我們知道的事"></textarea>
-          </div>
-        </div>
-      </details>
-      <p class="price-note"><span data-i18n="counterIntro">市集自取只需填姓名同電話。</span> <span data-i18n="priceNote">價格以伺服器回覆為準，現時只作參考。</span></p>
-      <div class="shop-feedback" data-feedback role="status" aria-live="polite" hidden></div>
-    </form>
-
-    <section class="receipt" data-receipt aria-live="polite" hidden></section>
-  </main>
-</body>
+<body><p><a href="../#order">Vorollumina 流光</a></p></body>
 </html>
