@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#18233a">
   <title>Basket · Vorollumina 流光</title>
+  <meta name="robots" content="noindex">
   <link rel="stylesheet" href="assets/shop-order.css?v=823b270024">
-  <script defer src="assets/shop-cart.js?v=820f08315a"></script>
+  <script defer src="assets/shop-cart.js?v=310d5f2b0a"></script>
 </head>
 <body data-shop-page="basket" data-api-base="https://vorollumina-order-desk.workingaichau.chatgpt.site">
   <header class="shop-header">
@@ -56,7 +57,7 @@
 
       <aside class="checkout-panel" data-checkout-panel hidden>
         <h2 data-i18n="contactTitle">留下聯絡方法</h2>
-        <p data-i18n="contactIntro">只用於處理這次要求。可選市集自取、順豐寄送或港鐵站交收；存貨、運費及交收地點、時間會另行確認。</p>
+        <p data-i18n="contactIntro">只用於處理這次要求。可選市集自取、順豐寄送或港鐵站交收。香港本地順豐買滿兩件包郵；只買一件的運費，以及交收地點、時間，會另行確認。</p>
         <form id="basket-checkout" data-shop-checkout novalidate>
           <div class="field-grid">
             <div class="field">
@@ -76,7 +77,7 @@
               <select id="basket-pickup" name="pickupPreference">
                 <option value="confirm-later" data-i18n="confirmLater">稍後一起確認</option>
                 <option value="pickup" data-i18n="pickupOnly">市集自取</option>
-                <option value="shipping" data-arrange="順豐寄送" data-i18n="shipping">順豐寄送</option>
+                <option value="shipping" data-arrange="順豐寄送" data-i18n="shipping">順豐寄送（買滿兩件包郵）</option>
                 <option value="confirm-later" data-arrange="港鐵站交收" data-i18n="mtrMeet">港鐵站交收</option>
               </select>
             </div>

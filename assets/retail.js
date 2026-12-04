@@ -90,7 +90,21 @@
       copy.append(localized(node('h1'),p.name),localized(node('p'),p.poem),price,link('product.html',words('learn'),'shop-link',p.sku));slide.append(art,copy);rail.append(slide)}
     lineup(rail);return;
   }
-  document.title=name(chosen)+' · Vorollumina';const lead=node('section','product-lead'),fig=node('figure','object-stage'),copy=node('div','product-copy');
+  document.title=name(chosen)+' · Vorollumina';
+  {
+    // Search and link previews: describe the chosen piece, not the generic page.
+    const site='https://workingaichau-dot.github.io/vorollumina/',seo=lang==='bi'?'zh':lang;
+    const explicit=query.get('lang'),pageUrl=site+'product.html?sku='+chosen.sku+(explicit&&explicit!=='en'&&Object.hasOwn(langs,explicit)?'&lang='+explicit:'');
+    const pick=v=>v[seo]||v.en,fullName=pick(chosen.name)+'・'+pick(chosen.kind),about=pick(chosen.poem)+' '+pick(chosen.detail);
+    const head=(sel,attr,value)=>{const el=document.head.querySelector(sel);if(el)el.setAttribute(attr,value)};
+    head('meta[name="description"]','content',about);head('link[rel="canonical"]','href',pageUrl);
+    head('meta[property="og:title"]','content',fullName+' · Vorollumina 流光');head('meta[property="og:description"]','content',about);head('meta[property="og:url"]','content',pageUrl);
+    for(const [code,key] of [['en','en'],['zh-Hant','zh'],['ja','ja'],['ko','ko'],['x-default','en']]){const alt=document.createElement('link');alt.rel='alternate';alt.hreflang=code;alt.href=site+'product.html?sku='+chosen.sku+(key==='en'?'':'&lang='+key);document.head.append(alt)}
+    const data=document.createElement('script');data.type='application/ld+json';
+    data.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:fullName,sku:chosen.sku,description:about,image:site+'assets/cutouts/'+chosen.sku+'.webp',url:pageUrl,brand:{'@type':'Brand',name:'Vorollumina 流光'},offers:{'@type':'Offer',price:chosen.price,priceCurrency:'HKD',url:pageUrl}});
+    document.head.append(data);
+  }
+  const lead=node('section','product-lead'),fig=node('figure','object-stage'),copy=node('div','product-copy');
   const still=image('assets/cutouts/'+chosen.sku+'.webp',name(chosen));fig.append(still);
   const price=node('span','price');price.textContent='HK$'+chosen.price;
   const actions=node('div','shop-actions'),add=localized(node('button','button'),words('add')),orbit=localized(node('button','shop-link rotate'),words('turn'));
