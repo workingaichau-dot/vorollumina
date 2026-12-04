@@ -286,7 +286,7 @@
     note.push(NOTE.reach + NOTE[reach]);
     if (eng) note.push(NOTE.eng + eng);
     if (free) note.push(free);
-    var payload = { lang: lang, kind: 'individual', contactName: name, email: email, phone: phone, pickupPreference: HOWS[how], notes: note.join('\n').slice(0, 600),
+    var payload = { lang: lang, kind: 'individual', contactName: name, email: email, phone: phone, pickupPreference: HOWS[how], deliveryDestination: place, notes: note.join('\n').slice(0, 600),
       products: l.map(function (x) { return { sku: x.sku, quantity: x.quantity }; }), channel: 'market' };
     var print = JSON.stringify(payload);
     if (print !== pendingPrint || !pendingKey) { pendingPrint = print; pendingKey = uuid(); }    // a retry of the same order reuses its key

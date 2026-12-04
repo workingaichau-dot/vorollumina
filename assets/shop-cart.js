@@ -369,6 +369,7 @@
             email,
             phone,
             pickupPreference,
+            ...(form.id === 'basket-checkout' ? { deliveryDestination: String(data.get('destination') || '').trim() } : {}),
             notes,
             products: lines.map((line) => ({ sku: line.sku, quantity: line.quantity })),
             ...(marketOrder ? { channel: 'market' } : {}),
