@@ -2,7 +2,7 @@
 <html lang="zh-Hant-HK">
 <head>
   <meta charset="utf-8">
-  <script>(function(){var h=location.hash,q=new URLSearchParams(location.search),m=h.match(/^#\/lamp\/([a-z]\d)/i);if(!m&&['#details','#packaging','#visit'].indexOf(h)<0)return;var l=q.get('lang'),s=l?'lang='+encodeURIComponent(l):'';if(h==='#visit'){location.replace('market.html'+(s?'?'+s:''));return}var k=(m?m[1]:q.get('sku')||'A1').toUpperCase();if(['A1','A2','C1','C2','S1'].indexOf(k)<0)return;location.replace('product.html?sku='+k+(s?'&'+s:'')+(h==='#packaging'?'#packaging':''))})();</script>
+  <script>(function(){var h=location.hash,q=new URLSearchParams(location.search),m=h.match(/^#\/lamp\/([a-z]\d)/i);if(!m&&['#details','#packaging','#visit'].indexOf(h)<0)return;var l=q.get('lang'),s=l?'lang='+encodeURIComponent(l):'';if(h==='#visit'){location.replace(location.pathname+location.search+'#order');return}var k=(m?m[1]:q.get('sku')||'A1').toUpperCase();if(['A1','A2','C1','C2','S1'].indexOf(k)<0)return;location.replace('product.html?sku='+k+(s?'&'+s:'')+(h==='#packaging'?'#packaging':''))})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a111f">
   <title>Vorollumina 流光 · 香港 3D 打印信仰燈藝</title>
@@ -27,7 +27,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/type/cormorant-garamond-latin-500-normal.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/cutouts/A1.webp">
   <link rel="stylesheet" href="assets/home.css?v=dbca12cb5f">
-  <script defer src="assets/home.js?v=8dbbbf8642"></script>
+  <script defer src="assets/home.js?v=c17c64a6ec"></script>
 </head>
 <body data-api-base="https://vorollumina-order-desk.workingaichau.chatgpt.site">
   <a class="skip" href="#order" data-i18n="skip">跳到訂購</a>
@@ -106,7 +106,7 @@
         </dl>
         <div class="offer" data-offer hidden>
           <p class="offer-name" data-i18n="offerName">康山浸信會預訂優惠價</p>
-          <p class="offer-more" data-i18n="offerMore">每盞減 $20，同行（雙天使）減 $40。現場現貨有限，沒有現貨的款式可以預訂，同享優惠價。</p>
+          <p class="offer-more" data-i18n="offerMore">每盞減 $20，同行（雙天使）減 $40。全部款式均為預訂，製作完成後以順豐寄送或港鐵站交收。</p>
           <p class="offer-when" data-i18n="offerWhen">12 月 5 日至 6 日預訂適用</p>
         </div>
         <p class="actions"><a class="pill" href="#order" data-i18n="orderNow">立即訂購</a></p>
@@ -118,7 +118,7 @@
     <section class="order" id="order">
       <header class="head">
         <h2 data-i18n="orderTitle">訂購</h2>
-        <p data-i18n="orderIntro">選好款式，留下姓名和電話，即可取得預留編號。付款在攤位辦理，可選現金、PayMe 或轉數快，網上不收款。</p>
+        <p data-i18n="orderIntro">選好款式，留下姓名、電話和收貨方式，即可取得預留編號。全部款式均為預訂，製作完成後以順豐寄送或港鐵站交收。付款可選現金、PayMe 或轉數快，網上不收款。</p>
       </header>
 
       <form class="till" id="order-form" autocomplete="off" novalidate>
@@ -126,18 +126,26 @@
 
         <div class="till-side">
           <fieldset class="seg">
-            <legend data-i18n="how">取貨方式</legend>
-            <label><input type="radio" name="fulfil" value="stock" checked><span data-i18n="stock">現貨即取</span></label>
-            <label><input type="radio" name="fulfil" value="pre"><span data-i18n="pre">預訂</span></label>
-            <p class="hint" data-pre-note hidden data-i18n="preNote">預訂的交期由我們確認後通知。</p>
+            <legend data-i18n="how">收貨方式</legend>
+            <label><input type="radio" name="fulfil" value="sf"><span data-i18n="sf">順豐寄送</span></label>
+            <label><input type="radio" name="fulfil" value="mtr"><span data-i18n="mtr">港鐵站交收</span></label>
+            <p class="hint" data-how-note>全部款式均為預訂，不設市集即場取貨。</p>
           </fieldset>
+          <div class="field">
+            <label for="f-place" data-place-label>送貨地址</label>
+            <input id="f-place" name="place" maxlength="160" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="f-when" data-i18n="when">希望收貨日期</label>
+            <input id="f-when" name="when" maxlength="40" placeholder="例如：12 月 12 日後" data-i18n-placeholder="whenPh">
+          </div>
 
           <fieldset class="seg three">
             <legend data-i18n="pay">付款方式</legend>
             <label><input type="radio" name="pay" value="cash"><span data-i18n="payCash">現金</span></label>
             <label><input type="radio" name="pay" value="payme"><span>PayMe</span></label>
             <label><input type="radio" name="pay" value="fps"><span data-i18n="payFps">轉數快</span></label>
-            <p class="hint" data-i18n="payNote">在攤位付款，由我們核實後記錄；這一頁不會收款。</p>
+            <p class="hint" data-i18n="payNote">付款由我們核實後記錄；這一頁不會收款。</p>
           </fieldset>
 
           <div class="field">
@@ -148,13 +156,19 @@
             <label for="f-phone" data-i18n="phone">電話</label>
             <input id="f-phone" name="phone" type="tel" inputmode="tel" required maxlength="24" placeholder="+852 6123 4567">
           </div>
+          <fieldset class="seg three">
+            <legend data-i18n="reach">聯絡方式</legend>
+            <label><input type="radio" name="reach" value="whatsapp" checked><span>WhatsApp</span></label>
+            <label><input type="radio" name="reach" value="call"><span data-i18n="reachCall">致電</span></label>
+            <label><input type="radio" name="reach" value="email"><span data-i18n="reachEmail">電郵</span></label>
+          </fieldset>
 
           <details class="more">
             <summary data-i18n="optional">刻字、電郵或備註（選填）</summary>
             <div class="field">
               <label for="f-eng" data-i18n="eng">刻字</label>
               <input id="f-eng" name="engraving" maxlength="40" placeholder="想刻的字，例如名字或日期" data-i18n-placeholder="engPh">
-              <p class="hint" data-i18n="engNote">可刻的位置和字數，我們確認後回覆；刻字款需要預訂。</p>
+              <p class="hint" data-i18n="engNote">可刻的位置和字數，我們確認後回覆。</p>
             </div>
             <div class="field">
               <label for="f-email" data-i18n="email">電郵</label>
@@ -162,7 +176,7 @@
             </div>
             <div class="field">
               <label for="f-notes" data-i18n="notes">備註</label>
-              <textarea id="f-notes" name="notesFree" maxlength="300" rows="2" placeholder="取貨日期、送給誰或其他需要我們知道的事" data-i18n-placeholder="notesPh"></textarea>
+              <textarea id="f-notes" name="notesFree" maxlength="300" rows="2" placeholder="送給誰或其他需要我們知道的事" data-i18n-placeholder="notesPh"></textarea>
             </div>
           </details>
 
@@ -172,7 +186,7 @@
           </div>
           <button class="pill wide" type="submit" data-i18n="submit">送出訂購要求</button>
           <p class="feedback" data-feedback role="status" aria-live="polite" hidden></p>
-          <p class="hint" data-i18n="orderFine">送出後未付款，也不是交貨承諾；存貨和取貨安排由我們確認。價格以伺服器回覆為準。</p>
+          <p class="hint" data-i18n="orderFine">送出後未付款，也不是交貨承諾；付款和送貨或交收安排由我們確認。價格以伺服器回覆為準。</p>
         </div>
       </form>
 
@@ -190,7 +204,6 @@
       <a href="https://www.youtube.com/@vorollumina" rel="noopener">YouTube</a>
     </nav>
     <nav class="social pages" aria-label="Pages">
-      <a href="market.html" data-page="market.html" data-i18n="siteMarket">市集快訂</a>
       <a href="order.html?mode=group" data-page="order.html?mode=group" data-i18n="siteGroup">團體訂購</a>
       <a href="campaign.html" data-page="campaign.html" data-i18n="siteCampaign">宣傳作品</a>
     </nav>

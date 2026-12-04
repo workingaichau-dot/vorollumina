@@ -1,115 +1,12 @@
 <!doctype html>
-<html lang="zh-Hant" dir="ltr">
+<html lang="zh-Hant-HK">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#18233a">
-  <title>Market order · Vorollumina 流光</title>
-  <meta name="description" content="Vorollumina 流光市集快訂：九款 3D 打印福音小燈，12 月 5 至 6 日康山浸信會聖誕市集優惠價；可市集自取、順豐寄送或港鐵站交收。">
-  <link rel="canonical" href="https://workingaichau-dot.github.io/vorollumina/market.html">
-  <link rel="icon" href="assets/brand/symbol-night.svg">
-  <meta property="og:type" content="website"><meta property="og:site_name" content="Vorollumina 流光"><meta property="og:locale" content="zh_HK">
-  <meta property="og:title" content="市集快訂 · Vorollumina 流光"><meta property="og:description" content="Vorollumina 流光市集快訂：九款 3D 打印福音小燈，12 月 5 至 6 日康山浸信會聖誕市集優惠價；可市集自取、順豐寄送或港鐵站交收。">
-  <meta property="og:url" content="https://workingaichau-dot.github.io/vorollumina/market.html"><meta property="og:image" content="https://workingaichau-dot.github.io/vorollumina/assets/share/vorollumina-nine-lamps.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="九款 Vorollumina 流光福音小燈，擺在木座上亮着暖光"><meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/shop-order.css?v=823b270024">
-  <script defer src="assets/shop-cart.js?v=310d5f2b0a"></script>
+  <meta name="robots" content="noindex">
+  <title>Vorollumina 流光</title>
+  <link rel="canonical" href="https://workingaichau-dot.github.io/vorollumina/">
+  <script>location.replace('./' + location.search + '#order');</script>
+  <noscript><meta http-equiv="refresh" content="0; url=./#order"></noscript>
 </head>
-<body data-shop-page="market" data-api-base="https://vorollumina-order-desk.workingaichau.chatgpt.site">
-  <header class="shop-header">
-    <a class="brand" href="index.html" data-lang-link>
-      <img class="brand-logo" src="assets/brand/logo-h-ivory.svg" alt="Vorollumina 流光">
-    </a>
-    <nav class="shop-nav" aria-label="Order navigation">
-      <a href="market.html" data-lang-link data-i18n="market">市集快訂</a>
-      <label class="sr-only" for="shop-language">Language</label>
-      <select id="shop-language" data-language>
-        <option value="zh">繁中</option>
-        <option value="en">EN</option>
-        <option value="bi">中英 · EN</option>
-        <option value="ja">日本語</option>
-        <option value="ko">한국어</option>
-      </select>
-      <a class="basket-link" href="basket.html" data-lang-link>
-        <span data-i18n="basket">購物籃</span>
-      </a>
-    </nav>
-  </header>
-
-  <main class="shop-main">
-    <header class="page-intro">
-      <p class="eyebrow">VOROLLUMINA / MARKET DESK</p>
-      <h1 data-i18n="marketTitle">「尋香・拾味」聖誕市集</h1>
-      <p data-i18n="marketIntro">逐款揀選，再一次送出取貨或運送要求。數量可在此頁快速調整。</p>
-      <p class="market-event" data-i18n="marketEvent">5/12 12:00 至 20:00 · 6/12 13:00 至 20:00 · 康山浸信會，香港北角和富道 104 號</p>
-      <p class="market-offer" data-offer-note data-i18n="offerNote">市集兩日限定優惠價：12 月 5 至 6 日預訂適用，每盞已包禮盒、掛牌及祝福卡。</p>
-    </header>
-
-    <div class="market-layout">
-      <section aria-labelledby="market-heading">
-        <div class="section-head">
-          <h2 id="market-heading" data-i18n="market">市集快訂</h2>
-          <div class="section-tools">
-            <p><span data-market-items>0</span> <span data-i18n="unit">件</span></p>
-            <button type="button" class="text-button" data-cart-clear data-i18n="clear">清空</button>
-          </div>
-        </div>
-        <div class="market-tools">
-          <span data-i18n="allProducts">九款流光</span>
-          <strong><span data-market-total>HK$0</span></strong>
-        </div>
-        <div class="market-list" data-market-list></div>
-        <p class="market-note" data-i18n="priceNote">價格以伺服器回覆為準，現時只作參考。</p>
-      </section>
-
-      <aside class="checkout-panel">
-        <h2 data-i18n="contactTitle">留下聯絡方法</h2>
-        <p data-i18n="counterIntro">市集自取只需填姓名同電話。如需順豐寄送或港鐵站交收，請在下方「安排偏好」選擇。香港本地順豐買滿兩件包郵；只買一件的運費，以及交收地點、時間，會另行確認。</p>
-        <form id="market-checkout" data-shop-checkout autocomplete="off" novalidate>
-          <div class="field-grid">
-            <div class="field">
-              <label for="market-contact-name" data-i18n="name">聯絡人姓名</label>
-              <input id="market-contact-name" name="contactName" autocomplete="off" required data-i18n-placeholder="namePlaceholder" placeholder="例如：陳小姐">
-            </div>
-            <div class="field">
-              <label for="market-phone" data-i18n="phone">電話</label>
-              <input id="market-phone" name="phone" type="tel" autocomplete="off" required data-i18n-placeholder="phonePlaceholder" placeholder="+852 6123 4567">
-            </div>
-          </div>
-          <details class="counter-options">
-            <summary data-i18n="optionalDetails">電郵、送貨或備註（選填）</summary>
-            <div class="field-grid">
-            <div class="field">
-              <label for="market-email" data-i18n="email">電郵</label>
-              <input id="market-email" name="email" type="email" autocomplete="off" data-i18n-placeholder="emailPlaceholder" placeholder="you@example.com">
-            </div>
-            <div class="field">
-              <label for="market-pickup" data-i18n="pickup">安排偏好</label>
-              <select id="market-pickup" name="pickupPreference">
-                <option value="pickup" data-i18n="pickupOnly" selected>市集自取</option>
-                <option value="confirm-later" data-i18n="confirmLater">稍後一起確認</option>
-                <option value="shipping" data-arrange="順豐寄送" data-i18n="shipping">順豐寄送（買滿兩件包郵）</option>
-                <option value="confirm-later" data-arrange="港鐵站交收" data-i18n="mtrMeet">港鐵站交收</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label for="market-notes" data-i18n="notes">備註</label>
-              <textarea id="market-notes" name="notes" autocomplete="off" data-i18n-placeholder="notesPlaceholder" placeholder="取貨日期、送給誰或其他需要我們知道的事"></textarea>
-            </div>
-            </div>
-          </details>
-          <div class="summary-strip">
-            <span><span data-market-items>0</span> <span data-i18n="unit">件</span></span>
-            <strong data-market-total>HK$0</strong>
-          </div>
-          <p class="price-note" data-i18n="priceNote">價格以伺服器回覆為準，現時只作參考。</p>
-          <button class="primary-button" type="submit" data-i18n="submit">送出訂購要求</button>
-          <div class="shop-feedback" data-feedback role="status" aria-live="polite" hidden></div>
-        </form>
-      </aside>
-    </div>
-
-    <section class="receipt" data-receipt aria-live="polite" hidden></section>
-  </main>
-</body>
+<body><p><a href="./">Vorollumina 流光</a></p></body>
 </html>

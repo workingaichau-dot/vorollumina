@@ -46,14 +46,14 @@
       bandLine: '一盞是陪伴，幾盞是一面有光的牆。',
       giftTitle: '<span class="nb">一盞燈，</span><span class="nb">送給一個人</span>', giftText: '我們希望一盞燈不只是照明，也可以是一份心意。配上祝福卡，寫上名字，可以送給一個人；也可以為所愛的人，留一盞燈。', giftBox: '禮盒', giftTag: '掛牌', giftCard: '祝福卡', giftAlt: '粉紅色六角禮盒，盒內是亮着的報喜天使燈，提手繫着夜藍掛牌',
       marketTitle: '<span class="nb">「尋香・拾味」</span><span class="nb">聖誕市集</span>', marketWhenLabel: '日期', marketWhen: '12 月 5 日（星期六）12:00–20:00<br>12 月 6 日（星期日）13:00–20:00', marketWhereLabel: '地點', marketWhere: '康山浸信會<br>北角和富道 104 號僑裕大廈 1 樓', marketWayLabel: '前往', marketWay: '港鐵北角站 A1 出口，步行約 5 分鐘', mapAlt: '由北角站 A1 出口步行到康山浸信會的地圖',
-      offerName: '康山浸信會預訂優惠價', offerMore: '每盞減 $20，同行（雙天使）減 $40。現場現貨有限，沒有現貨的款式可以預訂，同享優惠價。', offerWhen: '12 月 5 日至 6 日預訂適用',
-      orderTitle: '訂購', orderIntro: '選好款式，留下姓名和電話，即可取得預留編號。付款在攤位辦理，可選現金、PayMe 或轉數快，網上不收款。',
-      how: '取貨方式', stock: '現貨即取', pre: '預訂', preNote: '預訂的交期由我們確認後通知。', pay: '付款方式', payCash: '現金', payFps: '轉數快', payNote: '在攤位付款，由我們核實後記錄；這一頁不會收款。', needPay: '請選擇付款方式。', name: '聯絡人姓名', namePh: '例如：陳小姐', phone: '電話',
-      optional: '刻字、電郵或備註（選填）', eng: '刻字', engPh: '想刻的字，例如名字或日期', engNote: '可刻的位置和字數，我們確認後回覆；刻字款需要預訂。', email: '電郵', notes: '備註', notesPh: '取貨日期、送給誰或其他需要我們知道的事',
-      unit: '件', clear: '清空', submit: '送出訂購要求', sending: '傳送中', orderFine: '送出後未付款，也不是交貨承諾；存貨和取貨安排由我們確認。價格以伺服器回覆為準。',
+      offerName: '康山浸信會預訂優惠價', offerMore: '每盞減 $20，同行（雙天使）減 $40。全部款式均為預訂，製作完成後以順豐寄送或港鐵站交收。', offerWhen: '12 月 5 日至 6 日預訂適用',
+      orderTitle: '訂購', orderIntro: '選好款式，留下姓名、電話和收貨方式，即可取得預留編號。全部款式均為預訂，製作完成後以順豐寄送或港鐵站交收。付款可選現金、PayMe 或轉數快，網上不收款。',
+      how: '收貨方式', sf: '順豐寄送', mtr: '港鐵站交收', howNote: '全部款式均為預訂，不設市集即場取貨。', sfNote: '香港本地順豐買滿兩件包郵；只買一件的運費另行確認。', mtrNote: '交收的港鐵站和時間由我們確認後通知。', address: '送貨地址', addressPh: '順豐站、智能櫃或住址', station: '交收港鐵站', stationPh: '例如：北角站', when: '希望收貨日期', whenPh: '例如：12 月 12 日後', reach: '聯絡方式', reachCall: '致電', reachEmail: '電郵', needHow: '請選擇收貨方式。', needAddress: '請填寫送貨地址。', needStation: '請填寫想交收的港鐵站。', needEmail: '選了用電郵聯絡，請填寫電郵。', pay: '付款方式', payCash: '現金', payFps: '轉數快', payNote: '付款由我們核實後記錄；這一頁不會收款。', needPay: '請選擇付款方式。', name: '聯絡人姓名', namePh: '例如：陳小姐', phone: '電話',
+      optional: '刻字、電郵或備註（選填）', eng: '刻字', engPh: '想刻的字，例如名字或日期', engNote: '可刻的位置和字數，我們確認後回覆。', email: '電郵', notes: '備註', notesPh: '送給誰或其他需要我們知道的事',
+      unit: '件', clear: '清空', submit: '送出訂購要求', sending: '傳送中', orderFine: '送出後未付款，也不是交貨承諾；付款和送貨或交收安排由我們確認。價格以伺服器回覆為準。',
       rowsNote: '常青、主愛、印記、光階即將推出，請向攤位查詢。', less: '減一件', more: '加一件',
       needProducts: '請先選擇至少一款。', needName: '請填寫聯絡人姓名。', needPhone: '請填寫有效電話號碼（最少 8 位數字）。', badEmail: '電郵格式不正確；可以留空。', networkError: '暫時未能傳送，請稍後再試，或直接向攤位職員落單。',
-      receiptTitle: '訂購要求已收到', reference: '預留編號', receiptStatus: '待人手確認 · 未收款', product: '款式', quantity: '數量', amount: '金額', serverTotal: '原價合計', payable: '預訂優惠價應收', total: '應收', receiptMsg: '請向我們出示這個編號，並在攤位付款。存貨和取貨安排由我們確認；這一頁不是付款或交貨憑證。', next: '下一位客人',
+      receiptTitle: '訂購要求已收到', reference: '預留編號', receiptStatus: '待人手確認 · 未收款', product: '款式', quantity: '數量', amount: '金額', serverTotal: '原價合計', payable: '預訂優惠價應收', total: '應收', receiptMsg: '請記下這個編號。付款和送貨或交收安排由我們確認；這一頁不是付款或交貨憑證。', next: '下一位客人',
       siteMarket: '市集快訂', siteGroup: '團體訂購', siteCampaign: '宣傳作品', barGo: '前往訂購', footLine: '信仰燈藝 · Lamps of Faith', imageNote: '本頁產品圖片為造型及燈效示意圖，並非實物照片；實物以攤位陳列為準。', langSwitch: 'EN', langLabel: 'Switch to English'
     },
     en: {
@@ -67,19 +67,21 @@
       bandLine: 'One is company. A few make a wall of light.',
       giftTitle: 'A lamp for one person', giftText: 'A lamp can be more than lighting; it can carry a wish. With the blessing card and a name written on it, give it to someone, or keep one lit for someone you love.', giftBox: 'Gift box', giftTag: 'Tag', giftCard: 'Blessing card', giftAlt: 'A pink hexagonal gift box holding the lit Herald lamp, with a night-blue tag on its handle',
       marketTitle: 'Christmas market', marketWhenLabel: 'When', marketWhen: 'Saturday 5 December, 12:00–20:00<br>Sunday 6 December, 13:00–20:00', marketWhereLabel: 'Where', marketWhere: '康山浸信會<br>1/F, Gain Yu Building, 104 Wharf Road, North Point', marketWayLabel: 'Getting there', marketWay: 'MTR North Point, Exit A1, about 5 minutes on foot', mapAlt: 'Walking map from North Point station Exit A1 to the venue',
-      offerName: 'Market pre-order price', offerMore: 'HK$20 off each lamp, HK$40 off Companions. Stock at the stall is limited; lamps not in stock can be pre-ordered at the same price.', offerWhen: 'For pre-orders on 5 and 6 December',
-      orderTitle: 'Order', orderIntro: 'Choose your lamps and leave a name and phone number to receive a reservation reference. Payment is made at the stall, by cash, PayMe or FPS; nothing is charged online.',
-      how: 'Collection', stock: 'Take it today', pre: 'Pre-order', preNote: 'We confirm the lead time for pre-orders and let you know.', pay: 'Payment', payCash: 'Cash', payFps: 'FPS', payNote: 'You pay at the stall and we record it once checked; this page takes no payment.', needPay: 'Please choose how you will pay.', name: 'Contact name', namePh: 'For example, Mei Chan', phone: 'Phone',
-      optional: 'Engraving, email or notes (optional)', eng: 'Engraving', engPh: 'Words to engrave, such as a name or date', engNote: 'We reply with where and how much can be engraved. Engraved lamps are made to order.', email: 'Email', notes: 'Notes', notesPh: 'Pickup date, who it is for, or anything we should know',
-      unit: 'items', clear: 'Clear', submit: 'Send order request', sending: 'Sending', orderFine: 'Sending a request is not a payment or a delivery commitment; we confirm stock and collection. Prices are confirmed by the server.',
+      offerName: 'Market pre-order price', offerMore: 'HK$20 off each lamp, HK$40 off Companions. Every lamp is made to order and reaches you by SF Express or an MTR meet-up.', offerWhen: 'For pre-orders on 5 and 6 December',
+      orderTitle: 'Order', orderIntro: 'Choose your lamps and leave a name, a phone number and how to receive them, and you get a reservation reference. Every lamp is made to order and reaches you by SF Express or an MTR meet-up. Pay by cash, PayMe or FPS; nothing is charged online.',
+      how: 'Delivery', sf: 'SF Express', mtr: 'MTR meet-up', howNote: 'Every lamp is made to order; nothing is handed over at the market.', sfNote: 'Free SF Express delivery in Hong Kong for two or more lamps; we confirm the fee for a single lamp.', mtrNote: 'We confirm the MTR station and time with you.', address: 'Delivery address', addressPh: 'SF point, locker or home address', station: 'MTR station', stationPh: 'e.g. North Point', when: 'Preferred date', whenPh: 'e.g. after 12 December', reach: 'Reach me by', reachCall: 'Phone call', reachEmail: 'Email', needHow: 'Please choose how to receive your order.', needAddress: 'Please enter the delivery address.', needStation: 'Please enter the MTR station for the meet-up.', needEmail: 'You chose email; please enter your email address.', pay: 'Payment', payCash: 'Cash', payFps: 'FPS', payNote: 'We record payment once we have checked it; this page takes no payment.', needPay: 'Please choose how you will pay.', name: 'Contact name', namePh: 'For example, Mei Chan', phone: 'Phone',
+      optional: 'Engraving, email or notes (optional)', eng: 'Engraving', engPh: 'Words to engrave, such as a name or date', engNote: 'We reply with where and how much can be engraved. Engraved lamps are made to order.', email: 'Email', notes: 'Notes', notesPh: 'Who it is for, or anything we should know',
+      unit: 'items', clear: 'Clear', submit: 'Send order request', sending: 'Sending', orderFine: 'Sending a request is not a payment or a delivery commitment; we confirm payment and delivery or the meet-up. Prices are confirmed by the server.',
       rowsNote: 'Evergreen, His Love, Ichthys and Steps of Light are coming soon; please ask at the stall.', less: 'One fewer', more: 'One more',
       needProducts: 'Choose at least one lamp first.', needName: 'Please enter a contact name.', needPhone: 'Please enter a valid phone number (at least 8 digits).', badEmail: 'That email address does not look right; you can leave it empty.', networkError: 'Could not send this request. Please try again, or order with us at the stall.',
-      receiptTitle: 'Order request received', reference: 'Reservation reference', receiptStatus: 'Awaiting confirmation · No payment taken', product: 'Lamp', quantity: 'Qty', amount: 'Amount', serverTotal: 'Total at list price', payable: 'Payable at pre-order price', total: 'Payable', receiptMsg: 'Please show us this reference and pay at the stall. We confirm stock and collection; this page is not proof of payment or delivery.', next: 'Next customer',
+      receiptTitle: 'Order request received', reference: 'Reservation reference', receiptStatus: 'Awaiting confirmation · No payment taken', product: 'Lamp', quantity: 'Qty', amount: 'Amount', serverTotal: 'Total at list price', payable: 'Payable at pre-order price', total: 'Payable', receiptMsg: 'Please keep this reference. We confirm payment and delivery or the meet-up; this page is not proof of payment or delivery.', next: 'Next customer',
       siteMarket: 'Market quick order', siteGroup: 'Group orders', siteCampaign: 'Campaign', barGo: 'Go to order', footLine: 'Lamps of Faith · 信仰燈藝', imageNote: 'Product pictures on this page are illustrations of form and light, not photographs; the lamps at the stall are the reference.', langSwitch: '中文', langLabel: '轉為中文'
     }
   };
   /* Written into the order's notes for the stall, always in Chinese, in the words market.html uses. */
-  var NOTE = { how: '安排：', stock: '現貨即取', pre: '預訂', pay: '付款方式：', cash: '現金', payme: 'PayMe', fps: '轉數快', eng: '刻字：' };
+  var NOTE = { how: '安排：', sf: '順豐寄送', mtr: '港鐵站交收', pay: '付款方式：', cash: '現金', payme: 'PayMe', fps: '轉數快', eng: '刻字：',
+    address: '送貨地址：', station: '交收港鐵站：', when: '希望收貨日期：', reach: '聯絡方式：', whatsapp: 'WhatsApp', call: '致電', email: '電郵' };
+  var HOWS = { sf: 'shipping', mtr: 'confirm-later' };   // what the desk stores; the exact choice goes in the notes
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -225,6 +227,7 @@
     $$('[data-i18n-aria]').forEach(function (n) { n.setAttribute('aria-label', t(n.dataset.i18nAria)); });
     var b = $('[data-lang-switch]'); b.textContent = t('langSwitch'); b.setAttribute('aria-label', t('langLabel'));
     $('[data-offer]').hidden = !offerLive;
+    syncHow();
     $$('[data-page]').forEach(function (a) { a.href = a.dataset.page + (a.dataset.page.indexOf('?') < 0 ? '?' : '&') + 'lang=' + lang; });
     paint();
     if (lastReceipt) receipt(lastReceipt);
@@ -250,30 +253,40 @@
     $$('[aria-invalid]', form).forEach(function (n) { n.removeAttribute('aria-invalid'); });
     if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
   }
+  function howNow() { var v = (form.querySelector('input[name="fulfil"]:checked') || {}).value; return HOWS[v] ? v : ''; }
   function syncHow() {
-    var eng = form.elements.engraving, pre = form.querySelector('input[name="fulfil"][value="pre"]');
-    if (eng.value.trim() && !pre.checked) pre.checked = true;           // an engraved lamp is made to order
-    $('[data-pre-note]').hidden = !pre.checked;
+    var how = howNow();
+    $('[data-how-note]').textContent = t(how === 'sf' ? 'sfNote' : how === 'mtr' ? 'mtrNote' : 'howNote');
+    $('[data-place-label]').textContent = t(how === 'mtr' ? 'station' : 'address');
+    form.elements.place.setAttribute('placeholder', t(how === 'mtr' ? 'stationPh' : 'addressPh'));
   }
   form.addEventListener('input', syncHow); form.addEventListener('change', syncHow);
+  form.addEventListener('change', function () { if (!sending && !fb.hidden) say(''); });   // an answered prompt should not stay on screen
 
   form.addEventListener('submit', function (e) {
     e.preventDefault(); if (sending) return;
     var l = lines(), f = form.elements;
     var name = f.contactName.value.trim(), phone = f.phone.value.trim(), email = f.email.value.trim().toLowerCase(), eng = f.engraving.value.trim(), free = f.notesFree.value.trim();
-    var how = (form.querySelector('input[name="fulfil"]:checked') || {}).value === 'pre' ? 'pre' : 'stock';
+    var how = howNow(), place = f.place.value.trim(), when = f.when.value.trim(), reach = (form.querySelector('input[name="reach"]:checked') || {}).value;
+    if (!NOTE[reach] || ['whatsapp', 'call', 'email'].indexOf(reach) < 0) reach = 'whatsapp';
     var payBox = form.querySelector('input[name="pay"]:checked'), pay = payBox ? payBox.value : '';
     if (!l.length) { say(t('needProducts')); return; }
     if (!name) { say(t('needName'), f.contactName); return; }
     if (!/^[+()\d\s-]{8,24}$/.test(phone)) { say(t('needPhone'), f.phone); return; }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('.more', form).open = true; say(t('badEmail'), f.email); return; }
-    if (!NOTE[pay] || pay === 'pay') { say(t('needPay'), form.querySelector('input[name="pay"]')); return; }
+    if (!how) { say(t('needHow'), form.querySelector('input[name="fulfil"]')); return; }
+    if (!place) { say(t(how === 'sf' ? 'needAddress' : 'needStation'), f.place); return; }
+    if (['cash', 'payme', 'fps'].indexOf(pay) < 0) { say(t('needPay'), form.querySelector('input[name="pay"]')); return; }
+    if (reach === 'email' && !email) { $('.more', form).open = true; say(t('needEmail'), f.email); return; }
     var s = totals(), note = [];
-    note.push(NOTE.how + (how === 'pre' ? NOTE.pre : NOTE.stock));
+    note.push(NOTE.how + NOTE[how]);
     note.push(NOTE.pay + NOTE[pay]);
+    note.push((how === 'sf' ? NOTE.address : NOTE.station) + place);
+    if (when) note.push(NOTE.when + when);
+    note.push(NOTE.reach + NOTE[reach]);
     if (eng) note.push(NOTE.eng + eng);
     if (free) note.push(free);
-    var payload = { lang: lang, kind: 'individual', contactName: name, email: email, phone: phone, pickupPreference: how === 'pre' ? 'confirm-later' : 'pickup', notes: note.join('\n').slice(0, 600),
+    var payload = { lang: lang, kind: 'individual', contactName: name, email: email, phone: phone, pickupPreference: HOWS[how], notes: note.join('\n').slice(0, 600),
       products: l.map(function (x) { return { sku: x.sku, quantity: x.quantity }; }), channel: 'market' };
     var print = JSON.stringify(payload);
     if (print !== pendingPrint || !pendingKey) { pendingPrint = print; pendingKey = uuid(); }    // a retry of the same order reuses its key
@@ -283,7 +296,7 @@
     fetch(base + '/api/order-requests', { method: 'POST', headers: { 'content-type': 'application/json', 'accept-language': lang === 'zh' ? 'zh-HK' : 'en-HK' }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || t('networkError')); return j; }); })
       .then(function (result) {
-        lastReceipt = { result: result, lines: l, pay: s.pay, list: s.list, how: how, tender: pay, eng: eng };
+        lastReceipt = { result: result, lines: l, pay: s.pay, list: s.list, how: how, tender: pay, eng: eng, place: place, when: when, reach: reach };
         cart = {}; try { sessionStorage.removeItem(KEY); } catch (err) { /* nothing stored */ }
         pendingKey = null; pendingPrint = ''; form.reset(); syncHow(); paint(); receipt(lastReceipt);
         $('[data-receipt]').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -303,7 +316,9 @@
       r.lines.map(function (x) { return '<tr><td>' + esc(lang === 'en' ? bySku[x.sku].en : x.zh) + '</td><td>' + x.quantity + '</td><td>' + money(x.listTotal) + '</td></tr>'; }).join('') + '</tbody></table>' +
       (due < r.list ? '<p class="receipt-line"><span>' + esc(t('serverTotal')) + '</span><strong>' + money(r.list) + '</strong></p>' : '') +
       '<p class="receipt-line pay"><span>' + esc(due < r.list ? t('payable') : t('total')) + '</span><strong>' + money(due) + '</strong></p>' +
-      '<p class="receipt-asked">' + esc(t('pay')) + colon + esc(payName(r.tender)) + gap + esc(t('how')) + colon + esc(r.how === 'pre' ? t('pre') : t('stock')) + (r.eng ? gap + esc(t('eng')) + colon + esc(r.eng) : '') + '</p>' +
+      '<p class="receipt-asked">' + esc(t('pay')) + colon + esc(payName(r.tender)) + gap + esc(t('how')) + colon + esc(t(r.how === 'mtr' ? 'mtr' : 'sf')) + (r.eng ? gap + esc(t('eng')) + colon + esc(r.eng) : '') + '</p>' +
+      '<p class="receipt-asked">' + [esc(t(r.how === 'mtr' ? 'station' : 'address')) + colon + esc(r.place), r.when ? esc(t('when')) + colon + esc(r.when) : '',
+        esc(t('reach')) + colon + esc(r.reach === 'whatsapp' ? 'WhatsApp' : t(r.reach === 'call' ? 'reachCall' : 'reachEmail'))].filter(Boolean).join(gap) + '</p>' +
       '<p class="receipt-msg">' + esc(t('receiptMsg')) + '</p>' +
       '<p class="receipt-actions"><button type="button" class="pill" data-next>' + esc(t('next')) + '</button></p></div>';
     node.hidden = false;
