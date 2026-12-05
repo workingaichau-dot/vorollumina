@@ -83,6 +83,13 @@ h2, h3, .name { font-family: var(--display); font-weight: 500; text-wrap: balanc
   padding-inline: calc((100vw - var(--slide)) / 2); transition: opacity .7s var(--ease); }
 .rail::-webkit-scrollbar { display: none; }
 .rail.is-turning { opacity: 0; }
+
+/* social pages as QR codes, at the top of the first screen: the page is also the stall's display */
+.follow { position: absolute; z-index: 3; top: calc(var(--head) + 16px); right: var(--g); display: grid; grid-template-columns: auto auto; gap: 10px 16px; justify-items: center; --qr: clamp(96px, 15.5vh, 164px); }
+.follow-title { grid-column: 1 / -1; justify-self: end; font: 500 13px/1 var(--text); letter-spacing: .3em; color: var(--amber-hi); }
+.follow-code { display: grid; gap: 8px; justify-items: center; font-size: 12.5px; letter-spacing: .14em; color: var(--mist); }
+.follow-code img { width: var(--qr); height: var(--qr); border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.follow-code:hover { color: var(--cream); }
 .slide { position: relative; flex: 0 0 var(--slide); scroll-snap-align: center; scroll-snap-stop: always; min-width: 0; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: end; gap: clamp(16px, 3vw, 56px);
   padding: calc(var(--head) + 2vh) 0 clamp(34px, 7vh, 80px); }
 .slide[data-sku="C1"] { --glow: 104, 176, 236; }             /* the lattice cat's light is blue */
@@ -297,6 +304,7 @@ body.show .names button { cursor: none; }
 
 /* ================= portrait tablets and phones: picture above, words below ================= */
 @media (max-width: 899px) {
+  .follow { display: none; }                 /* a phone cannot scan its own screen; the links are in the footer */
   .menu a:not(.pill) { display: none; }
   .rail { --slide: min(84vw, 640px); }
   .slide { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: clamp(10px, 2vh, 22px); padding: calc(var(--head) + 1vh) 0 clamp(20px, 3vh, 32px); }

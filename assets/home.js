@@ -36,7 +36,7 @@
 
   var T = {
     zh: {
-      skip: '跳到訂購', brandLine: 'Vorollumina 流光，香港 3D 打印信仰燈藝品牌', showNote: '請到旁邊的平板訂購', showOfferTitle: '康山浸信會預訂優惠價', showOfferLine: '<span class="nb">每盞減 $20，</span><span class="nb">同行（雙天使）減 $40。</span><br><span class="nb">12 月 5 日至 6 日預訂適用。</span>', showHouseTitle: '<span class="nb">讓福音的光，</span><span class="nb">照在日常裏。</span>', navCollection: '九盞燈', navHouse: '品牌', navMarket: '市集', orderNow: '立即訂購', seeNine: '細看九盞燈',
+      skip: '跳到訂購', brandLine: 'Vorollumina 流光，香港 3D 打印信仰燈藝品牌', showNote: '請到旁邊的平板訂購', followTitle: '追蹤流光', showOfferTitle: '康山浸信會預訂優惠價', showOfferLine: '<span class="nb">每盞減 $20，</span><span class="nb">同行（雙天使）減 $40。</span><br><span class="nb">12 月 5 日至 6 日預訂適用。</span>', showHouseTitle: '<span class="nb">讓福音的光，</span><span class="nb">照在日常裏。</span>', navCollection: '九盞燈', navHouse: '品牌', navMarket: '市集', orderNow: '立即訂購', seeNine: '細看九盞燈',
       heroTitle: '<span class="nb">讓福音的光，</span><span class="nb">照在日常裏。</span>', heroLede: '<span class="nb">Vorollumina 流光，</span><span class="nb">香港 3D 打印信仰燈藝品牌</span>', heroWhen: '<span class="nb">12 月 5–6 日 · 康山浸信會</span><span class="nb">「尋香・拾味」聖誕市集</span>',
       collectionTitle: '流光的九盞燈', collectionNote: '每盞已包禮盒、掛牌及祝福卡。',
       features: '<span class="nb">可以轉色</span> · <span class="nb">可以轉燭光</span> · <span class="nb">Type-C 叉電</span>', soon: '即將推出', add: '加入訂單', offerTag: '預訂優惠價', view: '角度',
@@ -57,7 +57,7 @@
       siteMarket: '市集快訂', siteGroup: '團體訂購', siteCampaign: '宣傳作品', barGo: '前往訂購', footLine: '信仰燈藝 · Lamps of Faith', imageNote: '本頁產品圖片為造型及燈效示意圖，並非實物照片；實物以攤位陳列為準。', langSwitch: 'EN', langLabel: 'Switch to English'
     },
     en: {
-      skip: 'Skip to ordering', brandLine: 'Vorollumina — 3D-printed lamps of faith from Hong Kong', showNote: 'Order on the tablet beside this screen', showOfferTitle: 'Market pre-order price', showOfferLine: 'HK$20 off each lamp, HK$40 off Companions. For pre-orders on 5 and 6 December.', showHouseTitle: 'Lamps of faith, for everyday life.', navCollection: 'Nine lamps', navHouse: 'The house', navMarket: 'Market', orderNow: 'Order now', seeNine: 'See the nine lamps',
+      skip: 'Skip to ordering', brandLine: 'Vorollumina — 3D-printed lamps of faith from Hong Kong', showNote: 'Order on the tablet beside this screen', followTitle: 'Follow us', showOfferTitle: 'Market pre-order price', showOfferLine: 'HK$20 off each lamp, HK$40 off Companions. For pre-orders on 5 and 6 December.', showHouseTitle: 'Lamps of faith, for everyday life.', navCollection: 'Nine lamps', navHouse: 'The house', navMarket: 'Market', orderNow: 'Order now', seeNine: 'See the nine lamps',
       heroTitle: 'Lamps of faith, for everyday life.', heroLede: '<span class="nb">Vorollumina —</span> <span class="nb">3D-printed lamps of faith</span> <span class="nb">from Hong Kong</span>', heroWhen: '5–6 December · Christmas market at 康山浸信會, North Point',
       collectionTitle: 'The nine lamps', collectionNote: 'Each lamp comes with a gift box, a tag and a blessing card.',
       features: '<span class="nb">Colour-changing</span> · <span class="nb">Candle mode</span> · <span class="nb">USB-C charging</span>', soon: 'Coming soon', add: 'Add to order', offerTag: 'Pre-order price', view: 'View',
@@ -179,16 +179,29 @@
 
   /* showcase (?show=1): a screen left running at the stall. It walks the rail by itself and starts again at the end.
      ?hold=<seconds> changes how long each lamp stays (default 8). Esc returns to the ordinary page. */
-  function runShow() {
-    document.body.classList.add('show');
-    var params = new URLSearchParams(location.search);
-    var hold = Math.max(3, Math.min(60, parseFloat(params.get('hold')) || 8)) * 1000;
+  /* The rail turns by itself and starts again after the last lamp: the page is also the stall's display.
+     On the ordinary page a touch, a key or the wheel holds it still for a while, and it waits while the first screen is out of view. */
+  var stillUntil = 0;
+  function autoTurn(hold, rest) {
+    var heroSeen = true;
+    if (rest) {
+      var touched = function () { stillUntil = Date.now() + rest; };
+      ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) { rail.addEventListener(ev, touched, { passive: true }); });
+      document.addEventListener('click', function (e) { if (e.target.closest('[data-go], [data-step], [data-add]')) touched(); });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { heroSeen = e[0].isIntersecting; }, { threshold: .5 }).observe($('.hero'));
+    }
     setInterval(function () {
-      if (document.hidden) return;
+      if (document.hidden || !heroSeen || Date.now() < stillUntil) return;
       if (railAt < rail.children.length - 1) { railGo(railAt + 1); return; }
       rail.classList.add('is-turning');                               // fade out, go back to the first lamp, fade in
       setTimeout(function () { railGo(0, true); rail.classList.remove('is-turning'); }, 750);
     }, hold);
+  }
+  function runShow() {
+    document.body.classList.add('show');
+    var params = new URLSearchParams(location.search);
+    var hold = Math.max(3, Math.min(60, parseFloat(params.get('hold')) || 8)) * 1000;
+    autoTurn(hold, 0);
     var keep = function () { if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').catch(function () { /* the system may refuse; the screen then follows its own settings */ }); };
     keep(); document.addEventListener('visibilitychange', keep);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') location.assign(location.pathname + (lang === 'en' ? '?lang=en' : '')); });
@@ -330,6 +343,7 @@
 
   buildLamps(); localize(); syncHow(); wireRail();
   var asked = PRODUCTS.map(function (p) { return p.sku; }).indexOf(String(new URLSearchParams(location.search).get('sku') || '').toUpperCase());
-  if (asked > 0 && !show) railGo(asked, true);
+  if (asked > 0 && !show) { railGo(asked, true); stillUntil = Date.now() + 30000; }   // someone asked for this lamp: let them read it first
   if (show) runShow();
+  else if (!/[?&]auto=0/.test(location.search)) autoTurn(Math.max(3, Math.min(60, parseFloat(new URLSearchParams(location.search).get('hold')) || 6)) * 1000, 20000);
 })();
